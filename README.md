@@ -13,25 +13,34 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | **TV2** | **K-Means++** *(vs. `init='random'`)* & **DBSCAN** | `02b_image_features.ipynb`, `03b_clustering.ipynb` |
 | **TV3** | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* | `01_prepare_data.ipynb`, `02c_fuse_features.ipynb`, `03c_ridge_svm_summary.ipynb` |
 
-## Cấu trúc thư mục
+## Vai trò các file tài liệu (`.md`)
 
-```text
-ai_detector_project/
-├── data/                # KHÔNG đẩy lên GitHub — chia sẻ qua Google Drive
-│   ├── raw/text/        # Dataset ViDetect (tiếng Việt)
-│   ├── raw/images/      # Dataset AI vs. Human-Generated Images (224x224)
-│   ├── cache/           # Embedding MobileNetV2 từng ảnh gốc (.npy)
-│   └── processed/       # reports_*.csv & features_*.npz
-├── docs/                # Tài liệu đặc tả dự án
-├── figures/             # Biểu đồ xuất cho Chương 4 báo cáo
-├── models/              # Preprocessors & 4 mô hình tốt nhất (.joblib, chia sẻ qua Drive)
-├── notebooks/           # Mỗi thành viên sở hữu file riêng để tránh conflict
-├── results/             # File CSV kết quả metric của từng thành viên
-├── src/
-│   └── config.py        # Hợp đồng dữ liệu chung (random_state, nhãn, đường dẫn)
-├── app.py               # Giao diện Demo Streamlit
-└── requirements.txt
-```
+| File | Nhiệm vụ chính | Khi nào cần đọc |
+| :--- | :--- | :--- |
+| `README.md` | Trang tổng quan dự án, cấu trúc repo, cách chạy nhanh, quy tắc nhóm & mốc bàn giao. | Đọc đầu tiên khi mở repo. |
+| `docs/SETUP.md` | Hướng dẫn cài môi trường theo từng thành viên (`TV1`/`TV2`/`TV3`), lập Drive chung, quy trình Git/PR và **prompt copy-paste cho AI** (Mục 8). | Đọc trước khi bắt đầu Issue đầu tiên. |
+| `docs/DATA_CONTRACT.md` | Hợp đồng cứng: tên cột `reports_*.csv`, key/shape/dtype file `.npz`, schema 9 cột `results/*.csv` và tên 9 file `.joblib`. | Tra cứu mỗi khi xuất hoặc đọc file bàn giao. |
+| `docs/project_specification.md` | Bản đặc tả đầy đủ đề tài: 4 Task, 6 thuật toán chính, ràng buộc kỹ thuật, phân công 3 người & cấu trúc báo cáo cuối kỳ. | Đọc để hiểu sâu yêu cầu & khi viết báo cáo. |
+| `.github/pull_request_template.md` | Mẫu checklist tự động hiện ra khi thành viên mở Pull Request để TV1 duyệt nhanh. | Tự hiện khi tạo PR trên GitHub. |
+
+## Cấu trúc & nhiệm vụ các thư mục
+
+| Thư mục / File | Nhiệm vụ | Lưu ở đâu |
+| :--- | :--- | :--- |
+| `data/raw/text/` | Chứa dataset văn bản tiếng Việt **ViDetect** (`videtect_clean.csv`) do TV1 chuẩn bị (`#1`). | Google Drive |
+| `data/raw/images/` | Chứa **1.500–2.000 ảnh** AI vs. Human (`human/`, `ai/`, `images_manifest.csv`) do TV2 chuẩn bị (`#2`). | Google Drive |
+| `data/cache/` | Cache embedding **MobileNetV2** từng ảnh gốc (`img_emb_*.npy`, `img_index_*.csv`) do TV2 tạo (`#5`) để không phải chạy lại. | Google Drive |
+| `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
+| `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`) và 4 mô hình tốt nhất (`best_task1..4.joblib`) để `app.py` nạp chạy tức thì. | Google Drive |
+| `docs/` | Tập trung toàn bộ tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu). | GitHub |
+| `notebooks/` | 7 notebook tách riêng theo chủ sở hữu (`01`, `02a/b/c`, `03a/b/c`) để làm song song, tránh merge conflict. | GitHub |
+| `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
+| `results/` | File CSV kết quả metric chuẩn 9 cột (`dt_rf_metrics.csv`, `clustering_metrics.csv`, `ridge_svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
+| `figures/` | Biểu đồ `.png` xuất từ notebook (phân bố nhãn, cây quyết định, Confusion Matrix, Elbow/Silhouette, `k-distance`, Ablation) để dán vào Chương 4 báo cáo. | GitHub |
+| `.github/` | Cấu hình tự động trên GitHub (chứa mẫu Pull Request template). | GitHub |
+| `app.py` | Giao diện Demo **Streamlit** (TV1 hoàn thiện ở `#10`): upload `.docx`/`.pdf`, tách chữ/ảnh, chạy 4 model, highlight câu nghi vấn kiểu GPTZero & gợi ý vấn đáp. | GitHub |
+| `requirements.txt` | Danh sách thư viện Python cần cài (PyTorch CPU cài riêng theo lệnh bên dưới). | GitHub |
+| `.gitignore` | Chặn file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) không bị đẩy nhầm lên GitHub. | GitHub |
 
 ## Cài đặt môi trường
 
