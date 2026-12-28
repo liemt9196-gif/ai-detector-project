@@ -3,7 +3,7 @@
 Hệ thống Học máy đa phương thức (**Text tiếng Việt + Image**) hỗ trợ giảng viên sàng lọc ưu tiên các bài nộp cuối kỳ (`.docx`, `.pdf`), ước lượng `% AI`, gắn thẻ nghi vấn đa nhãn, phân mức cảnh báo và gợi ý câu hỏi vấn đáp (*human-in-the-loop*).
 
 Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](docs/project_specification.md).
-**Mới tham gia repo?** Làm theo [docs/SETUP.md](docs/SETUP.md) trước khi bắt đầu Issue đầu tiên.
+**Mới tham gia repo?** Làm theo [docs/SETUP.md](docs/SETUP.md) và đọc [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md) trước khi bắt đầu Issue đầu tiên.
 
 ## 6 thuật toán chính (3 thành viên × 2 thuật toán)
 
