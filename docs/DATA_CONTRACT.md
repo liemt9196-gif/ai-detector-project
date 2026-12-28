@@ -116,4 +116,4 @@ Khớp với `PREPROCESSOR_PATHS` và `BEST_MODEL_PATHS` trong [src/config.py](.
 * `models/best_task1.joblib` — mô hình hồi quy tốt nhất cho Task 1 (TV3 chốt)
 * `models/best_task2.joblib` — mô hình multi-label tốt nhất cho Task 2 (TV3 chốt)
 * `models/best_task3.joblib` — mô hình phân mức cảnh báo tốt nhất cho Task 3 (TV3 chốt)
-* `models/best_task4.joblib` — mô hình phân cụm tốt nhất cho Task 4 (TV2/TV3 chốt)
+* `models/best_task4.joblib` — mô hình phân cụm tốt nhất cho Task 4 (**TV2 sở hữu & xuất ở `#8`**; TV3 chỉ verify load được ở `#9`)

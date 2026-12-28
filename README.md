@@ -2,8 +2,10 @@
 
 Hệ thống Học máy đa phương thức (**Text tiếng Việt + Image**) hỗ trợ giảng viên sàng lọc ưu tiên các bài nộp cuối kỳ (`.docx`, `.pdf`), ước lượng `% AI`, gắn thẻ nghi vấn đa nhãn, phân mức cảnh báo và gợi ý câu hỏi vấn đáp (*human-in-the-loop*).
 
-Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](docs/project_specification.md).
-**Mới tham gia repo?** Làm theo [docs/SETUP.md](docs/SETUP.md) và đọc [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md) trước khi bắt đầu Issue đầu tiên.
+> **BẮT ĐẦU TỪ ĐÂY (Bước 0 — bắt buộc cho cả 3 thành viên):**
+> Trước khi nhận hoặc làm bất kỳ Issue nào, hãy hoàn thành toàn bộ **[docs/SETUP.md](docs/SETUP.md)** (clone repo, cài môi trường đúng vai trò, gửi phiên bản `Python`/`sklearn`, vào Google Drive chung, và chạy prompt AI khởi động ở Mục 8) — sau đó mới làm tiếp từ Milestone `M1` → `M4` theo đúng bảng phân công **không trùng lặp** dưới đây.
+
+Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](docs/project_specification.md) | Hợp đồng dữ liệu xem tại [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md).
 
 ## 6 thuật toán chính (3 thành viên × 2 thuật toán)
 

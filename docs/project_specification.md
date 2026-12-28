@@ -126,10 +126,20 @@ ai_detector_project/
 │       └── features_test.npz
 ├── models/                           # Lưu preprocessor (TF-IDF/SVD/PCA/Scaler) & 4 models tốt nhất (.joblib)
 ├── notebooks/
-│   ├── 01_prepare_data.ipynb         # Chia Train/Val/Test trước, trộn dữ liệu & sinh nhãn
-│   ├── 02_feature_extraction.ipynb   # MobileNetV2 cache .npy, TF-IDF + thống kê TV, SVD/PCA & scaling (fit Train)
-│   └── 03_train_evaluate.ipynb       # Train 6 thuật toán chính + Baseline, Ablation & xuất biểu đồ
-├── app.py                            # Giao diện Demo Streamlit (upload .docx/.pdf -> xuất kết quả & câu hỏi vấn đáp)
+│   ├── 01_prepare_data.ipynb         # TV3: Chia Train/Val/Test trước, trộn dữ liệu & sinh nhãn
+│   ├── 02a_text_features.ipynb       # TV1: TF-IDF + thống kê TV + TruncatedSVD(64) (fit Train)
+│   ├── 02b_image_features.ipynb      # TV2: MobileNetV2 cache .npy + PCA(64) (fit Train) + has_image
+│   ├── 02c_fuse_features.ipynb       # TV3: Ghép theo report_id + StandardScaler (fit Train)
+│   ├── 03a_dt_rf.ipynb               # TV1: Decision Tree (entropy/gini) + Random Forest
+│   ├── 03b_clustering.ipynb          # TV2: K-Means++ (vs random) + DBSCAN
+│   └── 03c_ridge_svm_summary.ipynb   # TV3: Ridge + SVM + Baseline + Ablation + tổng hợp
+├── src/
+│   ├── config.py                     # Hằng số & đường dẫn dùng chung
+│   └── text_utils.py                 # TV1: Hàm tách câu & thống kê tiếng Việt (dùng chung cho app.py)
+├── results/                          # CSV metric chuẩn 9 cột
+├── figures/                          # Biểu đồ .png xuất cho Chương 4
+├── docs/                             # SETUP.md, DATA_CONTRACT.md, project_specification.md
+├── app.py                            # TV1: Giao diện Demo Streamlit (upload .docx/.pdf)
 └── requirements.txt                  # Danh sách thư viện
 ```
 
@@ -142,13 +152,15 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 *(Dùng PyTorch bản CPU gọn nhẹ cho **MobileNetV2**; `python-docx` và `pymupdf` dùng để tách chữ và ảnh từ file `.docx` / `.pdf` trong giao diện Demo).*
 
-## 6. Phân công công việc (3 thành viên × 2 thuật toán chính)
+## 6. Phân công công việc (3 thành viên × 2 thuật toán chính — KHÔNG chồng chéo)
 
-| Thành viên | 2 thuật toán chính phụ trách | Phần Code phụ trách | Phần Báo cáo (theo Template) |
+> **Nguyên tắc Single Owner:** Mỗi file code, mỗi thuật toán, mỗi file `.joblib` và mỗi mục báo cáo chỉ có **đúng 1 người chịu trách nhiệm chính**. Trước khi làm bất kỳ Issue nào, cả 3 thành viên phải hoàn thành **Bước 0** tại `docs/SETUP.md`.
+
+| Thành viên | 2 thuật toán chính phụ trách | Phần Code sở hữu (duy nhất) | Phần Báo cáo sở hữu (duy nhất) |
 | :--- | :--- | :--- | :--- |
-| **Thành viên 1** *(Nhóm trưởng)* | 1. **Decision Tree** (`entropy` vs. `gini`)<br>2. **Random Forest** (Cls & Reg) | • Tải **ViDetect**, chia tập & trộn dữ liệu Text; rút đặc trưng `TF-IDF` + thống kê tiếng Việt; **fit `TruncatedSVD(64)` & scale thống kê chỉ trên Train** rồi xuất nhánh Text (`train/val/test`).<br>• Train & tune **Decision Tree** (Task 3) và **Random Forest** (Task 1, 2, 3).<br>• Xây dựng app **Streamlit (`app.py`)** kèm `np.clip(0, 100)`, hiển thị `N/A` khi `has_image=0` và gợi ý câu hỏi vấn đáp. | **Chương 1**, lý thuyết **DT & RF** (Mục 2.2–2.3), **Mục 3.1** (Kiến trúc tổng thể & sơ đồ), **Mục 4.1** (Dữ liệu, phân bố nhãn & tiền xử lý), **Chương 5**, ghép & rà soát báo cáo. |
-| **Thành viên 2** | 3. **K-Means++** *(vs. `init='random'`)*<br>4. **DBSCAN** ($\varepsilon$, `MinPts`) | • Tải & resize ảnh (`224×224`, bổ sung ảnh sơ đồ/biểu đồ thật nếu có); trích xuất & cache embedding **MobileNetV2** (`.npy`); gộp vector & **fit `PCA(64)` chỉ trên Train**, kèm cờ `has_image`, xuất nhánh Image (`train/val/test`).<br>• Train & tune **K-Means++** (cố định `random_state`, so sánh `n_init=1`, Elbow/Silhouette) và **DBSCAN** (`k-distance` plot, tách `Noise = -1`).<br>• Vẽ biểu đồ EDA & phân cụm. | **Mục 2.1–2.2** (Multimodal Early Fusion, MobileNetV2, PCA, K-Means++, DBSCAN), **Mục 3.2** (Các bước & flowchart), **Mục 3.3** *(Chạy tay — Manual Execution)*, phần Clustering ở **Mục 4.3 – 4.4**. |
-| **Thành viên 3** | 5. **Ridge Regression**<br>6. **SVM** (`LinearSVC` / `SVC`) | • **Ghép 2 nhánh Text (TV1) + Image (TV2)** thành `features_train/val/test.npz` *(không gộp chung 1 file `.csv` để tránh nhầm Train/Test)*; **fit `StandardScaler` sau khi ghép chỉ trên Train** rồi `.transform()` cho Val/Test.<br>• Train & tune **Ridge Regression** (Task 1 + `np.clip(0, 100)`) và **SVM** (Task 2 `MultiOutputClassifier` vs. `ClassifierChain` rõ thứ tự & `order='random'`; Task 3).<br>• Phụ trách **Baseline bắt buộc (`DummyRegressor` / `DummyClassifier`)**, các mô hình đối chứng tùy chọn nếu nhóm chạy thêm (`KNN`, `Softmax Regression`, `BernoulliNB` với nhánh nhị phân riêng), **Ablation** (*Chỉ Text* vs. *Chỉ Image* vs. *Multimodal*), đối chứng *Task 3 trực tiếp vs. cắt ngưỡng Task 1*; lưu `.joblib`. | Lý thuyết **Ridge & SVM** (Mục 2.2–2.3), **Mục 3.4** (Pseudocode Training & Inference), **Mục 4.2, 4.4, 4.5, 4.6** (Cấu hình laptop, kết quả, bảng so sánh & thảo luận). |
+| **Thành viên 1** *(Nhóm trưởng)* | 1. **Decision Tree** (`entropy` vs. `gini`)<br>2. **Random Forest** (Cls & Reg) | • `#1`: Tạo Google Drive chung & tải **ViDetect** (`data/raw/text/`).<br>• `#4` (`src/text_utils.py`, `02a_text_features.ipynb`): `TF-IDF` + thống kê TV + **fit `TruncatedSVD(64)` & `text_stat_scaler` chỉ trên Train** → xuất `text_features_*.npz` + 3 file `text_*.joblib`.<br>• `#7` (`03a_dt_rf.ipynb`): Train **DT** (Task 3) & **RF** (Task 1–3) → `results/dt_rf_metrics.csv` + `cand_tv1_*.joblib`.<br>• `#10` (`app.py`): Demo Streamlit (kèm `np.clip`, `N/A`, highlight kiểu GPTZero & gợi ý vấn đáp). | **Chương 1**, **Mục 2.2–2.3** (phần DT & RF), **Mục 3.1** (kiến trúc tổng thể & sơ đồ), **Mục 4.1** (dữ liệu & phân bố nhãn), **Chương 5**, ghép & rà soát toàn bộ báo cáo. |
+| **Thành viên 2** | 3. **K-Means++** *(vs. `init='random'`)*<br>4. **DBSCAN** ($\varepsilon$, `MinPts`) | • `#2`: Tải & lọc **1.500–2.000 ảnh** AI vs. Human (`data/raw/images/` + `images_manifest.csv`).<br>• `#5` (`02b_image_features.ipynb`): Cache embedding **MobileNetV2** (`.npy`) + gộp vector + **fit `PCA(64)` chỉ trên Train có ảnh** + `has_image` → xuất `image_features_*.npz` + `image_pca.joblib`.<br>• `#8` (`03b_clustering.ipynb`): Train **K-Means++** (`n_init=1/10`, Elbow/Silhouette) & **DBSCAN** (`k-distance`, `Noise = -1`) → `results/clustering_metrics.csv` + **`models/best_task4.joblib`**. | **Mục 2.1–2.2** (Early Fusion, MobileNetV2, PCA, K-Means++, DBSCAN), **Mục 3.2** (các bước & flowchart), **Mục 3.3** *(Chạy tay — Manual Execution)*, **Mục 4.3b & 4.4b** *(chỉ phần metric & kết quả Clustering)*. |
+| **Thành viên 3** | 5. **Ridge Regression**<br>6. **SVM** (`LinearSVC` / `SVC`) | • `#3` (`01_prepare_data.ipynb`): Chia `Train/Val/Test` **trước khi trộn** cho cả Text & Image → xuất `reports_train/val/test.csv`.<br>• `#6` (`02c_fuse_features.ipynb`): Ghép nhánh Text + Image theo `report_id` + **fit `StandardScaler` sau ghép chỉ trên Train** → xuất `features_train/val/test.npz` + `final_scaler.joblib`.<br>• `#9` (`03c_ridge_svm_summary.ipynb`): Train **Ridge** (Task 1 + `np.clip`), **SVM** (Task 2 `MultiOutput`/`Chain`, Task 3), **Baseline (`Dummy*`)**, **Ablation**, đối chứng *Task 3 trực tiếp vs. cắt ngưỡng Task 1* → `results/ridge_svm_metrics.csv`, `summary_all_metrics.csv`, chốt **`models/best_task1..3.joblib`** (và *chỉ verify load* `best_task4.joblib` của TV2). | **Mục 2.2–2.3** (phần Ridge & SVM), **Mục 3.4** (Pseudocode Training & Inference), **Mục 4.2**, **Mục 4.3a & 4.4a** *(metric & kết quả Supervised)*, **Mục 4.5 & 4.6** *(bảng so sánh tổng hợp & thảo luận)*. |
 
 ### Checklist rà soát & thẩm định chéo trước khi bảo vệ
 

@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt môi trường & chuẩn bị trước khi code (`SETUP.md`)
 
-Tài liệu này dành cho cả **3 thành viên (TV1, TV2, TV3)** thực hiện **trước khi bắt tay vào Issue đầu tiên**.
+> **BƯỚC 0 — BẮT BUỘC LÀM ĐẦU TIÊN:** Mọi thành viên (**TV1, TV2, TV3**) phải hoàn thành xong toàn bộ file này **trước khi bắt đầu bất kỳ Issue nào (`#1–#13`)**. Nhờ vậy các Issue sau không cần lặp lại bước cài môi trường và không bị xung đột phiên bản thư viện.
 
 ---
 
@@ -119,7 +119,7 @@ git pull --rebase
 git checkout -b tvX-ten-viec    # VD: tv2-image-features
 ```
 
-3. Chỉ chỉnh sửa file thuộc quyền sở hữu của mình (đã ghi rõ trong `README.md` và trong từng Issue). **Không tự ý đổi `RANDOM_STATE = 42`, `TASK2_LABELS` trong `src/config.py` hoặc `report_id` trong `reports_*.csv`.**
+3. **Nguyên tắc Single Owner (không đè, không trùng việc):** mỗi file code, mỗi file `.joblib`, mỗi thuật toán và mỗi mục báo cáo chỉ có đúng 1 người sở hữu chính (xem bảng phân công ở `README.md` và Mục 6 `docs/project_specification.md`). **Không tự ý sửa `RANDOM_STATE = 42`, `TASK2_LABELS` trong `src/config.py`, `report_id` trong `reports_*.csv`, hoặc file của thành viên khác.**
 4. Làm xong → commit, push và mở **Pull Request** ghi **`Closes #<số_issue>`** (VD: `Closes #5`) để **TV1 duyệt & merge**.
 5. Khi bắt đầu chặng mới sau khi người khác đã merge, gõ lại `git checkout main && git pull` và tải đúng file mới cần dùng từ Google Drive.
 
