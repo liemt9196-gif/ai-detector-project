@@ -67,6 +67,11 @@ streamlit run app.py
 
 ## Sơ đồ tuần tự phối hợp cả nhóm (Bước 0 → 04/01/2027)
 
+![Sơ đồ tuần tự phối hợp cả nhóm (Bước 0 → 04/01/2027)](docs/sequence_diagram.jpg)
+
+<details>
+<summary>Xem mã nguồn Mermaid (bản chỉnh sửa trên GitHub)</summary>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -154,6 +159,8 @@ sequenceDiagram
     TV1->>GH: Issue 13 - Đóng băng code, test offline, ghép PDF, chuyển Public nếu cần
     Note over TV1,TV3: Issue 13 - Thẩm định chéo cả nhóm → BÁO CÁO 04/01/2027
 ```
+
+</details>
 
 ## Các mốc bàn giao (báo cáo 04/01/2027)
 
