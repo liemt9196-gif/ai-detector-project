@@ -100,11 +100,11 @@ ai_detector_drive/
 └── models/              # Preprocessors + 4 file best_task*.joblib
 ```
 
-**Chỉ 4 lần bàn giao file nặng (không cần sync liên tục):**
-1. **29/12:** TV1 up **ViDetect** + TV2 up **ảnh** (`data/raw/`).
-2. **29/12:** TV3 up **`reports_train/val/test.csv`** (`data/processed/`).
-3. **30/12:** TV1 up nhánh **Text**, TV2 up **`img_emb_*.npy` & nhánh Image**, TV3 up **`features_train/val/test.npz`**.
-4. **01/01:** TV3 up **preprocessors + 4 file `best_task*.joblib`** (`models/`) cho TV1 chạy `app.py`.
+**Các đợt bàn giao file nặng (không cần sync liên tục):**
+1. **Tối 29/12 (M1):** TV1 up **ViDetect** + TV2 up **ảnh & `images_manifest.csv`** (`data/raw/`); sau đó TV3 up **`reports_train/val/test.csv`** (`data/processed/`).
+2. **Tối 30/12 (M2):** TV1 up nhánh **Text** & `text_*.joblib`, TV2 up **`img_emb_*.npy`**, nhánh **Image** & `image_pca.joblib`; sau đó TV3 up **`features_train/val/test.npz`** & `final_scaler.joblib`.
+3. **Tối 31/12 (M3):** TV1 up `cand_tv1_*.joblib`, TV2 up **`best_task4.joblib`**; sau đó TV3 verify `best_task4.joblib` và up **`best_task1..3.joblib`** (`models/`).
+4. **01/01 (M4):** TV1 tải toàn bộ 9 file `.joblib` về máy để hoàn thiện & test `app.py` *(chạy có mạng 1 lần để cache weights `MobileNetV2` ~14 MB trước khi test offline)*.
 
 ---
 
@@ -153,6 +153,7 @@ Hãy thực hiện LẦN LƯỢT 3 bước sau (chưa sửa hay tạo code vội
 
 BƯỚC 1 — Đọc toàn bộ bối cảnh & quy tắc trong repo:
 - `README.md`
+- `AGENTS.md`
 - `docs/project_specification.md`
 - `docs/DATA_CONTRACT.md`
 - `docs/SETUP.md`
@@ -172,9 +173,10 @@ BƯỚC 3 — Tóm tắt ngắn gọn để tôi bắt tay vào làm ngay:
 RÀNG BUỘC BẮT BUỘC trong suốt quá trình bạn hỗ trợ tôi:
 - Tuyệt đối KHÔNG tự ý sửa `RANDOM_STATE = 42`, thứ tự `TASK2_LABELS` trong `src/config.py`, hoặc khóa chính `report_id`.
 - KHÔNG sửa file notebook/code của thành viên khác; làm việc trên nhánh riêng (`tvX-ten-viec`) và mở PR ghi `Closes #<số_issue>` chờ TV1 duyệt.
-- Chống Data Leakage: chia Train/Val/Test TRƯỚC KHI trộn dữ liệu; `TfidfVectorizer`, `TruncatedSVD(64)`, `PCA(64)`, `text_stat_scaler`, `final_scaler` CHỈ `.fit()` trên tập `train` (`PCA` chỉ fit trên bài `has_image == 1`).
+- Chống Data Leakage: chia Train/Val/Test TRƯỚC KHI trộn dữ liệu; `TfidfVectorizer`, `TruncatedSVD(64)`, `PCA(64)`, `text_stat_scaler`, `final_scaler` CHỈ `.fit()` trên tập `train` (`PCA` chỉ fit trên bài `has_image == 1`); chọn siêu tham số & mô hình vô địch CHỈ trên tập `val` (`test` chỉ chạy báo cáo 1 lần).
+- Phép gộp ảnh MobileNetV2 cố định **`[mean, std]` (`2.560` chiều)**; luôn dùng biến cờ `has_image` gốc (KHÔNG đọc từ `X_scaled[:, 136]`).
 - Tuân thủ tuyệt đối tên cột, key `.npz`, dtype (`float32`/`int64`), mã hóa `utf-8-sig` và schema 9 cột `results/*.csv` trong `docs/DATA_CONTRACT.md`.
-- Task 1 bắt buộc `np.clip(y_pred, 0, 100)`; Task 2 `ClassifierChain` nêu rõ thứ tự `[0, 1, 2, 3]` + đối chứng `order="random"` và nhấn mạnh `Macro-F1`; Task 3 so sánh Decision Tree `entropy` vs. `gini`; Task 4 K-Means++ vs. `init="random"` cố định `random_state=42` và thử thêm `n_init=1`, DBSCAN chọn `eps` bằng `k-distance`.
+- Task 1 bắt buộc `np.clip(y_pred, 0, 100)` và báo cáo thêm metric `pct_ai_image` riêng trên `has_image == 1`; Task 2 `ClassifierChain` nêu rõ thứ tự `[0, 1, 2, 3]` + đối chứng `order="random"` và nhấn mạnh `Macro-F1`; Task 3 so sánh Decision Tree `entropy` vs. `gini`; Task 4 K-Means++ vs. `init="random"` cố định `random_state=42` và thử thêm `n_init=1`, DBSCAN chọn `eps` bằng `k-distance`.
 - KHÔNG commit file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) lên GitHub.
 ```
 

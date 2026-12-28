@@ -81,8 +81,8 @@ Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ l
 * **Nhánh Image — ~65 chiều:**
   * Dùng **MobileNetV2** pretrained (`torchvision`, chạy CPU, bỏ lớp phân loại để lấy vector `1.280` chiều/ảnh).
   * Chạy trích xuất **1 lần duy nhất cho từng ảnh gốc**, lưu cache ra `.npy`.
-  * Khi ghép `5–10` ảnh thành 1 bài báo cáo giả lập, tổng hợp embedding các ảnh bằng phép gộp (`mean` kết hợp `max` hoặc `std` để không làm "mờ" trường hợp chỉ có 1–2 ảnh AI lẫn trong nhiều ảnh thật).
-  * Giảm chiều bằng `PCA(n_components=64)` *(fit chỉ trên tập Train)* + cờ `has_image` (1 chiều).
+  * Khi ghép `5–8` ảnh thành 1 bài báo cáo giả lập, tổng hợp embedding các ảnh bằng phép gộp cố định **`[mean, std]` (`2.560` chiều; `std = 0` nếu chỉ có 1 ảnh)** để không làm "mờ" trường hợp chỉ có 1–2 ảnh AI lẫn trong nhiều ảnh thật.
+  * Giảm chiều bằng `PCA(n_components=64)` *(fit chỉ trên các bài `has_image == 1` của tập Train)* + cờ `has_image` (1 chiều). *(Luôn giữ riêng biến `has_image` gốc khi ép `pct_ai_image = 0` / `Co_anh_AI = 0`, không đọc từ cột đã `StandardScaler`.)*
 
 * **Chuẩn hóa dữ liệu 2 bước (tránh lấn át khoảng cách):**
   1. **Scale các đặc trưng thống kê trước khi ghép** với `TruncatedSVD(64)` và `PCA(64)` (do thang đo gốc khác xa nhau, ví dụ độ dài câu `15–40` vs. `TTR` `0–1`).
@@ -164,8 +164,9 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 
 ### Checklist rà soát & thẩm định chéo trước khi bảo vệ
 
-* **Ranh giới pipeline rõ ràng:** TV1 xuất nhánh Text (`TruncatedSVD(64)` + thống kê đã scale, fit trên Train) → TV2 xuất nhánh Image (`PCA(64)` + `has_image`, fit trên Train) → TV3 ghép 3 file `features_train/val/test.npz` và fit `StandardScaler` sau ghép chỉ trên Train.
-* **Không bỏ sót mô hình đối chứng trong `03_train_evaluate.ipynb`:** TV3 kiểm soát toàn bộ Baseline (`Dummy*`) và mọi mô hình đối chứng tùy chọn (`KNN`, `Softmax`, `BernoulliNB`) nếu nhóm đưa vào bảng Chương 4.
+* **Ranh giới pipeline rõ ràng:** TV1 xuất nhánh Text (`TruncatedSVD(64)` + thống kê đã scale, fit trên Train) → TV2 xuất nhánh Image (`PCA(64)` của `[mean, std]` fit trên bài có ảnh + `has_image`) → TV3 ghép 3 file `features_train/val/test.npz` và fit `StandardScaler` sau ghép chỉ trên Train.
+* **Phạm vi sprint 6 ngày (29/12–03/01):** chỉ chạy **6 thuật toán chính + Baseline (`DummyRegressor` / `DummyClassifier`)** trong `03a_dt_rf.ipynb`, `03b_clustering.ipynb`, `03c_ridge_svm_summary.ipynb`; **tạm bỏ** các mô hình phụ tùy chọn (`KNN`, `Softmax`, `BernoulliNB`) để kịp bảo vệ ngày `04/01/2027`.
+* **Giới hạn dữ liệu giả lập cần nêu ở Chương 1 & 4.6:** trộn ngẫu nhiên 4–6 đoạn văn tạo nhãn `% AI` có tính rời rạc (VD với 4 đoạn chỉ có `0/25/50/75/100%`). Khi đánh giá Task 1 (`pct_ai_image`), luôn báo cáo thêm metric **riêng trên nhóm bài `has_image == 1`**.
 * **Thẩm định chéo cả 3 thành viên:** Dù mỗi bạn làm sâu 2 thuật toán chính, cả nhóm đều phải nắm vững cách tính & ý nghĩa của **Multi-label (Task 2)** (`MultiOutputClassifier` vs. `ClassifierChain`, thứ tự chuỗi, `Hamming Loss`, `Micro-F1`, `Macro-F1`, `Subset Accuracy`), **bài Chạy tay (Mục 3.3)** và **luồng suy luận 4 mô hình tốt nhất trên Demo** để trả lời trôi chảy khi giảng viên hỏi chéo.
 
 ## 7. Cấu trúc Báo cáo cuối kỳ (theo `TEMPLATE BÁO CÁO CUỐI KỲ.pdf`)
@@ -191,9 +192,9 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 * **CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN:** Kết quả đạt được, mức độ hoàn thành mục tiêu, hạn chế còn tồn tại, *(hướng phát triển để trống — hoàn thiện sau khi có kết quả thực nghiệm)*.
 * **REFERENCES & APPENDIX:** Tài liệu tham khảo (kể cả tham khảo sản phẩm thực tế **GPTZero** — `https://gptzero.me/` — về *human-in-the-loop*, *burstiness*, *perplexity* và highlight cấp độ câu), source code, link GitHub, hướng dẫn cài đặt & chạy, kết quả bổ sung.
 
-## 8. Ghi chú triển khai theo 4 chặng
+## 8. Ghi chú triển khai theo 4 chặng (bám đúng 7 notebook & lịch 29/12–04/01)
 
-1. **Chặng 1:** Viết code `01_prepare_data.ipynb` (đọc **ViDetect** + dataset ảnh, chia `Train/Val/Test` **trước khi trộn**, sinh các bài báo cáo giả lập gồm cả trường hợp có/không có ảnh, tạo nhãn Task 1 + 4 nhãn Multi-label Task 2 theo đúng thứ tự chuỗi + mức cảnh báo Task 3, vẽ phân bố nhãn).
-2. **Chặng 2:** Viết code `02_feature_extraction.ipynb` (chạy **MobileNetV2** CPU 1 lần và cache `.npy` từng ảnh gốc; trích xuất `TF-IDF` + thống kê hành văn tiếng Việt; scale đặc trưng thống kê trước khi ghép, fit `TruncatedSVD`, `PCA`, `StandardScaler` sau ghép **chỉ trên Train**; xuất `features_train/val/test.npz` và lưu preprocessor `.joblib`).
-3. **Chặng 3:** Viết code `03_train_evaluate.ipynb` (huấn luyện & so sánh **6 thuật toán chính + Baseline** trên Task 1–4 kèm `np.clip(0, 100)`, `ClassifierChain` rõ thứ tự vs. `order='random'`, DT `entropy` vs. `gini`, K-Means vs. K-Means++ cố định `random_state` & `n_init=1`, DBSCAN `k-distance`, Ablation Study & Task 3 vs. ngưỡng Task 1; lưu **4 mô hình tốt nhất** `.joblib` và xuất biểu đồ cho Chương 4).
-4. **Chặng 4:** Viết code `app.py` (giao diện Streamlit upload `.docx`/`.pdf` tách chữ & ảnh, chạy suy luận tức thì trên 4 mô hình tốt nhất với `np.clip(0, 100)`, hiển thị `Không có ảnh (N/A)` khi `has_image=0`, `% AI`, thẻ nghi vấn, mức cảnh báo, **highlight câu/đoạn nghi vấn kiểu GPTZero**, khung *"Lý do nghi ngờ"* & câu hỏi gợi ý vấn đáp) và dựng bảng **Chạy tay mục 3.3** cho báo cáo.
+1. **M1 (29/12) — Dữ liệu:** `#1` (TV1 tải **ViDetect**, tạo Drive chung), `#2` (TV2 tải & lọc **1.500–2.000 ảnh**), `#3` (TV3 viết `01_prepare_data.ipynb`: chia `Train/Val/Test` **trước khi trộn**, sinh báo cáo giả lập gồm cả `has_image = 0`, xuất `reports_*.csv` & phân bố nhãn).
+2. **M2 (30/12) — Đặc trưng & Fusion:** `#4` (TV1 viết `src/text_utils.py` + `02a_text_features.ipynb`), `#5` (TV2 viết `02b_image_features.ipynb`: cache **MobileNetV2** `.npy`, gộp cố định **`[mean, std]`**, `PCA(64)` fit trên bài có ảnh tập Train), `#6` (TV3 viết `02c_fuse_features.ipynb`: ghép theo `report_id`, `StandardScaler` sau ghép fit Train → `features_*.npz`).
+3. **M3 (31/12) — Train 6 thuật toán & Đánh giá:** `#7` (TV1: `03a_dt_rf.ipynb`), `#8` (TV2: `03b_clustering.ipynb` → `best_task4.joblib`), `#9` (TV3: `03c_ridge_svm_summary.ipynb` kèm `Dummy*`, `np.clip(0, 100)`, metric `pct_ai_image` riêng trên `has_image == 1`, Ablation, Task 3 vs. ngưỡng Task 1; **chọn siêu tham số & model chỉ trên `val`**, chốt `best_task1..3.joblib` & verify `best_task4.joblib`).
+4. **M4 (01/01) — Demo & Báo cáo (02/01–03/01):** `#10` (TV1: `app.py` với `np.clip(0, 100)`, `N/A` khi `has_image=0`, highlight câu/đoạn kiểu GPTZero, khung *"Lý do nghi ngờ"* & gợi ý câu hỏi vấn đáp; chạy có mạng 1 lần cache weights `MobileNetV2`), `#11` (TV2: Chạy tay 3.3, 3.2, 4.3b/4.4b), `#12` (TV3: Pseudocode 3.4, 4.2, 4.3a/4.4a, 4.5–4.6), `#13` (Cả nhóm đóng băng code, ghép báo cáo, thẩm định chéo → bảo vệ **04/01/2027**).

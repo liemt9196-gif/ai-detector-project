@@ -35,13 +35,13 @@ File này là **nguồn quy tắc duy nhất (Single Source of Truth)** cho cả
    * Mọi mảng đặc trưng `float32`, không `NaN`/`Inf`, căn chỉnh 100% theo `report_id`.
    * `results/*.csv` bắt buộc đúng 9 cột: `member,task,model,variant,split,metric,value,train_time_s,notes`.
 5. **Quy tắc riêng từng Task:**
-   * **Task 1 (Regression):** `Ridge` và `RF` hỗ trợ sẵn multi-output; **bắt buộc `np.clip(y_pred, 0, 100)`** trước khi tính metric và hiển thị Demo. *(Không dùng `SVR` trong luồng chính.)*
+   * **Task 1 (Regression):** `Ridge` và `RF` hỗ trợ sẵn multi-output; **bắt buộc `np.clip(y_pred, 0, 100)`** trước khi tính metric và hiển thị Demo; báo cáo thêm metric `pct_ai_image` **riêng trên tập `has_image == 1`** (tránh điểm đẹp ảo nhờ bài thiếu ảnh `= 0`). *(Không dùng `SVR` trong luồng chính.)*
    * **Task 2 (Multi-label):** đúng thứ tự `config.TASK2_LABELS` = `["Co_van_ban_AI", "Co_anh_AI", "Tu_lam_goc", "Tron_lan_nguoi_AI"]`; `ClassifierChain` chạy cả `order=[0, 1, 2, 3]` và `order="random"`; nhấn mạnh **`Macro-F1`** bên cạnh `Micro-F1`, `Hamming Loss`, `Subset Accuracy`.
    * **Task 3 (Multi-class):** Decision Tree so sánh `criterion="entropy"` vs. `"gini"`; có đối chứng phân loại trực tiếp vs. cắt ngưỡng `<20 / 20–60 / >60` từ Task 1.
    * **Task 4 (Clustering):** cố định `random_state = 42`; so sánh `init="random"` vs. `init="k-means++"` cả ở **`n_init=1`** (`SSE`, `n_iter_`); DBSCAN chọn `eps` bằng biểu đồ `k-distance`.
-6. **Xử lý bài không có ảnh (`has_image = 0`):** 64 chiều PCA = `0.0`, cột cuối = `0.0`, `pct_ai_image = 0.0`, `Co_anh_AI = 0`, `pct_ai_overall = pct_ai_text`. Trên `app.py` hiển thị **`Không có ảnh (N/A)`**.
-7. **Lọc ảnh rác khi Demo:** trong `app.py`, bỏ qua ảnh có rộng hoặc cao `< 64 px` (`config.MIN_IMG_SIZE`).
-8. **Chạy nhẹ trên CPU & Demo offline:** chỉ lưu/nạp **4 mô hình tốt nhất** (`best_task1..4.joblib`) khi suy luận trong `app.py`; thêm highlight câu/đoạn nghi vấn kiểu GPTZero và định vị *human-in-the-loop* (không tự động kết tội).
+6. **Chống rò rỉ khi chọn mô hình:** siêu tham số và mô hình vô địch **CHỈ chọn dựa trên tập `val`**; tập `test` chỉ dùng đúng 1 lần cuối cùng để báo cáo kết quả.
+7. **Phép gộp ảnh cố định & xử lý bài không có ảnh (`has_image = 0`):** MobileNetV2 gộp cố định **`[mean, std]` (`2.560` chiều)**; khi `has_image = 0`, 64 chiều PCA = `0.0`, cột cuối = `0.0`, `pct_ai_image = 0.0`, `Co_anh_AI = 0`, `pct_ai_overall = pct_ai_text`. Luôn đọc cờ **`has_image` gốc** (KHÔNG đọc `X_scaled[:, 136]`). Trên `app.py` hiển thị **`Không có ảnh (N/A)`**.
+8. **Lọc ảnh rác & Demo offline:** trong `app.py`, bỏ qua ảnh có rộng hoặc cao `< 64 px` (`config.MIN_IMG_SIZE`), chạy có mạng ít nhất 1 lần trước ngày 04/01 để cache weights `MobileNetV2` (~14 MB), chỉ nạp **4 mô hình tốt nhất** (`best_task1..4.joblib`), thêm highlight câu/đoạn nghi vấn kiểu GPTZero và định vị *human-in-the-loop* (không tự động kết tội).
 
 ---
 

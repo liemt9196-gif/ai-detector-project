@@ -61,7 +61,7 @@ Lưu tại `data/processed/` (Google Drive).
 | Key | Shape | Dtype | Mô tả |
 | :--- | :--- | :--- | :--- |
 | `report_id` | `(n,)` | `str` | Khớp đúng thứ tự dòng của `reports_*.csv` |
-| `X_image` | `(n, 65)` | `float32` | `PCA(64)` của embedding gộp (`mean` + `max`/`std`; toàn `0` nếu `has_image == 0`) + **cột cuối cùng là `has_image`** (`0.0` hoặc `1.0`) |
+| `X_image` | `(n, 65)` | `float32` | `PCA(64)` của embedding gộp cố định **`[mean, std]` (`2.560` chiều; `std = 0` nếu chỉ có 1 ảnh; toàn `0` nếu `has_image == 0`)** + **cột cuối cùng là `has_image`** (`0.0` hoặc `1.0`) |
 
 ---
 
@@ -78,7 +78,7 @@ Lưu tại `data/processed/` (Google Drive). Đã khớp 100% `report_id` và **
 | `y_task1` | `(n, 2)` | `float32` | `[pct_ai_text, pct_ai_image]` |
 | `y_task2` | `(n, 4)` | `int64` | Đúng thứ tự `config.TASK2_LABELS`: `[Co_van_ban_AI, Co_anh_AI, Tu_lam_goc, Tron_lan_nguoi_AI]` |
 | `y_task3` | `(n,)` | `int64` | `0 = Thap`, `1 = Trung binh`, `2 = Cao` |
-| `has_image` | `(n,)` | `int64` | Cờ `0` hoặc `1` |
+| `has_image` | `(n,)` | `int64` | Cờ `0` hoặc `1` gốc *(dùng biến này để ép `pct_ai_image = 0` / `Co_anh_AI = 0`, KHÔNG đọc từ `X_scaled[:, 136]` vì cột đó đã bị `StandardScaler` biến đổi)* |
 
 ---
 
