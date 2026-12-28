@@ -91,68 +91,68 @@ sequenceDiagram
     TV2-->>TV3: Gửi version Python/sklearn
 
     Note over TV1,GD: M1 — CHỐT DỮ LIỆU (29/12)
-    par Issue #1 và #2 chạy song song
-        TV1->>GD: #1 Tạo Drive chung, up videtect_clean.csv
-        TV1->>GH: #1 Dán link Drive vào README và SETUP
+    par Issue 1 và Issue 2 chạy song song
+        TV1->>GD: Issue 1 - Tạo Drive chung, up videtect_clean.csv
+        TV1->>GH: Issue 1 - Dán link Drive vào README và SETUP
     and
-        TV2->>GD: #2 Up 1.500–2.000 ảnh và images_manifest.csv
+        TV2->>GD: Issue 2 - Up 1.500–2.000 ảnh và images_manifest.csv
     end
-    TV3->>GD: #3 Tải data thô từ TV1 và TV2
-    TV3->>TV3: #3 Chạy 01_prepare_data.ipynb (chia trước khi trộn)
-    TV3->>GD: #3 Up reports_train/val/test.csv
-    TV3->>GH: #3 PR 01_prepare_data.ipynb và hình phân bố nhãn
-    TV1->>GH: Duyệt và Merge PR #3
+    TV3->>GD: Issue 3 - Tải data thô từ TV1 và TV2
+    TV3->>TV3: Issue 3 - Chạy 01_prepare_data.ipynb (chia trước khi trộn)
+    TV3->>GD: Issue 3 - Up reports_train/val/test.csv
+    TV3->>GH: Issue 3 - PR 01_prepare_data.ipynb và hình phân bố nhãn
+    TV1->>GH: Duyệt và Merge PR 3
 
     Note over TV1,GD: M2 — ĐẶC TRƯNG VÀ FUSION (30/12)
     TV1->>GH: git pull và đọc DATA_CONTRACT.md
     TV2->>GH: git pull và đọc DATA_CONTRACT.md
-    par Issue #4 và #5 chạy song song
-        TV1->>GD: #4 Tải reports → chạy 02a → up text_features và text joblib
-        TV1->>GH: #4 PR src/text_utils.py và 02a_text_features.ipynb
+    par Issue 4 và Issue 5 chạy song song
+        TV1->>GD: Issue 4 - Tải reports → chạy 02a → up text_features và text joblib
+        TV1->>GH: Issue 4 - PR src/text_utils.py và 02a_text_features.ipynb
     and
-        TV2->>GD: #5 Tải reports → MobileNetV2 02b → up npy, image_features, pca
-        TV2->>GH: #5 PR 02b_image_features.ipynb
+        TV2->>GD: Issue 5 - Tải reports → MobileNetV2 02b → up npy, image_features, pca
+        TV2->>GH: Issue 5 - PR 02b_image_features.ipynb
     end
-    TV1->>GH: Duyệt và Merge PR #5
+    TV1->>GH: Duyệt và Merge PR 5
     TV3->>GH: git pull và đọc DATA_CONTRACT.md (Mục 4)
-    TV3->>GD: #6 Tải text_features và image_features
-    TV3->>TV3: #6 Chạy 02c_fuse_features.ipynb (StandardScaler fit Train)
-    TV3->>GD: #6 Up features_train/val/test.npz và final_scaler.joblib
-    TV3->>GH: #6 PR 02c_fuse_features.ipynb
-    TV1->>GH: Duyệt và Merge PR #6
+    TV3->>GD: Issue 6 - Tải text_features và image_features
+    TV3->>TV3: Issue 6 - Chạy 02c_fuse_features.ipynb (StandardScaler fit Train)
+    TV3->>GD: Issue 6 - Up features_train/val/test.npz và final_scaler.joblib
+    TV3->>GH: Issue 6 - PR 02c_fuse_features.ipynb
+    TV1->>GH: Duyệt và Merge PR 6
 
     Note over TV1,GD: M3 — TRAIN 6 THUẬT TOÁN VÀ ĐÁNH GIÁ (31/12)
-    par Issue #7, #8 và phần train #9 chạy song song
-        TV1->>GD: #7 Tải features → chạy 03a (DT, RF) → up cand_tv1 joblib
-        TV1->>GH: #7 PR dt_rf_metrics.csv và biểu đồ DT/RF
+    par Issue 7, Issue 8 và phần train Issue 9 chạy song song
+        TV1->>GD: Issue 7 - Tải features → chạy 03a (DT, RF) → up cand_tv1 joblib
+        TV1->>GH: Issue 7 - PR dt_rf_metrics.csv và biểu đồ DT/RF
     and
-        TV2->>GD: #8 Tải features → chạy 03b (K-Means++, DBSCAN) → up best_task4.joblib
-        TV2->>GH: #8 PR clustering_metrics.csv và biểu đồ Clustering
+        TV2->>GD: Issue 8 - Tải features → chạy 03b (K-Means++, DBSCAN) → up best_task4.joblib
+        TV2->>GH: Issue 8 - PR clustering_metrics.csv và biểu đồ Clustering
     and
-        TV3->>GD: #9 Tải features → train Ridge, SVM, Baseline, Ablation
+        TV3->>GD: Issue 9 - Tải features → train Ridge, SVM, Baseline, Ablation
     end
-    TV1->>GH: Duyệt và Merge PR #8
+    TV1->>GH: Duyệt và Merge PR 8
     TV3->>GH: git pull lấy dt_rf và clustering CSV
-    TV3->>GD: #9 Tải cand_tv1, verify best_task4 → up best_task1..3.joblib
-    TV3->>GH: #9 PR summary_all_metrics.csv và biểu đồ Ablation/so sánh
-    TV1->>GH: Duyệt và Merge PR #9
+    TV3->>GD: Issue 9 - Tải cand_tv1, verify best_task4 → up best_task1..3.joblib
+    TV3->>GH: Issue 9 - PR summary_all_metrics.csv và biểu đồ Ablation/so sánh
+    TV1->>GH: Duyệt và Merge PR 9
 
     Note over TV1,GD: M4 — DEMO STREAMLIT (01/01)
     TV1->>GH: git pull lấy code mới nhất
-    TV1->>GD: #10 Tải 5 preprocessors và 4 best_task1..4.joblib
-    TV1->>TV1: #10 Code app.py (highlight GPTZero, N/A 0 ảnh) và test file thật
-    TV1->>GH: #10 PR app.py
+    TV1->>GD: Issue 10 - Tải 5 preprocessors và 4 best_task1..4.joblib
+    TV1->>TV1: Issue 10 - Code app.py (highlight GPTZero, N/A 0 ảnh) và test file thật
+    TV1->>GH: Issue 10 - PR app.py
 
     Note over TV1,GD: BÁO CÁO VÀ ĐÓNG BĂNG (02/01–03/01)
     par Viết báo cáo song song trên Google Docs
         TV1->>TV1: Ch.1, 2.2–2.3 DT/RF, 3.1, 4.1, Ch.5
     and
-        TV2->>TV2: #11 2.1–2.2 ảnh/Cluster, 3.2, 3.3 Chạy tay, 4.3b, 4.4b
+        TV2->>TV2: Issue 11 - 2.1–2.2 ảnh/Cluster, 3.2, 3.3 Chạy tay, 4.3b, 4.4b
     and
-        TV3->>TV3: #12 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3a, 4.4a, 4.5, 4.6
+        TV3->>TV3: Issue 12 - 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3a, 4.4a, 4.5, 4.6
     end
-    TV1->>GH: #13 Đóng băng code, test offline, ghép PDF, chuyển Public nếu cần
-    Note over TV1,TV3: #13 Thẩm định chéo cả nhóm → BÁO CÁO 04/01/2027
+    TV1->>GH: Issue 13 - Đóng băng code, test offline, ghép PDF, chuyển Public nếu cần
+    Note over TV1,TV3: Issue 13 - Thẩm định chéo cả nhóm → BÁO CÁO 04/01/2027
 ```
 
 ## Các mốc bàn giao (báo cáo 04/01/2027)
