@@ -88,7 +88,9 @@ Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ l
   1. **Scale các đặc trưng thống kê trước khi ghép** với `TruncatedSVD(64)` và `PCA(64)` (do thang đo gốc khác xa nhau, ví dụ độ dài câu `15–40` vs. `TTR` `0–1`).
   2. **Áp dụng `StandardScaler` sau khi ghép** *(fit chỉ trên tập Train)* trước khi đưa vào **Ridge, SVM, K-Means/K-Means++ và DBSCAN**.
 
-* **Gợi ý câu hỏi vấn đáp trong Demo:** Dựa trên tổ hợp nhãn nghi vấn (`Co_van_ban_AI`, `Co_anh_AI`, `Tron_lan_nguoi_AI`) và các đoạn văn/hình ảnh có điểm nghi ngờ cao, `app.py` sinh sẵn 2–3 câu hỏi gợi ý để giảng viên dùng khi vấn đáp sinh viên.
+* **Trải nghiệm Demo tham khảo GPTZero (gợi ý câu hỏi vấn đáp & highlight câu nghi vấn):**
+  * **Highlight câu/đoạn nghi vấn (Sentence-level Highlighting kiểu GPTZero):** trên `app.py`, tô màu vàng/đỏ nhẹ cho các câu hoặc đoạn có mật độ từ nối AI cao, độ dài câu quá đều (*burstiness* thấp) hoặc điểm nghi ngờ cao từ mô hình Text — giúp giảng viên khoanh vùng nhanh mà không phải đọc mò toàn bài.
+  * **Khung "Lý do nghi ngờ" & gợi ý câu hỏi vấn đáp:** giải thích ngắn gọn tín hiệu nghi ngờ (VD: *Burstiness thấp*, *từ nối AI dày*, *X/Y ảnh nghi AI*) và sinh sẵn 2–3 câu hỏi gợi ý dựa trên tổ hợp nhãn (`Co_van_ban_AI`, `Co_anh_AI`, `Tron_lan_nguoi_AI`) để giảng viên dùng khi vấn đáp sinh viên.
 
 ## 4. Chiến lược Dữ liệu (Dataset)
 
@@ -175,11 +177,11 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
   * `4.5.` Phân tích và so sánh (so với **Dummy/Majority Baseline**; so sánh *chỉ Text* vs. *chỉ Image* vs. *Multimodal Text + Image*; `MultiOutputClassifier` vs. `ClassifierChain` kèm thứ tự chuỗi vs. `order='random'`; Decision Tree `entropy` vs. `gini`; **Task 3 phân loại trực tiếp** vs. **cắt ngưỡng từ Task 1**).
   * `4.6.` Thảo luận (ưu/nhược điểm, nguyên nhân, trường hợp đoán đúng/sai, khả năng áp dụng thực tế).
 * **CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN:** Kết quả đạt được, mức độ hoàn thành mục tiêu, hạn chế còn tồn tại, *(hướng phát triển để trống — hoàn thiện sau khi có kết quả thực nghiệm)*.
-* **REFERENCES & APPENDIX:** Tài liệu tham khảo, source code, link GitHub, hướng dẫn cài đặt & chạy, kết quả bổ sung.
+* **REFERENCES & APPENDIX:** Tài liệu tham khảo (kể cả tham khảo sản phẩm thực tế **GPTZero** — `https://gptzero.me/` — về *human-in-the-loop*, *burstiness*, *perplexity* và highlight cấp độ câu), source code, link GitHub, hướng dẫn cài đặt & chạy, kết quả bổ sung.
 
 ## 8. Ghi chú triển khai theo 4 chặng
 
 1. **Chặng 1:** Viết code `01_prepare_data.ipynb` (đọc **ViDetect** + dataset ảnh, chia `Train/Val/Test` **trước khi trộn**, sinh các bài báo cáo giả lập gồm cả trường hợp có/không có ảnh, tạo nhãn Task 1 + 4 nhãn Multi-label Task 2 theo đúng thứ tự chuỗi + mức cảnh báo Task 3, vẽ phân bố nhãn).
 2. **Chặng 2:** Viết code `02_feature_extraction.ipynb` (chạy **MobileNetV2** CPU 1 lần và cache `.npy` từng ảnh gốc; trích xuất `TF-IDF` + thống kê hành văn tiếng Việt; scale đặc trưng thống kê trước khi ghép, fit `TruncatedSVD`, `PCA`, `StandardScaler` sau ghép **chỉ trên Train**; xuất `features_train/val/test.npz` và lưu preprocessor `.joblib`).
 3. **Chặng 3:** Viết code `03_train_evaluate.ipynb` (huấn luyện & so sánh **6 thuật toán chính + Baseline** trên Task 1–4 kèm `np.clip(0, 100)`, `ClassifierChain` rõ thứ tự vs. `order='random'`, DT `entropy` vs. `gini`, K-Means vs. K-Means++ cố định `random_state` & `n_init=1`, DBSCAN `k-distance`, Ablation Study & Task 3 vs. ngưỡng Task 1; lưu **4 mô hình tốt nhất** `.joblib` và xuất biểu đồ cho Chương 4).
-4. **Chặng 4:** Viết code `app.py` (giao diện Streamlit upload `.docx`/`.pdf` tách chữ & ảnh, chạy suy luận tức thì trên 4 mô hình tốt nhất với `np.clip(0, 100)`, hiển thị `Không có ảnh (N/A)` khi `has_image=0`, `% AI`, thẻ nghi vấn, mức cảnh báo & câu hỏi gợi ý vấn đáp) và dựng bảng **Chạy tay mục 3.3** cho báo cáo.
+4. **Chặng 4:** Viết code `app.py` (giao diện Streamlit upload `.docx`/`.pdf` tách chữ & ảnh, chạy suy luận tức thì trên 4 mô hình tốt nhất với `np.clip(0, 100)`, hiển thị `Không có ảnh (N/A)` khi `has_image=0`, `% AI`, thẻ nghi vấn, mức cảnh báo, **highlight câu/đoạn nghi vấn kiểu GPTZero**, khung *"Lý do nghi ngờ"* & câu hỏi gợi ý vấn đáp) và dựng bảng **Chạy tay mục 3.3** cho báo cáo.
