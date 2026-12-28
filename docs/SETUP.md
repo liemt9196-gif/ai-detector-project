@@ -133,3 +133,62 @@ git checkout -b tvX-ten-viec    # VD: tv2-image-features
 - [ ] Đã gửi kết quả version `Python` + `sklearn` vào nhóm chat (Mục 4)
 - [ ] Đã đọc qua [README.md](../README.md) và [project_specification.md](project_specification.md)
 - [ ] Đã kiểm tra Issue mình phụ trách ở Milestone `M1` (`#1`, `#2`, `#3`)
+
+---
+
+## 8. Prompt sẵn để copy-paste cho AI (khởi động nhanh cho từng thành viên)
+
+### 8.1. Prompt đọc hiểu toàn bộ Project, xác định giai đoạn hiện tại & việc của mình
+
+Sau khi `git clone` xong, mở AI coding assistant ngay trong thư mục `ai-detector-project`, thay **`[ĐIỀN: TV1 / TV2 / TV3]`** rồi copy-paste nguyên đoạn dưới đây:
+
+```text
+Tôi là thành viên [ĐIỀN: TV1 / TV2 / TV3] trong nhóm 3 người làm đồ án cuối kỳ môn Học máy:
+"Hệ thống Học máy đa phương thức (Text tiếng Việt + Image) và đa nhiệm (Multi-task + Multi-label) hỗ trợ giảng viên sàng lọc tỷ lệ nội dung do AI tạo ra trong báo cáo học thuật (tham khảo định vị human-in-the-loop của GPTZero)."
+
+Deadline báo cáo: 04/01/2027 (làm code & Demo trước từ 29/12–01/01, viết báo cáo sau từ 02/01–03/01).
+Repo GitHub: https://github.com/liemt9196-gif/ai-detector-project
+
+Hãy thực hiện LẦN LƯỢT 3 bước sau (chưa sửa hay tạo code vội):
+
+BƯỚC 1 — Đọc toàn bộ bối cảnh & quy tắc trong repo:
+- `README.md`
+- `docs/project_specification.md`
+- `docs/DATA_CONTRACT.md`
+- `docs/SETUP.md`
+- `src/config.py`
+- Liệt kê các file hiện có trong `notebooks/`, `src/`, `results/`, `figures/`, `models/`, `data/`.
+
+BƯỚC 2 — Xác định giai đoạn hiện tại của project:
+- Kiểm tra `git status`, `git branch`, `git log -n 10 --oneline` (và nếu máy có `gh` CLI đã đăng nhập thì chạy `gh issue list --state all` và `gh pr list --state all` để xem tiến độ các Issue `#1–#13` và Milestone `M1–M4`).
+- Xác định rõ: project đang ở Milestone nào (`M1` / `M2` / `M3` / `M4`), các file bàn giao nào ĐÃ có trên máy/Drive và file nào CHƯA có (đang phải đợi ai).
+
+BƯỚC 3 — Tóm tắt ngắn gọn để tôi bắt tay vào làm ngay:
+1. Tóm tắt kiến trúc project (Text ViDetect + Image MobileNetV2, Early Fusion ~137 chiều, 4 Task, 6 thuật toán chính chia 3 thành viên × 2 thuật toán, luồng 2 giai đoạn: Train/Compare vs. Inference 4 model tốt nhất trên `app.py`).
+2. Vai trò, **2 thuật toán chính**, các file được phép sửa và các Issue thuộc về tôi (`[ĐIỀN: TV1 / TV2 / TV3]`).
+3. Issue kế tiếp tôi cần làm NGAY lúc này, đầu vào cần có từ bạn khác, đầu ra phải nộp (GitHub vs. Google Drive), và lưu ý kỹ thuật quan trọng nhất.
+4. Nếu có Issue nào tôi có thể chuẩn bị trước trong lúc chờ file của thành viên khác, hãy đề xuất cụ thể.
+
+RÀNG BUỘC BẮT BUỘC trong suốt quá trình bạn hỗ trợ tôi:
+- Tuyệt đối KHÔNG tự ý sửa `RANDOM_STATE = 42`, thứ tự `TASK2_LABELS` trong `src/config.py`, hoặc khóa chính `report_id`.
+- KHÔNG sửa file notebook/code của thành viên khác; làm việc trên nhánh riêng (`tvX-ten-viec`) và mở PR ghi `Closes #<số_issue>` chờ TV1 duyệt.
+- Chống Data Leakage: chia Train/Val/Test TRƯỚC KHI trộn dữ liệu; `TfidfVectorizer`, `TruncatedSVD(64)`, `PCA(64)`, `text_stat_scaler`, `final_scaler` CHỈ `.fit()` trên tập `train` (`PCA` chỉ fit trên bài `has_image == 1`).
+- Tuân thủ tuyệt đối tên cột, key `.npz`, dtype (`float32`/`int64`), mã hóa `utf-8-sig` và schema 9 cột `results/*.csv` trong `docs/DATA_CONTRACT.md`.
+- Task 1 bắt buộc `np.clip(y_pred, 0, 100)`; Task 2 `ClassifierChain` nêu rõ thứ tự `[0, 1, 2, 3]` + đối chứng `order="random"` và nhấn mạnh `Macro-F1`; Task 3 so sánh Decision Tree `entropy` vs. `gini`; Task 4 K-Means++ vs. `init="random"` cố định `random_state=42` và thử thêm `n_init=1`, DBSCAN chọn `eps` bằng `k-distance`.
+- KHÔNG commit file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) lên GitHub.
+```
+
+### 8.2. Prompt phụ nếu gặp lỗi khi cài môi trường trên máy
+
+Copy-paste nếu bước cài thư viện ở Mục 3–4 gặp lỗi:
+
+```text
+Tôi là [ĐIỀN: TV1 / TV2 / TV3] đang cài môi trường cho repo `ai-detector-project` theo `docs/SETUP.md` (hệ điều hành: [Windows / macOS / Linux], Python: [phiên bản]).
+Tôi vừa chạy lệnh:
+[DÁN LỆNH ĐÃ CHẠY]
+
+Và nhận được lỗi sau:
+[DÁN TOÀN BỘ LỖI]
+
+Hãy giải thích ngắn gọn nguyên nhân và hướng dẫn lệnh sửa cụ thể để tôi cài đúng gói cần cho vai trò của mình, khớp phiên bản `scikit-learn` với cả nhóm (lưu ý chỉ dùng PyTorch bản CPU nếu cài trên laptop).
+```
