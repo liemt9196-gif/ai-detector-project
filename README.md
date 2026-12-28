@@ -70,94 +70,95 @@ streamlit run app.py
 ```mermaid
 sequenceDiagram
     autonumber
-    participant TV1 as TV1 (Nhóm trưởng)
-    participant TV2 as TV2 (Image & Clustering)
-    participant TV3 as TV3 (Data, Fusion & Eval)
+    participant TV1 as TV1 - Nhóm trưởng
+    participant TV2 as TV2 - Image và Clustering
+    participant TV3 as TV3 - Data, Fusion và Eval
     participant GH as GitHub Repo
     participant GD as Google Drive chung
 
-    Note over TV1,GD: BƯỚC 0 — CÀI ĐẶT & ĐỌC HIỂU (bắt buộc trước khi làm Issue)
+    Note over TV1,GD: BƯỚC 0 — CÀI ĐẶT VÀ ĐỌC HIỂU (bắt buộc trước mọi Issue)
     par Cả 3 thành viên làm song song
-        TV1->>GH: Clone repo, đọc README.md -> docs/SETUP.md -> AGENTS.md
-        TV1->>TV1: Cài môi trường, chạy Prompt 8.1 đọc DATA_CONTRACT.md & project_specification.md
+        TV1->>GH: Clone repo, đọc README → SETUP → AGENTS
+        TV1->>TV1: Cài môi trường, chạy Prompt 8.1
     and
-        TV2->>GH: Clone repo, đọc README.md -> docs/SETUP.md -> AGENTS.md
-        TV2->>TV2: Cài môi trường (hoặc Colab), chạy Prompt 8.1 hiểu bối cảnh & vai trò TV2
+        TV2->>GH: Clone repo, đọc README → SETUP → AGENTS
+        TV2->>TV2: Cài môi trường hoặc Colab, chạy Prompt 8.1
     and
-        TV3->>GH: Clone repo, đọc README.md -> docs/SETUP.md -> AGENTS.md
-        TV3->>TV3: Cài gói nhẹ, chạy Prompt 8.1 hiểu bối cảnh & vai trò TV3
+        TV3->>GH: Clone repo, đọc README → SETUP → AGENTS
+        TV3->>TV3: Cài gói nhẹ, chạy Prompt 8.1
     end
-    TV1-->>TV3: Gửi version Python/sklearn đối chiếu khớp 3 máy
-    TV2-->>TV3: Gửi version Python/sklearn đối chiếu khớp 3 máy
+    TV1-->>TV3: Gửi version Python/sklearn
+    TV2-->>TV3: Gửi version Python/sklearn
 
     Note over TV1,GD: M1 — CHỐT DỮ LIỆU (29/12)
-    par #1 và #2 chạy song song
-        TV1->>GD: #1 Tạo ai_detector_drive (share Editor), up videtect_clean.csv (data/raw/text/)
-        TV1->>GH: #1 Dán link Drive vào README.md & SETUP.md
+    par Issue #1 và #2 chạy song song
+        TV1->>GD: #1 Tạo Drive chung, up videtect_clean.csv
+        TV1->>GH: #1 Dán link Drive vào README và SETUP
     and
-        TV2->>GD: #2 Up 1.500-2.000 ảnh + images_manifest.csv (data/raw/images/)
+        TV2->>GD: #2 Up 1.500–2.000 ảnh và images_manifest.csv
     end
-    TV3->>GD: #3 Tải data thô từ TV1 & TV2
-    TV3->>TV3: #3 Chạy 01_prepare_data.ipynb (chia Train/Val/Test TRƯỚC khi trộn)
-    TV3->>GD: #3 Up reports_train/val/test.csv (data/processed/)
-    TV3->>GH: #3 Mở PR (01_prepare_data.ipynb, figures/label_distribution.png, Closes #3)
-    TV1->>GH: Duyệt & Merge PR #3
+    TV3->>GD: #3 Tải data thô từ TV1 và TV2
+    TV3->>TV3: #3 Chạy 01_prepare_data.ipynb (chia trước khi trộn)
+    TV3->>GD: #3 Up reports_train/val/test.csv
+    TV3->>GH: #3 PR 01_prepare_data.ipynb và hình phân bố nhãn
+    TV1->>GH: Duyệt và Merge PR #3
 
-    Note over TV1,GD: M2 — TRÍCH XUẤT ĐẶC TRƯNG & FUSION (30/12)
-    TV1->>GH: git pull (lấy bản mới nhất + tra DATA_CONTRACT.md)
-    TV2->>GH: git pull (lấy bản mới nhất + tra DATA_CONTRACT.md)
-    par #4 và #5 chạy song song
-        TV1->>GD: #4 Tải reports_*.csv -> chạy 02a_text_features.ipynb (SVD fit Train) -> up text_features_*.npz & text_*.joblib
-        TV1->>GH: #4 PR src/text_utils.py & 02a_text_features.ipynb (Closes #4)
+    Note over TV1,GD: M2 — ĐẶC TRƯNG VÀ FUSION (30/12)
+    TV1->>GH: git pull và đọc DATA_CONTRACT.md
+    TV2->>GH: git pull và đọc DATA_CONTRACT.md
+    par Issue #4 và #5 chạy song song
+        TV1->>GD: #4 Tải reports → chạy 02a → up text_features và text joblib
+        TV1->>GH: #4 PR src/text_utils.py và 02a_text_features.ipynb
     and
-        TV2->>GD: #5 Tải reports_*.csv -> chạy MobileNetV2 (02b_image_features.ipynb) -> up img_emb_*.npy, image_features_*.npz & image_pca.joblib
-        TV2->>GH: #5 PR 02b_image_features.ipynb (Closes #5)
+        TV2->>GD: #5 Tải reports → MobileNetV2 02b → up npy, image_features, pca
+        TV2->>GH: #5 PR 02b_image_features.ipynb
     end
-    TV1->>GH: Duyệt & Merge PR #5
-    TV3->>GH: git pull & đọc DATA_CONTRACT.md (Mục 4)
-    TV3->>GD: #6 Tải text_features_*.npz & image_features_*.npz
-    TV3->>TV3: #6 Chạy 02c_fuse_features.ipynb (khớp report_id + StandardScaler fit Train)
-    TV3->>GD: #6 Up features_train/val/test.npz & final_scaler.joblib
-    TV3->>GH: #6 PR 02c_fuse_features.ipynb (Closes #6)
-    TV1->>GH: Duyệt & Merge PR #6
+    TV1->>GH: Duyệt và Merge PR #5
+    TV3->>GH: git pull và đọc DATA_CONTRACT.md (Mục 4)
+    TV3->>GD: #6 Tải text_features và image_features
+    TV3->>TV3: #6 Chạy 02c_fuse_features.ipynb (StandardScaler fit Train)
+    TV3->>GD: #6 Up features_train/val/test.npz và final_scaler.joblib
+    TV3->>GH: #6 PR 02c_fuse_features.ipynb
+    TV1->>GH: Duyệt và Merge PR #6
 
-    Note over TV1,GD: M3 — TRAIN 6 THUẬT TOÁN & ĐÁNH GIÁ (31/12)
-    par #7, #8 và phần train của #9 chạy song song
-        TV1->>GD: #7 Tải features_*.npz -> chạy 03a_dt_rf.ipynb (DT entropy/gini & RF) -> up cand_tv1_*.joblib
-        TV1->>GH: #7 PR results/dt_rf_metrics.csv & figures/dt_*, rf_* (Closes #7)
+    Note over TV1,GD: M3 — TRAIN 6 THUẬT TOÁN VÀ ĐÁNH GIÁ (31/12)
+    par Issue #7, #8 và phần train #9 chạy song song
+        TV1->>GD: #7 Tải features → chạy 03a (DT, RF) → up cand_tv1 joblib
+        TV1->>GH: #7 PR dt_rf_metrics.csv và biểu đồ DT/RF
     and
-        TV2->>GD: #8 Tải features_*.npz -> chạy 03b_clustering.ipynb (K-Means++ vs random, DBSCAN) -> up best_task4.joblib
-        TV2->>GH: #8 PR results/clustering_metrics.csv & figures/kmeans_*, dbscan_* (Closes #8)
+        TV2->>GD: #8 Tải features → chạy 03b (K-Means++, DBSCAN) → up best_task4.joblib
+        TV2->>GH: #8 PR clustering_metrics.csv và biểu đồ Clustering
     and
-        TV3->>GD: #9 Tải features_*.npz -> train Ridge (np.clip), SVM, Baseline, Ablation
+        TV3->>GD: #9 Tải features → train Ridge, SVM, Baseline, Ablation
     end
-    TV1->>GH: Duyệt & Merge PR #8
-    TV3->>GH: git pull lấy dt_rf_metrics.csv & clustering_metrics.csv
-    TV3->>GD: #9 Tải cand_tv1_*.joblib & verify best_task4.joblib -> chốt & up best_task1..3.joblib
-    TV3->>GH: #9 PR summary_all_metrics.csv, figures/ablation_*, comparison_* (Closes #9)
-    TV1->>GH: Duyệt & Merge PR #9
+    TV1->>GH: Duyệt và Merge PR #8
+    TV3->>GH: git pull lấy dt_rf và clustering CSV
+    TV3->>GD: #9 Tải cand_tv1, verify best_task4 → up best_task1..3.joblib
+    TV3->>GH: #9 PR summary_all_metrics.csv và biểu đồ Ablation/so sánh
+    TV1->>GH: Duyệt và Merge PR #9
 
     Note over TV1,GD: M4 — DEMO STREAMLIT (01/01)
-    TV1->>GH: git pull (lấy src/text_utils.py, config.py mới nhất)
-    TV1->>GD: #10 Tải đủ 5 preprocessors + 4 best_task1..4.joblib về models/
-    TV1->>TV1: #10 Code app.py (highlight câu kiểu GPTZero, N/A khi 0 ảnh, câu hỏi vấn đáp) & test 3 file .docx/.pdf
-    TV1->>GH: #10 PR app.py (Closes #10)
+    TV1->>GH: git pull lấy code mới nhất
+    TV1->>GD: #10 Tải 5 preprocessors và 4 best_task1..4.joblib
+    TV1->>TV1: #10 Code app.py (highlight GPTZero, N/A 0 ảnh) và test file thật
+    TV1->>GH: #10 PR app.py
 
-    Note over TV1,GD: VIẾT BÁO CÁO & ĐÓNG BĂNG (02/01 - 03/01)
-    par Viết báo cáo song song trên Google Docs chung
-        TV1->>TV1: Viết Ch.1, 2.2-2.3 (DT/RF), 3.1, 4.1, Ch.5
+    Note over TV1,GD: BÁO CÁO VÀ ĐÓNG BĂNG (02/01–03/01)
+    par Viết báo cáo song song trên Google Docs
+        TV1->>TV1: Ch.1, 2.2–2.3 DT/RF, 3.1, 4.1, Ch.5
     and
-        TV2->>TV2: #11 Viết 2.1-2.2 (ảnh/Cluster), 3.2 flowchart, 3.3 Chạy tay, 4.3b & 4.4b
+        TV2->>TV2: #11 2.1–2.2 ảnh/Cluster, 3.2, 3.3 Chạy tay, 4.3b, 4.4b
     and
-        TV3->>TV3: #12 Viết 2.2-2.3 (Ridge/SVM), 3.4 Pseudocode, 4.2, 4.3a, 4.4a, 4.5, 4.6
+        TV3->>TV3: #12 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3a, 4.4a, 4.5, 4.6
     end
-    TV1->>GH: #13 Đóng băng code, kiểm tra app.py offline, quay video dự phòng, ghép PDF & chuyển Public nếu cần
-    Note over TV1,TV3: #13 Cả nhóm thẩm định chéo (Task 2 Multi-label, Mục 3.3, luồng 4 model) -> BÁO CÁO 04/01
+    TV1->>GH: #13 Đóng băng code, test offline, ghép PDF, chuyển Public nếu cần
+    Note over TV1,TV3: #13 Thẩm định chéo cả nhóm → BÁO CÁO 04/01/2027
 ```
 
 ## Các mốc bàn giao (báo cáo 04/01/2027)
 
-* **Tối 29/12:** TV1 & TV2 up data thô lên Drive → TV3 chốt `reports_train/val/test.csv`.
-* **Tối 30/12:** TV1 & TV2 up đặc trưng Text & Image → TV3 chốt `features_train/val/test.npz`.
-* **Tối 01/01:** TV1 & TV2 xuất `results/*.csv` + model → TV3 chốt 4 file `best_task*.joblib`.
-* **Tối 03/01:** Đóng băng code, hoàn thiện báo cáo, slide & thẩm định chéo.
+* **Tối 29/12 (M1):** TV1 & TV2 up data thô lên Drive → TV3 chốt `reports_train/val/test.csv`.
+* **Tối 30/12 (M2):** TV1 & TV2 up đặc trưng Text & Image → TV3 chốt `features_train/val/test.npz`.
+* **Tối 31/12 (M3):** TV1 & TV2 xuất `results/*.csv` + TV2 chốt `best_task4.joblib` → TV3 chốt `summary_all_metrics.csv` & `best_task1..3.joblib`.
+* **Tối 01/01 (M4):** TV1 hoàn thiện & test thật Demo `app.py`.
+* **02/01 – 03/01:** Viết báo cáo, đóng băng code, thẩm định chéo & tập bảo vệ (`#13`).
