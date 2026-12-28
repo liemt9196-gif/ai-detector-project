@@ -13,6 +13,7 @@ Closes #
 - [ ] Tuân thủ đúng `docs/DATA_CONTRACT.md` (tên cột, key `.npz`, schema `results/*.csv`, mã hóa `utf-8-sig`)
 - [ ] Không thay đổi `RANDOM_STATE = 42`, `TASK2_LABELS`, hoặc `report_id`
 - [ ] Không commit file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`)
+- [ ] Nếu là PR M3: chỉ chọn siêu tham số & model tốt nhất trên `val` (`test` chỉ báo cáo 1 lần)
 - [ ] Notebook chạy lại từ đầu đến cuối không lỗi
 
 ## Kết quả chính / Ghi chú ngắn

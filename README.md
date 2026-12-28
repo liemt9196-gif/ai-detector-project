@@ -34,7 +34,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `data/raw/images/` | Chứa **1.500–2.000 ảnh** AI vs. Human (`human/`, `ai/`, `images_manifest.csv`) do TV2 chuẩn bị (`#2`). | Google Drive |
 | `data/cache/` | Cache embedding **MobileNetV2** từng ảnh gốc (`img_emb_*.npy`, `img_index_*.csv`) do TV2 tạo (`#5`) để không phải chạy lại. | Google Drive |
 | `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
-| `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`) và 4 mô hình tốt nhất (`best_task1..4.joblib`) để `app.py` nạp chạy tức thì. | Google Drive |
+| `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`), `best_task4.joblib` (TV2) và `best_task1..3.joblib` (TV3) để `app.py` nạp chạy tức thì. | Google Drive |
 | `docs/` | Tập trung toàn bộ tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu). | GitHub |
 | `notebooks/` | 7 notebook tách riêng theo chủ sở hữu (`01`, `02a/b/c`, `03a/b/c`) để làm song song, tránh merge conflict. | GitHub |
 | `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
@@ -46,6 +46,8 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `.gitignore` | Chặn file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) không bị đẩy nhầm lên GitHub. | GitHub |
 
 ## Cài đặt môi trường
+
+Xem hướng dẫn đầy đủ theo từng thành viên (`TV1` / `TV2` / `TV3`) và kiểm tra phiên bản `scikit-learn` tại **[docs/SETUP.md](docs/SETUP.md)**. Lệnh cài đầy đủ (máy TV1 / Demo):
 
 ```bash
 pip install -r requirements.txt
@@ -63,7 +65,7 @@ streamlit run app.py
 1. **Không sửa trực tiếp** `RANDOM_STATE = 42` và thứ tự `TASK2_LABELS` trong `src/config.py` khi chưa thống nhất cả nhóm.
 2. Sau khi `01_prepare_data.ipynb` xuất `reports_train/val/test.csv`, **không tự ý đổi `report_id`**.
 3. Dữ liệu nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) chia sẻ qua **Google Drive chung** theo đúng cấu trúc thư mục ở trên.
-4. Mỗi thành viên chỉ sửa notebook của mình (hoặc làm trên nhánh `tv1`, `tv2`, `tv3`) và luôn chạy `git pull --rebase` trước khi `git push`.
+4. Mỗi thành viên chỉ sửa file của mình (làm trên nhánh riêng `tvX-ten-viec`, mở PR ghi `Closes #<số_issue>`) và luôn chạy `git pull --rebase` trước khi `git push`.
 
 ## Sơ đồ tuần tự phối hợp cả nhóm (Bước 0 → 04/01/2027)
 
