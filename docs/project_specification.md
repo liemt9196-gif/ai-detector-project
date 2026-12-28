@@ -1,0 +1,185 @@
+# Project Specification: Hệ thống Học máy Đa phương thức (Text + Image) hỗ trợ Giảng viên sàng lọc tỷ lệ nội dung do AI tạo ra
+
+> **Mục đích tài liệu:** File này tổng hợp toàn bộ thông tin, yêu cầu môn học, phạm vi dữ liệu, **6 thuật toán chính (chia đều 3 thành viên × 2 thuật toán)**, phân công nhóm và cấu trúc báo cáo cuối kỳ. Dùng để hướng dẫn triển khai chi tiết từng bước (code, thực nghiệm, demo, báo cáo).
+
+## 1. Thông tin tổng quan
+
+* **Môn học:** Học máy (Machine Learning) — Project cuối kỳ.
+* **Quy mô nhóm:** 3 thành viên (mỗi thành viên phụ trách **2 thuật toán chính**).
+* **Môi trường thực thi:** Hoàn toàn trên **laptop cá nhân** (CPU, không yêu cầu GPU rời).
+* **Ngôn ngữ văn bản chính:** **Tiếng Việt**.
+* **Góc nhìn bài toán (Use Case):** Đứng từ góc nhìn của **giảng viên trong mùa chấm bài cuối kỳ**, sử dụng hệ thống như một trợ lý *human-in-the-loop* để sàng lọc ưu tiên các bài nộp (`.docx`, `.pdf`), ước lượng tỷ lệ `% AI`, khoanh vùng nghi vấn và gợi ý câu hỏi vấn đáp — **không tự động kết tội hay trừ điểm tự động**.
+* **Định hướng đề tài:** **Multimodal (Text + Image)** + **Multi-task Learning** *(trên nền biểu diễn đặc trưng dùng chung — Shared Multimodal Representation)* + **Multi-label Classification**.
+
+### Tên đề tài gợi ý
+
+1. *Xây dựng hệ thống Học máy đa nhiệm (Multi-task) và đa nhãn (Multi-label) dự đoán tỷ lệ nội dung do AI tạo ra trong báo cáo học thuật tiếng Việt (Text & Image).*
+2. *Ứng dụng Học máy đa phương thức (Text + Image) hỗ trợ giảng viên sàng lọc gian lận học thuật trong bài nộp cuối kỳ.*
+
+## 2. Yêu cầu cốt lõi & Ràng buộc kỹ thuật
+
+1. **Bắt buộc có:**
+   * **Multi-task Learning** (thực hiện đồng thời 4 tác vụ trên cùng biểu diễn đặc trưng đa phương thức: Hồi quy `% AI`, Phân loại đa nhãn, Phân loại đa lớp, và Phân cụm bổ sung).
+   * **Multi-label Classification** (một bài nộp có thể bật nhiều nhãn đặc điểm cùng lúc).
+
+2. **Đầu vào (Multimodal):** **Text (văn bản báo cáo tiếng Việt)** + **Image (hình ảnh, sơ đồ, biểu đồ minh họa trong báo cáo)** — ghép theo hướng **Early Fusion** (kèm thực nghiệm đối chứng *Chỉ Text* vs. *Chỉ Image* vs. *Multimodal*).
+
+3. **Chốt đúng 6 thuật toán chính (100% đã học trên lớp, 6 họ khác nhau):**
+   1. **Decision Tree** *(Classification — `criterion='entropy'` vs. `criterion='gini'`)*
+   2. **Random Forest** *(Classification & Regression)*
+   3. **Ridge Regression** *(Linear Regression + L2 Regularization — multi-output)*
+   4. **SVM** *(Classification — `LinearSVC` / `SVC`)*
+   5. **K-Means++** *(Centroid Clustering — so sánh `init='random'` vs. `init='k-means++'`)*
+   6. **DBSCAN** *(Density Clustering — $\varepsilon$, `MinPts`, phát hiện điểm nhiễu `Noise = -1`)*
+
+   *(Mốc tham chiếu bắt buộc ở Mục 4.5: `DummyRegressor` / `DummyClassifier` — chỉ là Baseline, không tính vào 6 thuật toán chính. Mô hình đối chứng tùy chọn — chỉ chạy thêm nếu còn thời gian, **do TV3 phụ trách**: `KNN`, `Softmax Regression`, `BernoulliNB` (cần đặc trưng nhị phân `{0, 1}` riêng); **không** dùng `SVR` trong luồng chính. Tiền xử lý & mở rộng dữ liệu phi cấu trúc: `StandardScaler` / `MinMaxScaler`, `PCA`, `TruncatedSVD`, `TF-IDF`, `MobileNetV2` feature extractor, `MultiOutputClassifier` / `ClassifierChain`.)*
+
+4. **Nguyên tắc tối ưu trên laptop cá nhân (CPU) & chống Data Leakage:**
+   * **Chia tập `Train / Validation / Test` trước khi trộn dữ liệu** để không rò rỉ đoạn văn/ảnh gốc giữa các tập.
+   * **Cache embedding MobileNetV2 từng ảnh gốc 1 lần ra file `.npy`** để tái sử dụng nhanh khi trộn nhiều bài báo cáo giả lập, tinh chỉnh siêu tham số và demo.
+   * **Mọi phép biến đổi có học tham số** (`TfidfVectorizer`, `TruncatedSVD`, `PCA`, `StandardScaler` / `MinMaxScaler`) **chỉ được `.fit()` trên tập Train**, sau đó `.transform()` lên Validation và Test.
+   * **Scale các đặc trưng thống kê trước khi ghép** với `TruncatedSVD(64)` + `PCA(64)`, và **áp dụng `StandardScaler` sau khi ghép** trước khi đưa vào **Ridge, SVM, K-Means/K-Means++, DBSCAN**.
+   * Lưu **4 mô hình tốt nhất** (1 mô hình/tác vụ) bằng `joblib.dump()` để app Streamlit phản hồi tức thì; dùng `n_jobs=-1` cho Random Forest / GridSearchCV.
+
+## 3. Thiết kế bài toán & Kiến trúc hệ thống
+
+### 3.1. Các tác vụ (Multi-task)
+
+> **Lưu ý học thuật:** Trong Machine Learning cổ điển (`scikit-learn`), *Multi-task* được triển khai theo hướng **biểu diễn đặc trưng đa phương thức dùng chung (Shared Multimodal Representation) kết hợp nhiều đầu ra/mục tiêu**. Trong lúc **train/thực nghiệm**, các thuật toán được so sánh để chọn ra mô hình tốt nhất; còn khi **chạy Demo**, hệ thống chỉ trích xuất đặc trưng **1 lần** rồi chạy **4 mô hình tốt nhất đã lưu** (1 mô hình/tác vụ).
+
+| Task | Tên nhiệm vụ | Loại bài toán | Đầu ra | Thuật toán so sánh | Lưu ý kỹ thuật quan trọng | Metrics đánh giá |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Task 1** | Dự đoán `% AI` trong văn bản & `% ảnh nghi do AI` | Multi-output Regression | 2 giá trị liên tục `0.0 – 100.0` (`pct_ai_text`, `pct_ai_image`) + `pct_ai_overall` | • Baseline: `DummyRegressor(mean)`<br>• **Ridge Regression** *(TV3)*<br>• **Random Forest Regressor** *(TV1)* | • Cả `Ridge` và `RandomForestRegressor` đều **hỗ trợ sẵn multi-output** trong `scikit-learn`.<br>• Bắt buộc **`np.clip(y_pred, 0, 100)`** trước khi đánh giá và hiển thị Demo (vì `Ridge` có thể dự đoán `< 0` hoặc `> 100`). | `MAE`, `RMSE`, $R^2$ |
+| **Task 2** | Gắn thẻ dạng nghi vấn *(Bắt buộc)* | **Multi-label Classification** | Vector nhị phân `[Co_van_ban_AI, Co_anh_AI, Tu_lam_goc, Tron_lan_nguoi_AI]` | • Khung: **`MultiOutputClassifier`** vs. **`ClassifierChain`**<br>• **Random Forest Classifier** *(TV1)*<br>• **SVM (`LinearSVC`)** *(TV3)* | • Với **`ClassifierChain`**, nêu rõ **thứ tự chuỗi nhãn**: `Co_van_ban_AI` → `Co_anh_AI` → `Tu_lam_goc` → `Tron_lan_nguoi_AI` (2 nhãn nguồn độc lập → 2 nhãn phái sinh) và thử thêm `order='random'`.<br>• Nhấn mạnh **`Macro-F1`** bên cạnh `Micro-F1` nếu phân bố nhãn mất cân bằng. | `Hamming Loss`, `Micro-F1`, `Macro-F1`, `Subset Accuracy` |
+| **Task 3** | Phân mức độ cảnh báo cho giảng viên | Multi-class Classification | `Thấp (< 20%)` / `Trung bình (20–60%)` / `Cao (> 60%)` | • Baseline: `DummyClassifier`<br>• **Decision Tree** (`entropy` vs. `gini`) *(TV1)*<br>• **Random Forest Classifier** *(TV1)*<br>• **SVM** (Linear/RBF) *(TV3)* | • So sánh trực tiếp `criterion='entropy'` và `criterion='gini'` cho Decision Tree (rất hợp trực quan hóa cây & chạy tay Mục 3.3).<br>• Ở Mục 4.5, **so sánh phân loại trực tiếp Task 3 với cắt ngưỡng từ kết quả `% AI` của Task 1**. | `Accuracy`, `Macro-F1`, `Confusion Matrix` |
+| **Task 4** | Gom nhóm phong cách bài nộp bất thường *(Bổ sung)* | Clustering (Unsupervised) | Nhãn cụm (Cluster ID) / Điểm nhiễu (`Noise = -1`) | • **K-Means++** *(so sánh `init='random'`)* *(TV2)*<br>• **DBSCAN** ($\varepsilon$, `MinPts`) *(TV2)* | • Cố định cùng `random_state` khi so sánh `init='random'` vs. `init='k-means++'`, và **thử thêm `n_init=1`** để thấy rõ lợi thế khởi tạo của K-Means++ về **SSE và số vòng hội tụ**.<br>• Chọn `k` bằng **Elbow (SSE)** & **Silhouette Score**.<br>• Chọn $\varepsilon$ cho DBSCAN bằng biểu đồ **k-distance** để phát hiện điểm nhiễu (`Noise = -1`). | `SSE (Inertia)`, `n_iter_`, `Silhouette Score`, `% Noise` (DBSCAN) |
+
+### 3.2. Định nghĩa nhãn & công thức tổng hợp (Ground Truth sạch)
+
+Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ liệu:
+
+| Thứ tự chuỗi (`ClassifierChain`) | Nhãn nhị phân | Điều kiện bật (`= 1`) | Ý nghĩa với giảng viên |
+| :---: | :--- | :--- | :--- |
+| 1 | `Co_van_ban_AI` | `pct_ai_text > 0` | Bài có chứa ít nhất một đoạn văn do AI sinh ra. |
+| 2 | `Co_anh_AI` | `has_image == 1` **và** `pct_ai_image > 0` | Bài có hình ảnh và chứa ít nhất một ảnh nghi do AI tạo. |
+| 3 | `Tu_lam_goc` | `pct_ai_text == 0` **và** `pct_ai_image == 0` | Bài hoàn toàn không chứa nội dung AI ở cả hai phương thức. |
+| 4 | `Tron_lan_nguoi_AI` | `0 < pct_ai_overall < 100` | Bài có sự pha trộn giữa nội dung người làm và nội dung AI. |
+
+**Công thức tính `pct_ai_overall` và xử lý bài không có ảnh (*missing modality*):**
+
+* Thêm đặc trưng cờ `has_image` (`1` nếu bài có ảnh, `0` nếu không có ảnh).
+* Nếu `has_image == 1`: `pct_ai_overall = 0.7 * pct_ai_text + 0.3 * pct_ai_image`.
+* Nếu `has_image == 0`: vector đặc trưng ảnh gán toàn `0`, `pct_ai_image = 0.0`, `Co_anh_AI = 0`, `pct_ai_overall = pct_ai_text` (trên giao diện `app.py` hiển thị **`Không có ảnh (N/A)`** để tránh hiểu nhầm).
+
+### 3.3. Đặc trưng đầu vào (Feature Engineering — cân bằng ~137 chiều)
+
+* **Nhánh Text (Tiếng Việt) — ~72 chiều:**
+  * `TfidfVectorizer(max_features=3000)` (word/char n-gram) → giảm chiều bằng `TruncatedSVD(n_components=64)` *(fit chỉ trên tập Train)*.
+  * Đặc trưng thống kê hành văn tiếng Việt (~8 đặc trưng): *Burstiness* (độ lệch chuẩn độ dài câu), *Type-Token Ratio* (độ đa dạng từ vựng), độ dài trung bình từ và câu, mật độ từ nối/cụm từ quen thuộc của AI tiếng Việt (*"tóm lại"*, *"nhìn chung"*, *"bên cạnh đó"*, *"hơn nữa"*, *"điều này cho thấy"*, *"không thể phủ nhận"*, *"đóng vai trò quan trọng"*, ...), tỷ lệ dấu câu/gạch đầu dòng.
+  * Tách câu bằng regex xử lý cẩn thận số thập phân và từ viết tắt (không bắt buộc cài `underthesea`/`pyvi` để tránh lỗi build trên Windows).
+
+* **Nhánh Image — ~65 chiều:**
+  * Dùng **MobileNetV2** pretrained (`torchvision`, chạy CPU, bỏ lớp phân loại để lấy vector `1.280` chiều/ảnh).
+  * Chạy trích xuất **1 lần duy nhất cho từng ảnh gốc**, lưu cache ra `.npy`.
+  * Khi ghép `5–10` ảnh thành 1 bài báo cáo giả lập, tổng hợp embedding các ảnh bằng phép gộp (`mean` kết hợp `max` hoặc `std` để không làm "mờ" trường hợp chỉ có 1–2 ảnh AI lẫn trong nhiều ảnh thật).
+  * Giảm chiều bằng `PCA(n_components=64)` *(fit chỉ trên tập Train)* + cờ `has_image` (1 chiều).
+
+* **Chuẩn hóa dữ liệu 2 bước (tránh lấn át khoảng cách):**
+  1. **Scale các đặc trưng thống kê trước khi ghép** với `TruncatedSVD(64)` và `PCA(64)` (do thang đo gốc khác xa nhau, ví dụ độ dài câu `15–40` vs. `TTR` `0–1`).
+  2. **Áp dụng `StandardScaler` sau khi ghép** *(fit chỉ trên tập Train)* trước khi đưa vào **Ridge, SVM, K-Means/K-Means++ và DBSCAN**.
+
+* **Gợi ý câu hỏi vấn đáp trong Demo:** Dựa trên tổ hợp nhãn nghi vấn (`Co_van_ban_AI`, `Co_anh_AI`, `Tron_lan_nguoi_AI`) và các đoạn văn/hình ảnh có điểm nghi ngờ cao, `app.py` sinh sẵn 2–3 câu hỏi gợi ý để giảng viên dùng khi vấn đáp sinh viên.
+
+## 4. Chiến lược Dữ liệu (Dataset)
+
+* **Nguồn dữ liệu công khai (Kaggle / Hugging Face / GitHub):**
+  * **Nhánh Text (Tiếng Việt):** **ViDetect** (~6.800 bài luận cân bằng Người vs. AI).
+  * **Nhánh Image:** **AI vs. Human-Generated Images Dataset** (lấy khoảng `2.000 – 5.000` ảnh cân bằng Thật vs. AI, resize về `224×224` để khớp đầu vào MobileNetV2; hạn chế dùng CIFAKE `32×32` do độ phân giải quá thấp).
+  * *(Khuyến nghị giảm Domain Shift khi Demo)*: Bổ sung khoảng `100–200` ảnh sơ đồ/biểu đồ/ảnh chụp màn hình học thuật thật (gán nhãn `Thật = 0`) chia đều vào `Train / Val / Test` để giảm báo động giả khi demo upload báo cáo `.docx` / `.pdf` có hình vẽ draw.io hoặc biểu đồ matplotlib.
+
+* **Cách tạo nhãn `% AI` và `Multi-label` (Data Mixing):**
+  1. **Chia tập `Train / Validation / Test` (70% / 15% / 15%) trước khi trộn** (có thể dùng `GroupShuffleSplit` nếu có metadata chủ đề) trên cả tập văn bản gốc và tập ảnh gốc.
+  2. Trong **riêng từng tập** (`train`, `val`, `test`), chạy script Python trộn ngẫu nhiên các đoạn văn (4–6 đoạn) và ghép ngẫu nhiên 0 hoặc 5–10 ảnh (tạo thêm một tỷ lệ nhỏ bài không có ảnh để mô hình học đúng trường hợp `has_image = 0`) thành **các bài báo cáo giả lập**.
+  3. Sinh đồng thời nhãn Task 1 (`pct_ai_text`, `pct_ai_image`, `pct_ai_overall`), Task 2 (4 nhãn nhị phân ở Mục 3.2), và Task 3 (`Thấp / Trung bình / Cao`).
+  4. Kiểm tra và báo cáo **phân bố từng nhãn** (nếu `Tu_lam_goc` ít hơn các nhãn khác, giải thích rõ vai trò của `Macro-F1`).
+
+## 5. Cấu trúc thư mục Project & Thư viện
+
+```text
+ai_detector_project/
+├── data/
+│   ├── raw/
+│   │   ├── text/                     # Dataset ViDetect tiếng Việt (Người vs AI)
+│   │   └── images/                   # Dataset ảnh AI vs Human (2.000–5.000 ảnh, 224×224)
+│   ├── cache/
+│   │   ├── img_emb_train.npy         # Embedding MobileNetV2 từng ảnh gốc (tập Train)
+│   │   ├── img_emb_val.npy           # Embedding MobileNetV2 từng ảnh gốc (tập Val)
+│   │   └── img_emb_test.npy          # Embedding MobileNetV2 từng ảnh gốc (tập Test)
+│   └── processed/
+│       ├── reports_train.csv         # Bài báo cáo giả lập + nhãn (sau chia & trộn)
+│       ├── reports_val.csv
+│       ├── reports_test.csv
+│       ├── features_train.npz        # Đặc trưng liên tục (đã scale trước & sau ghép)
+│       ├── features_val.npz
+│       └── features_test.npz
+├── models/                           # Lưu preprocessor (TF-IDF/SVD/PCA/Scaler) & 4 models tốt nhất (.joblib)
+├── notebooks/
+│   ├── 01_prepare_data.ipynb         # Chia Train/Val/Test trước, trộn dữ liệu & sinh nhãn
+│   ├── 02_feature_extraction.ipynb   # MobileNetV2 cache .npy, TF-IDF + thống kê TV, SVD/PCA & scaling (fit Train)
+│   └── 03_train_evaluate.ipynb       # Train 6 thuật toán chính + Baseline, Ablation & xuất biểu đồ
+├── app.py                            # Giao diện Demo Streamlit (upload .docx/.pdf -> xuất kết quả & câu hỏi vấn đáp)
+└── requirements.txt                  # Danh sách thư viện
+```
+
+### Thư viện Python cần thiết
+
+```bash
+pip install numpy pandas scikit-learn matplotlib seaborn scipy pillow opencv-python joblib streamlit python-docx pymupdf
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+*(Dùng PyTorch bản CPU gọn nhẹ cho **MobileNetV2**; `python-docx` và `pymupdf` dùng để tách chữ và ảnh từ file `.docx` / `.pdf` trong giao diện Demo).*
+
+## 6. Phân công công việc (3 thành viên × 2 thuật toán chính)
+
+| Thành viên | 2 thuật toán chính phụ trách | Phần Code phụ trách | Phần Báo cáo (theo Template) |
+| :--- | :--- | :--- | :--- |
+| **Thành viên 1** *(Nhóm trưởng)* | 1. **Decision Tree** (`entropy` vs. `gini`)<br>2. **Random Forest** (Cls & Reg) | • Tải **ViDetect**, chia tập & trộn dữ liệu Text; rút đặc trưng `TF-IDF` + thống kê tiếng Việt; **fit `TruncatedSVD(64)` & scale thống kê chỉ trên Train** rồi xuất nhánh Text (`train/val/test`).<br>• Train & tune **Decision Tree** (Task 3) và **Random Forest** (Task 1, 2, 3).<br>• Xây dựng app **Streamlit (`app.py`)** kèm `np.clip(0, 100)`, hiển thị `N/A` khi `has_image=0` và gợi ý câu hỏi vấn đáp. | **Chương 1**, lý thuyết **DT & RF** (Mục 2.2–2.3), **Mục 3.1** (Kiến trúc tổng thể & sơ đồ), **Mục 4.1** (Dữ liệu, phân bố nhãn & tiền xử lý), **Chương 5**, ghép & rà soát báo cáo. |
+| **Thành viên 2** | 3. **K-Means++** *(vs. `init='random'`)*<br>4. **DBSCAN** ($\varepsilon$, `MinPts`) | • Tải & resize ảnh (`224×224`, bổ sung ảnh sơ đồ/biểu đồ thật nếu có); trích xuất & cache embedding **MobileNetV2** (`.npy`); gộp vector & **fit `PCA(64)` chỉ trên Train**, kèm cờ `has_image`, xuất nhánh Image (`train/val/test`).<br>• Train & tune **K-Means++** (cố định `random_state`, so sánh `n_init=1`, Elbow/Silhouette) và **DBSCAN** (`k-distance` plot, tách `Noise = -1`).<br>• Vẽ biểu đồ EDA & phân cụm. | **Mục 2.1–2.2** (Multimodal Early Fusion, MobileNetV2, PCA, K-Means++, DBSCAN), **Mục 3.2** (Các bước & flowchart), **Mục 3.3** *(Chạy tay — Manual Execution)*, phần Clustering ở **Mục 4.3 – 4.4**. |
+| **Thành viên 3** | 5. **Ridge Regression**<br>6. **SVM** (`LinearSVC` / `SVC`) | • **Ghép 2 nhánh Text (TV1) + Image (TV2)** thành `features_train/val/test.npz` *(không gộp chung 1 file `.csv` để tránh nhầm Train/Test)*; **fit `StandardScaler` sau khi ghép chỉ trên Train** rồi `.transform()` cho Val/Test.<br>• Train & tune **Ridge Regression** (Task 1 + `np.clip(0, 100)`) và **SVM** (Task 2 `MultiOutputClassifier` vs. `ClassifierChain` rõ thứ tự & `order='random'`; Task 3).<br>• Phụ trách **Baseline bắt buộc (`DummyRegressor` / `DummyClassifier`)**, các mô hình đối chứng tùy chọn nếu nhóm chạy thêm (`KNN`, `Softmax Regression`, `BernoulliNB` với nhánh nhị phân riêng), **Ablation** (*Chỉ Text* vs. *Chỉ Image* vs. *Multimodal*), đối chứng *Task 3 trực tiếp vs. cắt ngưỡng Task 1*; lưu `.joblib`. | Lý thuyết **Ridge & SVM** (Mục 2.2–2.3), **Mục 3.4** (Pseudocode Training & Inference), **Mục 4.2, 4.4, 4.5, 4.6** (Cấu hình laptop, kết quả, bảng so sánh & thảo luận). |
+
+### Checklist rà soát & thẩm định chéo trước khi bảo vệ
+
+* **Ranh giới pipeline rõ ràng:** TV1 xuất nhánh Text (`TruncatedSVD(64)` + thống kê đã scale, fit trên Train) → TV2 xuất nhánh Image (`PCA(64)` + `has_image`, fit trên Train) → TV3 ghép 3 file `features_train/val/test.npz` và fit `StandardScaler` sau ghép chỉ trên Train.
+* **Không bỏ sót mô hình đối chứng trong `03_train_evaluate.ipynb`:** TV3 kiểm soát toàn bộ Baseline (`Dummy*`) và mọi mô hình đối chứng tùy chọn (`KNN`, `Softmax`, `BernoulliNB`) nếu nhóm đưa vào bảng Chương 4.
+* **Thẩm định chéo cả 3 thành viên:** Dù mỗi bạn làm sâu 2 thuật toán chính, cả nhóm đều phải nắm vững cách tính & ý nghĩa của **Multi-label (Task 2)** (`MultiOutputClassifier` vs. `ClassifierChain`, thứ tự chuỗi, `Hamming Loss`, `Micro-F1`, `Macro-F1`, `Subset Accuracy`), **bài Chạy tay (Mục 3.3)** và **luồng suy luận 4 mô hình tốt nhất trên Demo** để trả lời trôi chảy khi giảng viên hỏi chéo.
+
+## 7. Cấu trúc Báo cáo cuối kỳ (theo `TEMPLATE BÁO CÁO CUỐI KỲ.pdf`)
+
+* **Trang bìa:** Theo mẫu chung của trường/khoa.
+* **CHƯƠNG 1. GIỚI THIỆU BÀI TOÁN:** Bối cảnh giảng viên chấm bài cuối kỳ, đầu vào (Text tiếng Việt + Image), đầu ra (Multi-task + Multi-label), mục tiêu, điều kiện & giới hạn (*human-in-the-loop*, lệch miền dữ liệu ảnh sơ đồ/biểu đồ, mất cân bằng nhãn, không tự động kết tội).
+* **CHƯƠNG 2. CƠ SỞ LÝ THUYẾT VÀ MÔ HÌNH LIÊN QUAN:**
+  * `2.1.` Kiến thức nền tảng (Multimodal Early Fusion, Multi-task trên biểu diễn dùng chung, Multi-label, TF-IDF, Burstiness, MobileNetV2 Feature Extractor, TruncatedSVD/PCA, Min-Max/StandardScaler).
+  * `2.2.` **6 thuật toán chính** (Decision Tree `entropy`/`gini`, Random Forest, Ridge Regression, SVM, K-Means/K-Means++, DBSCAN).
+  * `2.3.` Lựa chọn mô hình và giải thích lý do phù hợp với đề tài & cấu hình CPU laptop.
+* **CHƯƠNG 3. MÔ HÌNH TRIỂN KHAI / ĐỀ XUẤT *(Chương trọng tâm)*:**
+  * `3.1.` Kiến trúc tổng thể (sơ đồ khối 2 giai đoạn Train/Compare vs. Inference 4 mô hình tốt nhất, luồng dữ liệu chống Data Leakage & quy trình scale 2 bước).
+  * `3.2.` Các bước triển khai (flowchart/pseudocode từng bước).
+  * `3.3.` Minh họa hoạt động của mô hình (**Chạy tay — Manual Execution** trên bảng 6–8 bài nộp giả lập với **3–4 đặc trưng thu gọn tiêu biểu** như `Burstiness`, `TTR`, `Tỉ_lệ_từ_nối`, `Có_ảnh_AI`, trình bày đầy đủ kết quả trung gian cho **Decision Tree / Random Forest** và/hoặc **K-Means++** 2 vòng lặp).
+  * `3.4.` Thuật toán (Pseudocode cho Training & Inference).
+* **CHƯƠNG 4. THỰC NGHIỆM VÀ ĐÁNH GIÁ:**
+  * `4.1.` Dữ liệu thực nghiệm (nguồn ViDetect + AI vs. Human Images, quy mô, tiền xử lý, chia tập trước khi trộn, thống kê phân bố nhãn).
+  * `4.2.` Cấu hình mô hình & môi trường (tham số, siêu tham số, thứ tự chuỗi `ClassifierChain`, `random_state` & `n_init`, cấu hình laptop CPU/RAM, thời gian trích xuất & train).
+  * `4.3.` Phương pháp đánh giá (giải thích ý nghĩa từng metric, nhấn mạnh lý do dùng `Macro-F1` khi lệch nhãn).
+  * `4.4.` Kết quả thực nghiệm (bảng, biểu đồ, Confusion Matrix, Elbow/Silhouette, `k-distance` DBSCAN, so sánh tốc độ hội tụ K-Means vs. K-Means++ ở `n_init=1`).
+  * `4.5.` Phân tích và so sánh (so với **Dummy/Majority Baseline**; so sánh *chỉ Text* vs. *chỉ Image* vs. *Multimodal Text + Image*; `MultiOutputClassifier` vs. `ClassifierChain` kèm thứ tự chuỗi vs. `order='random'`; Decision Tree `entropy` vs. `gini`; **Task 3 phân loại trực tiếp** vs. **cắt ngưỡng từ Task 1**).
+  * `4.6.` Thảo luận (ưu/nhược điểm, nguyên nhân, trường hợp đoán đúng/sai, khả năng áp dụng thực tế).
+* **CHƯƠNG 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN:** Kết quả đạt được, mức độ hoàn thành mục tiêu, hạn chế còn tồn tại, *(hướng phát triển để trống — hoàn thiện sau khi có kết quả thực nghiệm)*.
+* **REFERENCES & APPENDIX:** Tài liệu tham khảo, source code, link GitHub, hướng dẫn cài đặt & chạy, kết quả bổ sung.
+
+## 8. Ghi chú triển khai theo 4 chặng
+
+1. **Chặng 1:** Viết code `01_prepare_data.ipynb` (đọc **ViDetect** + dataset ảnh, chia `Train/Val/Test` **trước khi trộn**, sinh các bài báo cáo giả lập gồm cả trường hợp có/không có ảnh, tạo nhãn Task 1 + 4 nhãn Multi-label Task 2 theo đúng thứ tự chuỗi + mức cảnh báo Task 3, vẽ phân bố nhãn).
+2. **Chặng 2:** Viết code `02_feature_extraction.ipynb` (chạy **MobileNetV2** CPU 1 lần và cache `.npy` từng ảnh gốc; trích xuất `TF-IDF` + thống kê hành văn tiếng Việt; scale đặc trưng thống kê trước khi ghép, fit `TruncatedSVD`, `PCA`, `StandardScaler` sau ghép **chỉ trên Train**; xuất `features_train/val/test.npz` và lưu preprocessor `.joblib`).
+3. **Chặng 3:** Viết code `03_train_evaluate.ipynb` (huấn luyện & so sánh **6 thuật toán chính + Baseline** trên Task 1–4 kèm `np.clip(0, 100)`, `ClassifierChain` rõ thứ tự vs. `order='random'`, DT `entropy` vs. `gini`, K-Means vs. K-Means++ cố định `random_state` & `n_init=1`, DBSCAN `k-distance`, Ablation Study & Task 3 vs. ngưỡng Task 1; lưu **4 mô hình tốt nhất** `.joblib` và xuất biểu đồ cho Chương 4).
+4. **Chặng 4:** Viết code `app.py` (giao diện Streamlit upload `.docx`/`.pdf` tách chữ & ảnh, chạy suy luận tức thì trên 4 mô hình tốt nhất với `np.clip(0, 100)`, hiển thị `Không có ảnh (N/A)` khi `has_image=0`, `% AI`, thẻ nghi vấn, mức cảnh báo & câu hỏi gợi ý vấn đáp) và dựng bảng **Chạy tay mục 3.3** cho báo cáo.

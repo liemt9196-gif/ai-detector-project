@@ -1,0 +1,47 @@
+# Data & large artifacts (share via Google Drive instead of Git)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/text/
+data/raw/text/*
+!data/raw/text/.gitkeep
+!data/raw/images/
+data/raw/images/*
+!data/raw/images/.gitkeep
+data/cache/*
+!data/cache/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Saved models & binary arrays
+models/*.joblib
+models/*.pkl
+*.npy
+*.npz
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.rar
+*.zip

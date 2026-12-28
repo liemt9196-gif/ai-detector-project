@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+scipy
+pillow
+opencv-python
+joblib
+streamlit
+python-docx
+pymupdf
+# Cài PyTorch bản CPU riêng để nhẹ máy:
+# pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
