@@ -1,15 +1,15 @@
-numpy
-pandas
-scikit-learn
+numpy==2.5.4
+pandas==2.2.3
+scikit-learn==1.8.0
 matplotlib
 seaborn
 scipy
 pillow
 opencv-python
-joblib
+joblib==1.5.3
 streamlit
 python-docx
 pymupdf
 # Cài PyTorch bản CPU riêng để nhẹ máy:
 # pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-# Lưu ý Bước 0: sau khi cài, gửi version scikit-learn vào nhóm chat để 3 máy đồng bộ (tránh lệch joblib).
+# Phiên bản đồng bộ cả nhóm: Python 3.12.10 | numpy 2.5.4 | pandas 2.2.3 | scikit-learn 1.8.0 | joblib 1.5.3

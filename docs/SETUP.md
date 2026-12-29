@@ -35,7 +35,7 @@ python -m venv .venv
 
 ## 3. Cài đặt thư viện (theo từng thành viên)
 
-> **Lưu ý:** Cả nhóm cố gắng cài **cùng phiên bản `scikit-learn`** để file `.joblib` train ở máy TV1/TV3 nạp vào `app.py` ở máy TV1 không bị lỗi lệch phiên bản.
+> **Phiên bản chuẩn đã đồng bộ giữa các máy (dùng để nạp `.joblib` không lỗi):** `Python 3.12.10` · `numpy==2.5.4` · `pandas==2.2.3` · `scikit-learn==1.8.0` · `joblib==1.5.3`. (Đã ghim sẵn trong `requirements.txt`.)
 
 ### A. Cài nhanh đầy đủ (TV1 — cần cho Demo `app.py`)
 
