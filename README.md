@@ -11,9 +11,9 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 
 | Thành viên | 2 thuật toán chính | File code phụ trách |
 | :--- | :--- | :--- |
-| **TV1** *(Nhóm trưởng)* | **Decision Tree** (`entropy` vs. `gini`) & **Random Forest** (Cls & Reg) | `02a_text_features.ipynb`, `03a_dt_rf.ipynb`, `app.py` |
-| **TV2** | **K-Means++** *(vs. `init='random'`)* & **DBSCAN** | `02b_image_features.ipynb`, `03b_clustering.ipynb` |
-| **TV3** | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* | `01_prepare_data.ipynb`, `02c_fuse_features.ipynb`, `03c_ridge_svm_summary.ipynb` |
+| **TV1** *(Nhóm trưởng)* | **Decision Tree** (`entropy` vs. `gini`) & **Random Forest** (Cls & Reg) | `02a_text_features.ipynb`, `03_1_decision_tree.ipynb`, `03_2_random_forest.ipynb`, `app.py` |
+| **TV2** | **K-Means++** *(vs. `init='random'`)* & **DBSCAN** | `02b_image_features.ipynb`, `03_3_kmeans_plus_plus.ipynb`, `03_4_dbscan.ipynb` |
+| **TV3** | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* | `01_prepare_data.ipynb`, `02c_fuse_features.ipynb`, `03_5_ridge_regression.ipynb`, `03_6_svm.ipynb`, `04_evaluation_summary.ipynb` |
 
 ## Vai trò các file tài liệu (`.md`)
 
@@ -36,9 +36,9 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
 | `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`), `best_task4.joblib` (TV2) và `best_task1..3.joblib` (TV3) để `app.py` nạp chạy tức thì. | Google Drive |
 | `docs/` | Tập trung toàn bộ tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu). | GitHub |
-| `notebooks/` | 7 notebook tách riêng theo chủ sở hữu (`01`, `02a/b/c`, `03a/b/c`) để làm song song, tránh merge conflict. | GitHub |
+| `notebooks/` | 11 notebook tách riêng (`01`, `02a/b/c`, **`03_1..03_6` mỗi file đúng 1 thuật toán**, và `04_evaluation_summary.ipynb`) để dễ tìm khi bảo vệ & tránh merge conflict. | GitHub |
 | `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
-| `results/` | File CSV kết quả metric chuẩn 9 cột (`dt_rf_metrics.csv`, `clustering_metrics.csv`, `ridge_svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
+| `results/` | File CSV kết quả metric chuẩn 9 cột (`decision_tree_metrics.csv`, `random_forest_metrics.csv`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
 | `figures/` | Biểu đồ `.png` xuất từ notebook (phân bố nhãn, cây quyết định, Confusion Matrix, Elbow/Silhouette, `k-distance`, Ablation) để dán vào Chương 4 báo cáo. | GitHub |
 | `.github/` | Cấu hình tự động trên GitHub (chứa mẫu Pull Request template). | GitHub |
 | `app.py` | Giao diện Demo **Streamlit** (TV1 hoàn thiện ở `#10`): upload `.docx`/`.pdf`, tách chữ/ảnh, chạy 4 model, highlight câu nghi vấn kiểu GPTZero & gợi ý vấn đáp. | GitHub |
@@ -130,16 +130,16 @@ sequenceDiagram
 
     Note over TV1,GD: M3 — TRAIN 6 THUẬT TOÁN VÀ ĐÁNH GIÁ (31/12)
     par Issue 7, Issue 8 và phần train Issue 9 chạy song song
-        TV1->>GD: Issue 7 - Tải features → chạy 03a (DT, RF) → up cand_tv1 joblib
-        TV1->>GH: Issue 7 - PR dt_rf_metrics.csv và biểu đồ DT/RF
+        TV1->>GD: Issue 7 - Tải features → chạy 03_1 (DT), 03_2 (RF) → up cand_tv1 joblib
+        TV1->>GH: Issue 7 - PR decision_tree_metrics, random_forest_metrics và biểu đồ
     and
-        TV2->>GD: Issue 8 - Tải features → chạy 03b (K-Means++, DBSCAN) → up best_task4.joblib
-        TV2->>GH: Issue 8 - PR clustering_metrics.csv và biểu đồ Clustering
+        TV2->>GD: Issue 8 - Tải features → chạy 03_3 (K-Means++), 03_4 (DBSCAN) → up best_task4.joblib
+        TV2->>GH: Issue 8 - PR kmeans_metrics, dbscan_metrics và biểu đồ
     and
-        TV3->>GD: Issue 9 - Tải features → train Ridge, SVM, Baseline, Ablation
+        TV3->>GD: Issue 9 - Tải features → chạy 03_5 (Ridge), 03_6 (SVM) và 04 (Baseline, Ablation)
     end
     TV1->>GH: Duyệt và Merge PR 8
-    TV3->>GH: git pull lấy dt_rf và clustering CSV
+    TV3->>GH: git pull lấy các file metrics CSV của TV1 và TV2
     TV3->>GD: Issue 9 - Tải cand_tv1, verify best_task4 → up best_task1..3.joblib
     TV3->>GH: Issue 9 - PR summary_all_metrics.csv và biểu đồ Ablation/so sánh
     TV1->>GH: Duyệt và Merge PR 9

@@ -84,9 +84,9 @@ Lưu tại `data/processed/` (Google Drive). Đã khớp 100% `report_id` và **
 
 ## 5. File kết quả đánh giá — `results/*.csv` (commit lên GitHub!)
 
-* TV1 xuất: `results/dt_rf_metrics.csv`
-* TV2 xuất: `results/clustering_metrics.csv`
-* TV3 tổng hợp: `results/ridge_svm_metrics.csv` và `results/summary_all_metrics.csv`
+* TV1 xuất: `results/decision_tree_metrics.csv`, `results/random_forest_metrics.csv`
+* TV2 xuất: `results/kmeans_metrics.csv`, `results/dbscan_metrics.csv`
+* TV3 xuất: `results/ridge_metrics.csv`, `results/svm_metrics.csv` và tổng hợp `results/summary_all_metrics.csv` *(từ tất cả `results/*_metrics.csv`)*
 
 Schema chuẩn cho **tất cả** file CSV trong `results/`:
 
