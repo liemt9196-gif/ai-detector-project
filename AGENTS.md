@@ -53,9 +53,12 @@ File này là **nguồn quy tắc duy nhất (Single Source of Truth)** cho cả
 
 ---
 
-## 5. Phong cách code (bắt buộc cho cả 3 thành viên & AI)
+## 5. Quy tắc phong cách code (bắt buộc cho cả 3 thành viên & AI)
 
-* **Trình bày tuần tự theo logic tự nhiên** (`Bước 1: Đọc dữ liệu → Bước 2: Tiền xử lý → Bước 3: Chạy mô hình → Bước 4: Đánh giá & lưu kết quả`), giống phong cách notebook học trên lớp.
-* **Sạch, ngắn gọn, dễ đọc với sinh viên:** mỗi cell chỉ làm 1 việc rõ ràng (~15–35 dòng), có `print` ngắn sau mỗi bước để tự kiểm tra (shape, bảng mẫu, metric).
-* **Tránh code dài dòng, phức tạp kiểu AI:** không viết class/abstraction thừa, không tách hàm wrapper chỉ dùng 1 lần, không nhồi try/except hay type hints dày đặc khi không cần, không dùng mẹo 1 dòng khó đọc.
-* **Tên biến rõ nghĩa, comment tiếng Việt ngắn gọn vừa đủ:** chỉ ghi chú mục đích bước hoặc lý do kỹ thuật (VD: *fit chỉ trên Train để tránh data leakage*), không chú thích lặp lại từng dòng code hiển nhiên.
+Viết tự nhiên như sinh viên làm đồ án Học máy:
+1. Code đơn giản, dễ đọc, ưu tiên viết thẳng trong cell của Jupyter Notebook; chỉ tách hàm khi thật sự dùng lặp lại nhiều lần.
+2. Không lạm dụng type hints phức tạp, không viết class/abstraction thừa, không viết docstring dài dòng kiểu thư viện công nghiệp.
+3. Không chèn emoji vào lệnh `print()` hay comment; không bọc `try/except` tràn lan ở những bước chắc chắn chạy được.
+4. Comment ngắn gọn bằng tiếng Việt tự nhiên, chỉ giải thích *tại sao* làm bước đó (VD: `# chỉ fit trên train để tránh leakage`), không comment lặp lại những dòng quá hiển nhiên như `# import thư viện`.
+5. Đặt tên biến gần gũi, dễ nhớ và nhất quán (`X_train`, `X_val`, `y_pred`, `df_reports`, `clf_rf`, `model_ridge`...).
+6. In kết quả kiểm tra vừa đủ (`shape`, vài dòng đầu, bảng metric gọn), tránh log trang trí rườm rà (như `"===="` dài hàng chục ký tự).

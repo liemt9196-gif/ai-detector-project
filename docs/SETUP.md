@@ -178,7 +178,7 @@ RÀNG BUỘC BẮT BUỘC trong suốt quá trình bạn hỗ trợ tôi:
 - Tuân thủ tuyệt đối tên cột, key `.npz`, dtype (`float32`/`int64`), mã hóa `utf-8-sig` và schema 9 cột `results/*.csv` trong `docs/DATA_CONTRACT.md`.
 - Task 1 bắt buộc `np.clip(y_pred, 0, 100)` và báo cáo thêm metric `pct_ai_image` riêng trên `has_image == 1`; Task 2 `ClassifierChain` nêu rõ thứ tự `[0, 1, 2, 3]` + đối chứng `order="random"` và nhấn mạnh `Macro-F1`; Task 3 so sánh Decision Tree `entropy` vs. `gini`; Task 4 K-Means++ vs. `init="random"` cố định `random_state=42` và thử thêm `n_init=1`, DBSCAN chọn `eps` bằng `k-distance`.
 - KHÔNG commit file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) lên GitHub.
-- Phong cách code: sạch đẹp, ngắn gọn, dễ hiểu với sinh viên, trình bày tuần tự từng bước (Bước 1 → Bước 2 → ...), mỗi cell làm 1 việc rõ ràng, KHÔNG lạm dụng class/wrapper thừa hay code rối kiểu AI, comment tiếng Việt vừa đủ.
+- Phong cách code (tuân thủ đầy đủ Mục 5 `AGENTS.md`): viết đơn giản, tuần tự thẳng trong cell notebook; không lạm dụng type hints/class/docstring dài hay `try/except` tràn lan; không chèn emoji vào `print()`/comment; không in dòng `"===="` trang trí; comment tiếng Việt ngắn gọn chỉ giải thích *tại sao*; đặt tên biến gần gũi (`X_train`, `X_val`, `y_pred`, `df_reports`, `clf_rf`, `model_ridge`).
 ```
 
 ### 8.2. Prompt phụ nếu gặp lỗi khi cài môi trường trên máy
