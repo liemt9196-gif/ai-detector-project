@@ -95,7 +95,7 @@ Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ l
 ## 4. Chiến lược Dữ liệu (Dataset)
 
 * **Nguồn dữ liệu công khai (Kaggle / Hugging Face / GitHub):**
-  * **Nhánh Text (Tiếng Việt):** **ViDetect** (~6.800 bài luận cân bằng Người vs. AI).
+  * **Nhánh Text (Tiếng Việt):** **`trieunh/vietnamese.human.ai.news.sets`** (Hugging Face, giấy phép Apache 2.0 — dữ liệu cặp Người vs. AI từ `sail/Sailor2-8B-Chat` & `google/gemma-3-12b-it`). Lọc sạch thành `3.994` đoạn (`1.997` cặp cân bằng 50/50, bỏ markdown/newline lệch pha, cân bằng độ dài trung vị ~680 ký tự). *(Ghi chú: bộ **ViDetect** ban đầu dự kiến dùng nhưng repo gốc `DanQuang/ViDetect-Dataset` chưa mở tải công khai — chờ email tác giả — nên trong sprint 6 ngày nhóm dùng bộ mở thay thế có chất lượng tương đương và cùng định dạng nhãn `0/1`.)*
   * **Nhánh Image:** **AI vs. Human-Generated Images Dataset** (lấy khoảng `2.000 – 5.000` ảnh cân bằng Thật vs. AI, resize về `224×224` để khớp đầu vào MobileNetV2; hạn chế dùng CIFAKE `32×32` do độ phân giải quá thấp).
   * *(Khuyến nghị giảm Domain Shift khi Demo)*: Bổ sung khoảng `100–200` ảnh sơ đồ/biểu đồ/ảnh chụp màn hình học thuật thật (gán nhãn `Thật = 0`) chia đều vào `Train / Val / Test` để giảm báo động giả khi demo upload báo cáo `.docx` / `.pdf` có hình vẽ draw.io hoặc biểu đồ matplotlib.
 

@@ -11,7 +11,7 @@
 * **Editor khuyên dùng:** VS Code (cài extension **Python** và **Jupyter**) hoặc JupyterLab / Google Colab (tùy chọn cho TV2 chạy MobileNetV2 nhanh hơn).
 * **Tài khoản GitHub** đã accept lời mời **Collaborator** vào repo:
   `https://github.com/liemt9196-gif/ai-detector-project`
-* **Quyền truy cập thư mục Google Drive chung** (TV1 tạo và share quyền *Editor* cho TV2, TV3).
+* **Quyền truy cập thư mục Google Drive chung:** `https://drive.google.com/drive/folders/1qNA33U7AuMYII9PQAquMQahJz6Tn57xZ` *(TV1 share quyền Editor cho TV2, TV3)*.
 
 ---
 

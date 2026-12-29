@@ -2,7 +2,8 @@
 
 Hệ thống Học máy đa phương thức (**Text tiếng Việt + Image**) hỗ trợ giảng viên sàng lọc ưu tiên các bài nộp cuối kỳ (`.docx`, `.pdf`), ước lượng `% AI`, gắn thẻ nghi vấn đa nhãn, phân mức cảnh báo và gợi ý câu hỏi vấn đáp (*human-in-the-loop*).
 
-> **BẮT ĐẦU TỪ ĐÂY (Bước 0 — bắt buộc cho cả 3 thành viên):**
+* **Google Drive chung:** `https://drive.google.com/drive/folders/1qNA33U7AuMYII9PQAquMQahJz6Tn57xZ` *(chứa `data/` và `models/` — TV1 share quyền Editor cho TV2, TV3)*
+* **BẮT ĐẦU TỪ ĐÂY (Bước 0 — bắt buộc cho cả 3 thành viên):**
 > Trước khi nhận hoặc làm bất kỳ Issue nào, hãy hoàn thành toàn bộ **[docs/SETUP.md](docs/SETUP.md)** (clone repo, cài môi trường đúng vai trò, gửi phiên bản `Python`/`sklearn`, vào Google Drive chung, và chạy prompt AI khởi động ở Mục 8) — sau đó mới làm tiếp từ Milestone `M1` → `M4` theo đúng bảng phân công **không trùng lặp** dưới đây.
 
 Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](docs/project_specification.md) | Hợp đồng dữ liệu xem tại [docs/DATA_CONTRACT.md](docs/DATA_CONTRACT.md).
@@ -30,7 +31,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 
 | Thư mục / File | Nhiệm vụ | Lưu ở đâu |
 | :--- | :--- | :--- |
-| `data/raw/text/` | Chứa dataset văn bản tiếng Việt **ViDetect** (`videtect_clean.csv`) do TV1 chuẩn bị (`#1`). | Google Drive |
+| `data/raw/text/` | Chứa dataset văn bản tiếng Việt Người vs. AI (`vi_human_ai_clean.csv` — `trieunh/vietnamese.human.ai.news.sets`, Apache 2.0) do TV1 chuẩn bị (`#1`). | Google Drive |
 | `data/raw/images/` | Chứa **1.500–2.000 ảnh** AI vs. Human (`human/`, `ai/`, `images_manifest.csv`) do TV2 chuẩn bị (`#2`). | Google Drive |
 | `data/cache/` | Cache embedding **MobileNetV2** từng ảnh gốc (`img_emb_*.npy`, `img_index_*.csv`) do TV2 tạo (`#5`) để không phải chạy lại. | Google Drive |
 | `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
