@@ -50,3 +50,12 @@ File này là **nguồn quy tắc duy nhất (Single Source of Truth)** cho cả
 * **GitHub chỉ chứa code, tài liệu `.md`, `results/*.csv`, `figures/*.png`.**
 * **TUYỆT ĐỐI KHÔNG commit** file trong `data/`, `*.npy`, `*.npz`, `models/*.joblib`, `.env`, hoặc secrets (đã chặn trong `.gitignore`). Chia sẻ các file nặng qua **Google Drive chung** theo đúng 4 đợt bàn giao.
 * **Không bịa số liệu báo cáo:** mọi con số ở Chương 4 phải lấy nguyên gốc từ `results/summary_all_metrics.csv`.
+
+---
+
+## 5. Phong cách code (bắt buộc cho cả 3 thành viên & AI)
+
+* **Trình bày tuần tự theo logic tự nhiên** (`Bước 1: Đọc dữ liệu → Bước 2: Tiền xử lý → Bước 3: Chạy mô hình → Bước 4: Đánh giá & lưu kết quả`), giống phong cách notebook học trên lớp.
+* **Sạch, ngắn gọn, dễ đọc với sinh viên:** mỗi cell chỉ làm 1 việc rõ ràng (~15–35 dòng), có `print` ngắn sau mỗi bước để tự kiểm tra (shape, bảng mẫu, metric).
+* **Tránh code dài dòng, phức tạp kiểu AI:** không viết class/abstraction thừa, không tách hàm wrapper chỉ dùng 1 lần, không nhồi try/except hay type hints dày đặc khi không cần, không dùng mẹo 1 dòng khó đọc.
+* **Tên biến rõ nghĩa, comment tiếng Việt ngắn gọn vừa đủ:** chỉ ghi chú mục đích bước hoặc lý do kỹ thuật (VD: *fit chỉ trên Train để tránh data leakage*), không chú thích lặp lại từng dòng code hiển nhiên.
