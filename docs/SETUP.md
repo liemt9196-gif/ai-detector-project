@@ -53,7 +53,7 @@ pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow ope
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ```
 
-* **Nếu chạy `02b_image_features.ipynb` trên Google Colab (khuyên dùng — GPU miễn phí, chạy MobileNetV2 nhanh hơn nhiều):** trên máy laptop TV2 chỉ cần cài bộ nhẹ (không cần `torch` / `torchvision`):
+* **Nếu chạy `02b_image_features.ipynb` trên Google Colab (khuyên dùng — GPU miễn phí, chạy MobileNetV2 nhanh hơn nhiều):** trên máy laptop TV2 chỉ cần cài bộ nhẹ (không cần `torch` / `torchvision`). **Lưu ý bắt buộc trên Colab:** trước khi fit & lưu `models/image_pca.joblib`, chạy `!pip install -q scikit-learn==1.8.0 joblib==1.5.3` để khớp phiên bản với TV1/TV3 (tránh Colab mặc định `1.6.x` gây lỗi khi load ở `app.py`), hoặc chỉ dùng Colab xuất `img_emb_*.npy` rồi fit `PCA(64)` trên laptop `sklearn 1.8.0`.
 
 ```powershell
 pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow jupyter
@@ -165,7 +165,7 @@ BƯỚC 2 — Xác định giai đoạn hiện tại của project:
 - Xác định rõ: project đang ở Milestone nào (`M1` / `M2` / `M3` / `M4`), các file bàn giao nào ĐÃ có trên máy/Drive và file nào CHƯA có (đang phải đợi ai).
 
 BƯỚC 3 — Tóm tắt ngắn gọn để tôi bắt tay vào làm ngay:
-1. Tóm tắt kiến trúc project (Text ViDetect + Image MobileNetV2, Early Fusion ~137 chiều, 4 Task, 6 thuật toán chính chia 3 thành viên × 2 thuật toán, luồng 2 giai đoạn: Train/Compare vs. Inference 4 model tốt nhất trên `app.py`).
+1. Tóm tắt kiến trúc project (Text tiếng Việt `trieunh/vietnamese.human.ai.news.sets` + Image 2.000 ảnh gồm 80 ảnh học thuật & 6 bộ sinh AI qua MobileNetV2, Early Fusion ~137 chiều, 4 Task, 6 thuật toán chính chia 3 thành viên × 2 thuật toán, luồng 2 giai đoạn: Train/Compare vs. Inference 4 model tốt nhất trên `app.py`).
 2. Vai trò, **2 thuật toán chính**, các file được phép sửa và các Issue thuộc về tôi (`[ĐIỀN: TV1 / TV2 / TV3]`).
 3. Issue kế tiếp tôi cần làm NGAY lúc này, đầu vào cần có từ bạn khác, đầu ra phải nộp (GitHub vs. Google Drive), và lưu ý kỹ thuật quan trọng nhất.
 4. Nếu có Issue nào tôi có thể chuẩn bị trước trong lúc chờ file của thành viên khác, hãy đề xuất cụ thể.

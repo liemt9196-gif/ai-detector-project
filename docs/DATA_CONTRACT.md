@@ -17,6 +17,8 @@ Mọi hằng số (`RANDOM_STATE = 42`, `TASK2_LABELS`, đường dẫn) lấy t
 
 * **Nguồn dữ liệu đầu vào nhánh Text (M1 — `#1`):** `data/raw/text/vi_human_ai_clean.csv` (trích sạch `3.994` đoạn = `1.997` cặp cân bằng Người vs. AI từ bộ công khai `trieunh/vietnamese.human.ai.news.sets`, Apache 2.0, gồm `sail/Sailor2-8B-Chat` và `google/gemma-3-12b-it`; 4 cột: `text`, `label`, `source_model`, `pair_id`). **Lưu ý chống rò rỉ ở `#3`:** chia `Train/Val/Test` theo **`pair_id`** (`GroupShuffleSplit`) để 2 bản Người & AI của cùng 1 bài báo luôn nằm cùng 1 split!
 
+* **Nguồn dữ liệu đầu vào nhánh Image (M1 — `#2`):** `data/raw/images/images_manifest.csv` (`2.000` ảnh cân bằng: `920` `human_*.jpg` + `80` `academic_*.png` + `1.000` ảnh AI từ 6 bộ sinh `Midjourney/SD1.5/GLIDE/ADM/Wukong/VQDM`).
+
 ## 2. `reports_{train,val,test}.csv` (TV3 xuất ở M1 — `#3`)
 
 Lưu tại `data/processed/` (chia sẻ qua Google Drive).

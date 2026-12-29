@@ -75,8 +75,8 @@ Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ l
 
 * **Nhánh Text (Tiếng Việt) — ~72 chiều:**
   * `TfidfVectorizer(max_features=3000)` (word/char n-gram) → giảm chiều bằng `TruncatedSVD(n_components=64)` *(fit chỉ trên tập Train)*.
-  * Đặc trưng thống kê hành văn tiếng Việt (~8 đặc trưng): *Burstiness* (độ lệch chuẩn độ dài câu), *Type-Token Ratio* (độ đa dạng từ vựng), độ dài trung bình từ và câu, mật độ từ nối/cụm từ quen thuộc của AI tiếng Việt (*"tóm lại"*, *"nhìn chung"*, *"bên cạnh đó"*, *"hơn nữa"*, *"điều này cho thấy"*, *"không thể phủ nhận"*, *"đóng vai trò quan trọng"*, ...), tỷ lệ dấu câu/gạch đầu dòng.
-  * Tách câu bằng regex xử lý cẩn thận số thập phân và từ viết tắt (không bắt buộc cài `underthesea`/`pyvi` để tránh lỗi build trên Windows).
+  * Đặc trưng thống kê hành văn tiếng Việt (~8 đặc trưng): *Burstiness* (độ lệch chuẩn độ dài câu), *CV độ dài câu*, *Type-Token Ratio (TTR)*, *Hapax Ratio* (tỷ lệ từ chỉ xuất hiện đúng 1 lần — thay cho đặc trưng đếm gạch đầu dòng vì dữ liệu trộn không chứa ký tự xuống dòng `\n`), độ dài trung bình từ và câu, mật độ từ nối/cụm từ quen thuộc của AI tiếng Việt (*"tóm lại"*, *"nhìn chung"*, *"bên cạnh đó"*, *"hơn nữa"*, *"điều này cho thấy"*, *"không thể phủ nhận"*, *"đóng vai trò quan trọng"*, ...), tỷ lệ dấu câu.
+  * Tách câu bằng regex xử lý cẩn thận số thập phân và từ viết tắt (không bắt buộc cài `underthesea`/`pyvi` để tránh lỗi build trên Windows). Trong Demo `app.py`, chuẩn hóa `\n` thành khoảng trắng `" "` trước khi trích đặc trưng để khớp hoàn toàn với phân phối tập Train.
 
 * **Nhánh Image — ~65 chiều:**
   * Dùng **MobileNetV2** pretrained (`torchvision`, chạy CPU, bỏ lớp phân loại để lấy vector `1.280` chiều/ảnh).
@@ -96,8 +96,9 @@ Bộ 4 nhãn **Multi-label (Task 2)** khớp 100% với quy trình trộn dữ l
 
 * **Nguồn dữ liệu công khai (Kaggle / Hugging Face / GitHub):**
   * **Nhánh Text (Tiếng Việt):** **`trieunh/vietnamese.human.ai.news.sets`** (Hugging Face, giấy phép Apache 2.0 — dữ liệu cặp Người vs. AI từ `sail/Sailor2-8B-Chat` & `google/gemma-3-12b-it`). Lọc sạch thành `3.994` đoạn (`1.997` cặp cân bằng 50/50, bỏ markdown/newline lệch pha, cân bằng độ dài trung vị ~680 ký tự). *(Ghi chú: bộ **ViDetect** ban đầu dự kiến dùng nhưng repo gốc `DanQuang/ViDetect-Dataset` chưa mở tải công khai — chờ email tác giả — nên trong sprint 6 ngày nhóm dùng bộ mở thay thế có chất lượng tương đương và cùng định dạng nhãn `0/1`.)*
-  * **Nhánh Image:** **AI vs. Human-Generated Images Dataset** (lấy khoảng `2.000 – 5.000` ảnh cân bằng Thật vs. AI, resize về `224×224` để khớp đầu vào MobileNetV2; hạn chế dùng CIFAKE `32×32` do độ phân giải quá thấp).
-  * *(Khuyến nghị giảm Domain Shift khi Demo)*: Bổ sung khoảng `100–200` ảnh sơ đồ/biểu đồ/ảnh chụp màn hình học thuật thật (gán nhãn `Thật = 0`) chia đều vào `Train / Val / Test` để giảm báo động giả khi demo upload báo cáo `.docx` / `.pdf` có hình vẽ draw.io hoặc biểu đồ matplotlib.
+  * **Nhánh Image:** **`2.000` ảnh cân bằng 50/50** (`images_manifest.csv`), resize về `224×224` cho MobileNetV2:
+    * **`1.000` ảnh Thật (`label = 0`):** `920` ảnh tự nhiên (`human_*.jpg`) + **`80` ảnh sơ đồ/biểu đồ học thuật thật (`academic_*.png`)** để giảm lệch miền (*domain shift*) khi Demo `.docx`/`.pdf`.
+    * **`1.000` ảnh AI (`label = 1`):** từ **6 mô hình sinh ảnh đa dạng** (`Midjourney`: 250, `SD 1.5`: 179, `GLIDE`: 143, `ADM`: 143, `Wukong`: 143, `VQDM`: 142).
 
 * **Cách tạo nhãn `% AI` và `Multi-label` (Data Mixing):**
   1. **Chia tập `Train / Validation / Test` (70% / 15% / 15%) trước khi trộn** (có thể dùng `GroupShuffleSplit` nếu có metadata chủ đề) trên cả tập văn bản gốc và tập ảnh gốc.
@@ -187,7 +188,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
   * `3.3.` Minh họa hoạt động của mô hình (**Chạy tay — Manual Execution** trên bảng 6–8 bài nộp giả lập với **3–4 đặc trưng thu gọn tiêu biểu** như `Burstiness`, `TTR`, `Tỉ_lệ_từ_nối`, `Có_ảnh_AI`, trình bày đầy đủ kết quả trung gian cho **Decision Tree / Random Forest** và/hoặc **K-Means++** 2 vòng lặp).
   * `3.4.` Thuật toán (Pseudocode cho Training & Inference).
 * **CHƯƠNG 4. THỰC NGHIỆM VÀ ĐÁNH GIÁ:**
-  * `4.1.` Dữ liệu thực nghiệm (nguồn ViDetect + AI vs. Human Images, quy mô, tiền xử lý, chia tập trước khi trộn, thống kê phân bố nhãn).
+  * `4.1.` Dữ liệu thực nghiệm (nguồn `trieunh/vietnamese.human.ai.news.sets` 3.994 đoạn từ `Sailor2-8B` & `Gemma-3-12B` + 2.000 ảnh gồm 920 ảnh tự nhiên, 80 ảnh học thuật & 1.000 ảnh AI từ 6 bộ sinh; quy mô 1.500 báo cáo giả lập `1.050/225/225`; tiền xử lý, chia tập theo `pair_id` trước khi trộn, thống kê phân bố nhãn thực tế với `Tu_lam_goc ~11%`).
   * `4.2.` Cấu hình mô hình & môi trường (tham số, siêu tham số, thứ tự chuỗi `ClassifierChain`, `random_state` & `n_init`, cấu hình laptop CPU/RAM, thời gian trích xuất & train).
   * `4.3.` Phương pháp đánh giá (giải thích ý nghĩa từng metric, nhấn mạnh lý do dùng `Macro-F1` khi lệch nhãn).
   * `4.4.` Kết quả thực nghiệm (bảng, biểu đồ, Confusion Matrix, Elbow/Silhouette, `k-distance` DBSCAN, so sánh tốc độ hội tụ K-Means vs. K-Means++ ở `n_init=1`).
