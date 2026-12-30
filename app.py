@@ -25,7 +25,7 @@ from src.text_utils import (
 )
 
 # ==============================================================================
-# Cau hinh trang & CSS gon dep cho giao dien giang vien
+# Cau hinh trang & giao dien toi gian kieu cong cu hoc thuat
 # ==============================================================================
 st.set_page_config(
     page_title="Sàng lọc nội dung AI — Báo cáo học thuật",
@@ -35,77 +35,231 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-.block-container { padding-top: 1.4rem; padding-bottom: 2.2rem; max-width: 1240px; }
-h1 { font-size: 2.05rem !important; line-height: 1.25 !important; }
-.alert-banner {
-    padding: 0.95rem 1.2rem;
-    border-radius: 10px;
-    border-left: 6px solid;
-    margin-bottom: 1rem;
+/* An nut Deploy mac dinh cua Streamlit de giao dien gon gang khi trinh chieu */
+[data-testid="stAppDeployButton"], .stDeployButton { display: none !important; }
+
+/* Nen tong the sang diu, tap trung vao noi dung bao cao */
+[data-testid="stHeader"] { background: rgba(248, 250, 252, 0.92) !important; }
+[data-testid="stAppViewContainer"] { background-color: #F8FAFC; }
+[data-testid="stSidebar"] { background-color: #FFFFFF; border-right: 1px solid #E2E8F0; }
+.block-container { padding-top: 3.6rem; padding-bottom: 2.5rem; max-width: 1200px; }
+
+.page-header {
+    padding-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid #E2E8F0;
 }
-.alert-low { background-color: #ECFDF5; border-color: #10B981; color: #065F46; }
-.alert-mid { background-color: #FFFBEB; border-color: #F59E0B; color: #92400E; }
-.alert-high { background-color: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+.page-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.01em;
+}
+.page-subtitle {
+    font-size: 0.93rem;
+    color: #475569;
+    margin: 0;
+}
+
+.section-heading {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 0.6rem 0;
+    letter-spacing: -0.005em;
+}
+
+/* Thanh canh bao Task 3 */
+.alert-banner {
+    padding: 0.95rem 1.15rem;
+    border-radius: 8px;
+    border: 1px solid;
+    border-left-width: 5px;
+    margin: 0.75rem 0 1rem 0;
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+.alert-low { background-color: #F0FDF4; border-color: #BBF7D0; border-left-color: #0F766E; color: #115E59; }
+.alert-mid { background-color: #FFFBEB; border-color: #FDE68A; border-left-color: #B45309; color: #78350F; }
+.alert-high { background-color: #FEF2F2; border-color: #FECACA; border-left-color: #B91C1C; color: #7F1D1D; }
+.alert-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+
+/* Luoi 4 the KPI kem thanh tien do mau tinh te */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.85rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
 }
-@media (max-width: 900px) {
+@media (max-width: 920px) {
     .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .kpi-card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
 }
-.kpi-label { font-size: 0.84rem; color: #475569; margin-bottom: 0.25rem; font-weight: 500; }
-.kpi-value { font-size: 1.65rem; font-weight: 700; color: #0F172A; line-height: 1.2; }
-.kpi-value-na { font-size: 1.12rem; font-weight: 700; color: #475569; line-height: 1.35; padding-top: 0.25rem; }
-.kpi-sub { font-size: 0.8rem; color: #64748B; margin-top: 0.25rem; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0 0.8rem 0; }
-.badge {
-    display: inline-block;
-    padding: 0.34rem 0.78rem;
+.kpi-label {
+    font-size: 0.8rem;
+    color: #64748B;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+}
+.kpi-value {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0F172A;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+.kpi-value-na {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.35;
+    padding: 0.25rem 0 0.15rem 0;
+}
+.kpi-bar-track {
+    width: 100%;
+    height: 5px;
+    background: #E2E8F0;
     border-radius: 999px;
-    font-size: 0.88rem;
+    overflow: hidden;
+    margin: 0.45rem 0 0.35rem 0;
+}
+.kpi-bar-fill { height: 100%; border-radius: 999px; }
+.kpi-sub { font-size: 0.8rem; color: #64748B; margin-top: 0.2rem; }
+
+/* The noi dung trang phang */
+.panel-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.9rem;
+}
+.panel-card-muted {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.9rem;
+}
+
+/* Nhan Task 2 */
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.35rem; }
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.72rem;
+    border-radius: 6px;
+    font-size: 0.84rem;
     font-weight: 600;
     border: 1px solid;
 }
-.badge-on-warn { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
-.badge-on-ok { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
-.badge-off { background: #F1F5F9; color: #64748B; border-color: #CBD5E1; }
+.badge-on-warn { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+.badge-on-ok { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+.badge-off { background: #F8FAFC; color: #64748B; border-color: #E2E8F0; }
+
+/* Khung doc van ban highlight kieu GPTZero */
+.hl-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: #475569;
+    margin-bottom: 0.65rem;
+}
 .hl-box {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 1.1rem 1.25rem;
+    border-radius: 8px;
+    padding: 1.15rem 1.3rem;
     line-height: 1.85;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     color: #1E293B;
-    max-height: 460px;
+    max-height: 490px;
     overflow-y: auto;
 }
+.hl-box p { margin: 0 0 0.85rem 0; }
+.hl-box p:last-child { margin-bottom: 0; }
 .hl-high {
     background-color: #FEE2E2;
-    border-bottom: 2px solid #EF4444;
+    border-bottom: 2px solid #DC2626;
     padding: 1px 3px;
-    border-radius: 3px;
+    border-radius: 2px;
 }
 .hl-mid {
     background-color: #FEF3C7;
-    border-bottom: 2px solid #F59E0B;
+    border-bottom: 2px solid #D97706;
     padding: 1px 3px;
-    border-radius: 3px;
+    border-radius: 2px;
 }
-.info-card {
+
+/* Danh sach ly do & cau hoi van dap */
+.reason-list { margin: 0; padding-left: 1.15rem; color: #334155; font-size: 0.9rem; line-height: 1.6; }
+.reason-list li { margin-bottom: 0.45rem; }
+.reason-list li:last-child { margin-bottom: 0; }
+
+.q-item {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    margin-bottom: 0.65rem;
+    font-size: 0.9rem;
+    color: #1E293B;
+    line-height: 1.55;
+}
+.q-item:last-child { margin-bottom: 0; }
+.q-num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #1E3A5F;
+    color: #FFFFFF;
+    font-size: 0.76rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+/* Sidebar note box */
+.sidebar-note {
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 0.95rem 1.1rem;
-    margin-bottom: 0.8rem;
+    border-left: 4px solid #1E3A5F;
+    border-radius: 6px;
+    padding: 0.75rem 0.85rem;
+    font-size: 0.86rem;
+    color: #334155;
+    line-height: 1.5;
+    margin-bottom: 0.9rem;
+}
+.sidebar-list {
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.65;
+    padding-left: 1.1rem;
+    margin: 0.35rem 0 0 0;
+}
+
+/* Khung anh xem truoc dong deu chieu cao */
+[data-testid="stImage"] img {
+    height: 155px;
+    width: 100%;
+    object-fit: contain;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    padding: 6px;
 }
 </style>
 """
@@ -122,17 +276,17 @@ ALERT_META = {
     0: (
         "Mức cảnh báo Thấp",
         "alert-low",
-        "Ít tín hiệu bất thường (phân loại trực tiếp bởi LinearSVC — Task 3). Giảng viên có thể chấm bình thường và trao đổi thêm nếu cần.",
+        "Ít tín hiệu bất thường (phân loại trực tiếp bởi LinearSVC — Task 3). Giảng viên có thể chấm bình thường và chỉ trao đổi thêm nếu cần.",
     ),
     1: (
         "Mức cảnh báo Trung bình",
         "alert-mid",
-        "Có dấu hiệu pha trộn nội dung sinh tự động hoặc biên tập lại (phân loại trực tiếp bởi LinearSVC — Task 3). Nên xem các câu đánh dấu màu và hỏi vấn đáp ngắn.",
+        "Có dấu hiệu pha trộn nội dung sinh tự động hoặc biên tập lại (phân loại trực tiếp bởi LinearSVC — Task 3). Nên rà soát các câu đánh dấu màu và hỏi vấn đáp ngắn.",
     ),
     2: (
         "Mức cảnh báo Cao",
         "alert-high",
-        "Nhiều tín hiệu nghi vấn AI ở mức cao (phân loại trực tiếp bởi LinearSVC — Task 3). Khuyến nghị đối chiếu đoạn tô đậm và trao đổi trực tiếp với sinh viên.",
+        "Nhiều tín hiệu nghi vấn AI ở mức cao (phân loại trực tiếp bởi LinearSVC — Task 3). Khuyến nghị đối chiếu các đoạn tô đậm và trao đổi trực tiếp với sinh viên.",
     ),
 }
 
@@ -140,15 +294,15 @@ ALERT_META = {
 CLUSTER_PROFILES = {
     0: (
         "Cụm 0 — Nhóm văn phong nghi vấn AI cao",
-        "Nhóm bài có mật độ cấu trúc hành văn đều và tỷ lệ văn bản AI trung bình cao nhất (~63% trên tập huấn luyện).",
+        "Mật độ cấu trúc câu đồng đều cao, tỷ lệ văn bản AI trung bình khoảng 63% trên tập huấn luyện.",
     ),
     1: (
         "Cụm 1 — Nhóm văn phong thiên về tự viết",
-        "Nhóm bài có độ biến thiên câu tự nhiên hơn và tỷ lệ văn bản AI trung bình thấp nhất (~36% trên tập huấn luyện).",
+        "Độ biến thiên câu tự nhiên hơn, tỷ lệ văn bản AI trung bình thấp nhất (~36% trên tập huấn luyện).",
     ),
     2: (
         "Cụm 2 — Nhóm văn phong trung gian / pha trộn",
-        "Nhóm bài nằm ở vùng chuyển tiếp giữa văn viết tay và văn bản AI (~50% trên tập huấn luyện).",
+        "Nằm ở vùng chuyển tiếp giữa văn viết tay và văn bản AI (~50% trên tập huấn luyện).",
     ),
 }
 
@@ -162,6 +316,27 @@ STAT_LABELS_VI = {
     "punct_ratio": "Tỷ lệ dấu câu",
     "hapax_ratio": "Tỷ lệ từ xuất hiện đúng 1 lần (Hapax)",
 }
+
+# Hai doan mau co san de giang vien/nhom thu nhanh khi bao ve
+DEMO_SAMPLE_HUMAN = (
+    "Trong bài thực hành này, em thử so sánh hai thuật toán cây quyết định và rừng ngẫu nhiên trên bộ dữ liệu "
+    "điểm học phần của sinh viên năm ba. Lúc mới chạy thử, em để độ sâu cây không giới hạn nên kết quả trên tập "
+    "huấn luyện gần như đúng hết nhưng sang tập kiểm tra lại giảm khá mạnh.\n\n"
+    "Sau đó em giới hạn độ sâu xuống 6 tầng thì mô hình ổn định hơn rõ rệt mà chạy chưa tới một giây trên laptop. "
+    "Tiêu chí Gini tính nhanh hơn Entropy một chút còn độ chính xác hai bên gần tương đương nhau. "
+    "Ở bước tiếp theo, em chuẩn hóa dữ liệu rồi chạy thêm SVM tuyến tính để đối chiếu kết quả."
+)
+
+DEMO_SAMPLE_AI_MIX = (
+    "Trong bối cảnh chuyển đổi số giáo dục hiện nay, trí tuệ nhân tạo đóng vai trò quan trọng trong việc hỗ trợ "
+    "giảng viên đánh giá bài tập và theo dõi tiến độ học tập một cách hiệu quả. Bên cạnh đó, việc ứng dụng các "
+    "mô hình học máy truyền thống không chỉ giúp tiết kiệm thời gian, mà còn mang lại góc nhìn khách quan hơn "
+    "trong quá trình tổng hợp dữ liệu thực nghiệm. Tuy nhiên, không thể phủ nhận rằng các hệ thống tự động vẫn "
+    "cần sự kiểm duyệt trực tiếp của con người.\n\n"
+    "Ngoài ra, điều này cho thấy việc kết hợp đặc trưng văn bản tiếng Việt và hình ảnh có thể cải thiện đáng kể "
+    "chất lượng sàng lọc. Hơn nữa, kết quả là sai số dự đoán giảm rõ rệt so với việc chỉ sử dụng một nhánh dữ liệu "
+    "đơn lẻ. Tóm lại, cách tiếp cận đa phương thức mang lại nhiều lợi ích thiết thực cho công tác đào tạo đại học."
+)
 
 
 # ==============================================================================
@@ -223,7 +398,7 @@ def parse_docx_bytes(file_bytes):
         if txt:
             blocks.append(txt)
 
-    # lay them noi dung trong bang (neu bao cao co bang tong hop / so lieu)
+    # lay them noi dung trong bang neu bao cao co bang tong hop / so lieu
     for table in doc.tables:
         for row in table.rows:
             cells = [c.text.strip() for c in row.cells if c.text.strip()]
@@ -298,7 +473,7 @@ def extract_multimodal_features(raw_text, valid_images, preprocessors, backbone,
 
     raw_stats = extract_text_stats(clean_text)
     X_stat = preprocessors["text_stat_scaler"].transform(raw_stats.reshape(1, -1)).astype(np.float32)
-    X_text = np.hstack([X_svd, X_stat]).astype(np.float32)  # (1, 72)
+    X_text = np.hstack([X_svd, X_stat]).astype(np.float32)
 
     has_image = 1 if len(valid_images) > 0 else 0
     if has_image == 1:
@@ -313,7 +488,7 @@ def extract_multimodal_features(raw_text, valid_images, preprocessors, backbone,
     else:
         X_image = np.zeros((1, config.PCA_COMPONENTS + 1), dtype=np.float32)
 
-    X_raw = np.hstack([X_text, X_image]).astype(np.float32)  # (1, 137)
+    X_raw = np.hstack([X_text, X_image]).astype(np.float32)
     X_scaled = preprocessors["final_scaler"].transform(X_raw).astype(np.float32)
     return X_scaled, raw_stats, has_image, clean_text
 
@@ -352,6 +527,14 @@ def run_inference(X_scaled, has_image, best_models):
         "alert_level": alert_level,
         "cluster_id": cluster_id,
     }
+
+
+def pct_bar_color(pct):
+    if pct < 20.0:
+        return "#0F766E"
+    if pct <= 60.0:
+        return "#D97706"
+    return "#DC2626"
 
 
 # ==============================================================================
@@ -430,7 +613,7 @@ def build_suspicion_reasons(clean_text, raw_stats, result, has_image, n_images, 
         )
 
     if has_image == 1:
-        extra = f" (đã lọc bỏ {skipped_small} icon/logo nhỏ < {config.MIN_IMG_SIZE}×{config.MIN_IMG_SIZE} px)" if skipped_small else ""
+        extra = f" (đã lọc bỏ {skipped_small} icon/logo < {config.MIN_IMG_SIZE}×{config.MIN_IMG_SIZE} px)" if skipped_small else ""
         reasons.append(
             f"Phát hiện {n_images} hình ảnh hợp lệ{extra}; ước lượng nhánh ảnh đạt "
             f"{result['pct_ai_image']:.1f}% AI."
@@ -461,8 +644,8 @@ def generate_oral_questions(result, has_image):
         )
     if flags["Tron_lan_nguoi_AI"] == 1:
         questions.append(
-            "Trong quá trình viết báo cáo, phần nào em tự triển khai và phần nào có tham khảo/biên tập lại từ công cụ hỗ trợ? "
-            "Em đã kiểm chứng số liệu thực tế như thế nào?"
+            "Trong quá trình viết báo cáo, phần nào em tự triển khai và phần nào có tham khảo hoặc biên tập lại "
+            "từ công cụ hỗ trợ? Em đã kiểm chứng số liệu thực tế như thế nào?"
         )
     if flags["Tu_lam_goc"] == 1 and not questions:
         questions.append(
@@ -470,7 +653,6 @@ def generate_oral_questions(result, has_image):
             "và hướng cải tiến nếu có thêm thời gian?"
         )
 
-    # bo sung cau hoi chuan de luon co du 2-3 cau hoi van dap cu the
     fallback = [
         "Nếu thay đổi giả thiết hoặc tập dữ liệu đầu vào ở phần phương pháp, kết quả báo cáo sẽ thay đổi như thế nào?",
         "Em hãy chỉ ra tài liệu tham khảo quan trọng nhất giúp em xây dựng nội dung chương này.",
@@ -489,46 +671,61 @@ def generate_oral_questions(result, has_image):
 # ==============================================================================
 preprocessors, best_models, backbone, img_preprocess = load_artifacts()
 
+if "pasted_text" not in st.session_state:
+    st.session_state["pasted_text"] = ""
+
 with st.sidebar:
-    st.subheader("Thông tin hệ thống")
+    st.markdown("<div class='section-heading'>Nguyên tắc sử dụng</div>", unsafe_allow_html=True)
     st.markdown(
-        "**Định vị Human-in-the-loop:** Công cụ chỉ cung cấp tín hiệu sàng lọc ban đầu "
-        "hỗ trợ giảng viên rà soát và đặt câu hỏi vấn đáp — **không tự động kết tội** sinh viên."
+        "<div class='sidebar-note'>"
+        "<strong>Hỗ trợ giảng viên (Human-in-the-loop):</strong> Hệ thống chỉ cung cấp tín hiệu sàng lọc ban đầu "
+        "và câu hỏi gợi ý vấn đáp, <strong>không dùng để tự động kết tội</strong> sinh viên."
+        "</div>",
+        unsafe_allow_html=True,
     )
-    st.divider()
-    st.markdown("**4 mô hình tốt nhất đang chạy (offline CPU):**")
+
+    st.markdown("<div class='section-heading'>Cấu hình mô hình (Offline CPU)</div>", unsafe_allow_html=True)
     st.markdown(
-        "- **Task 1 (`% AI`):** Ridge Regression (`alpha=0.1`)\n"
-        "- **Task 2 (4 nhãn):** LinearSVC MultiOutput\n"
-        "- **Task 3 (Cảnh báo):** LinearSVC (`C=0.1`)\n"
-        "- **Task 4 (Cụm):** PCA(3) + K-Means++ (`k=3`)\n"
-        "- **Ảnh:** MobileNetV2 (`[mean, std]`) + PCA(64)"
+        "<ul class='sidebar-list'>"
+        "<li><strong>Task 1 (% AI):</strong> Ridge (alpha=0.1)</li>"
+        "<li><strong>Task 2 (4 nhãn):</strong> LinearSVC MultiOutput</li>"
+        "<li><strong>Task 3 (Cảnh báo):</strong> LinearSVC (C=0.1)</li>"
+        "<li><strong>Task 4 (Cụm):</strong> PCA(3) + K-Means++ (k=3)</li>"
+        "<li><strong>Nhánh ảnh:</strong> MobileNetV2 [mean, std] + PCA(64)</li>"
+        "</ul>",
+        unsafe_allow_html=True,
     )
+
     st.divider()
     show_stats_table = st.checkbox("Hiển thị bảng 8 chỉ số hành văn chi tiết", value=False)
     st.caption(
-        f"Quy ước lọc ảnh rác: tự động bỏ icon/logo có rộng hoặc cao < {config.MIN_IMG_SIZE} px."
+        f"Bộ lọc ảnh rác: tự động bỏ qua icon/logo có rộng hoặc cao nhỏ hơn {config.MIN_IMG_SIZE} px "
+        "và loại trừ ảnh trùng lặp."
     )
 
-st.title("Hệ thống sàng lọc nội dung AI trong báo cáo học thuật")
-st.caption(
-    "Phân tích đa phương thức (Văn bản tiếng Việt + Hình ảnh) — ước lượng % AI, gắn nhãn đa chiều, "
-    "cảnh báo sớm và highlight câu nghi vấn kiểu GPTZero."
+st.markdown(
+    "<div class='page-header'>"
+    "<div class='page-title'>Hệ thống sàng lọc nội dung AI trong báo cáo học thuật</div>"
+    "<p class='page-subtitle'>Phân tích đa phương thức (Văn bản tiếng Việt + Hình ảnh) — "
+    "ước lượng tỷ lệ AI, gắn 4 nhãn nghi vấn, phân mức cảnh báo và đánh dấu câu cần rà soát.</p>"
+    "</div>",
+    unsafe_allow_html=True,
 )
 
-tab_file, tab_text = st.tabs(["Tải file báo cáo (.docx / .pdf)", "Dán nhanh văn bản tiếng Việt"])
+tab_file, tab_text = st.tabs(["Tải file báo cáo (.docx / .pdf)", "Kiểm tra nhanh bằng văn bản"])
 
 raw_text = ""
 valid_images = []
 skipped_small = 0
 source_name = ""
+parse_s = 0.0
 ready_to_run = False
 
 with tab_file:
     uploaded = st.file_uploader(
         "Chọn file báo cáo sinh viên (.docx hoặc .pdf)",
         type=["docx", "pdf"],
-        help="Hệ thống tự tách văn bản tiếng Việt và hình ảnh nhúng, đồng thời lọc bỏ icon/logo nhỏ < 64×64 px.",
+        help="Tự động tách văn bản tiếng Việt và ảnh nhúng, lọc icon/logo nhỏ hơn 64×64 px.",
     )
     if uploaded is not None:
         source_name = uploaded.name
@@ -542,21 +739,28 @@ with tab_file:
         ready_to_run = True
 
 with tab_text:
+    b_col1, b_col2, _ = st.columns([1.15, 1.35, 2.5])
+    if b_col1.button("Điền mẫu: Bài tự viết", width="stretch"):
+        st.session_state["pasted_text"] = DEMO_SAMPLE_HUMAN
+    if b_col2.button("Điền mẫu: Bài nghi vấn AI", width="stretch"):
+        st.session_state["pasted_text"] = DEMO_SAMPLE_AI_MIX
+
     pasted = st.text_area(
-        "Dán nội dung báo cáo tiếng Việt (kiểm tra nhanh không cần ảnh)",
-        height=170,
-        placeholder="Dán đoạn báo cáo tiếng Việt vào đây rồi bấm Phân tích...",
+        "Nội dung văn bản tiếng Việt (không kèm ảnh)",
+        key="pasted_text",
+        height=165,
+        placeholder="Dán đoạn báo cáo tiếng Việt vào đây hoặc chọn nhanh một mẫu ở trên rồi bấm Phân tích...",
     )
-    if st.button("Phân tích văn bản đã dán", type="primary"):
+    if st.button("Phân tích văn bản", type="primary"):
         if pasted.strip():
             raw_text = pasted.strip()
             valid_images = []
             skipped_small = 0
-            source_name = "Văn bản dán trực tiếp"
+            source_name = "Văn bản nhập trực tiếp"
             parse_s = 0.0
             ready_to_run = True
         else:
-            st.warning("Vui lòng nhập nội dung văn bản tiếng Việt trước khi phân tích.")
+            st.warning("Vui lòng nhập hoặc chọn một đoạn văn bản tiếng Việt trước khi phân tích.")
 
 if ready_to_run:
     if not raw_text.strip():
@@ -573,69 +777,99 @@ if ready_to_run:
     result = run_inference(X_scaled, has_image, best_models)
     infer_s = time.perf_counter() - t0
 
-    # Banner muc canh bao Task 3
+    # Thanh canh bao muc do (Task 3)
     alert_title, alert_css, alert_desc = ALERT_META[result["alert_level"]]
     st.markdown(
         f"<div class='alert-banner {alert_css}'>"
-        f"<strong>Kết quả sàng lọc ({html.escape(source_name)}): {alert_title}</strong><br>"
-        f"{alert_desc}"
+        f"<div class='alert-title'>{alert_title} &middot; {html.escape(source_name)}</div>"
+        f"<div>{alert_desc}</div>"
         f"</div>",
         unsafe_allow_html=True,
     )
 
-    # Hang KPI chinh dang the responsive (tranh cat chu "Khong co anh (N/A)" tren man hinh nho)
+    # 4 the KPI kem thanh tien do mau tinh te
     n_words = len(clean_text.split())
+    overall_pct = result["pct_ai_overall"]
+    text_pct = result["pct_ai_text"]
+    overall_bar = (
+        f"<div class='kpi-bar-track'>"
+        f"<div class='kpi-bar-fill' style='width:{overall_pct:.1f}%;background:{pct_bar_color(overall_pct)};'></div>"
+        f"</div>"
+    )
+    text_bar = (
+        f"<div class='kpi-bar-track'>"
+        f"<div class='kpi-bar-fill' style='width:{text_pct:.1f}%;background:{pct_bar_color(text_pct)};'></div>"
+        f"</div>"
+    )
+
     if has_image == 1:
-        img_val_html = f"<div class='kpi-value'>{result['pct_ai_image']:.1f}%</div>"
-        img_sub = f"{len(valid_images)} ảnh hợp lệ"
+        img_pct = result["pct_ai_image"]
+        img_body = (
+            f"<div class='kpi-value'>{img_pct:.1f}%</div>"
+            f"<div class='kpi-bar-track'>"
+            f"<div class='kpi-bar-fill' style='width:{img_pct:.1f}%;background:{pct_bar_color(img_pct)};'></div>"
+            f"</div>"
+            f"<div class='kpi-sub'>{len(valid_images)} ảnh hợp lệ</div>"
+        )
         overall_sub = "Trọng số 0.7 văn bản + 0.3 ảnh"
     else:
-        img_val_html = "<div class='kpi-value-na'>Không có ảnh (N/A)</div>"
-        img_sub = "Chỉ chấm nhánh văn bản"
+        img_body = (
+            "<div class='kpi-value-na'>Không có ảnh (N/A)</div>"
+            "<div class='kpi-bar-track'><div class='kpi-bar-fill' style='width:0%;'></div></div>"
+            "<div class='kpi-sub'>Chỉ đánh giá nhánh văn bản</div>"
+        )
         overall_sub = "Bằng % AI văn bản (0 ảnh)"
 
     kpi_html = (
         "<div class='kpi-grid'>"
-        f"<div class='kpi-card'><div class='kpi-label'>% AI tổng thể</div>"
-        f"<div class='kpi-value'>{result['pct_ai_overall']:.1f}%</div><div class='kpi-sub'>{overall_sub}</div></div>"
-        f"<div class='kpi-card'><div class='kpi-label'>% AI văn bản</div>"
-        f"<div class='kpi-value'>{result['pct_ai_text']:.1f}%</div><div class='kpi-sub'>Ridge (alpha=0.1)</div></div>"
-        f"<div class='kpi-card'><div class='kpi-label'>% AI hình ảnh</div>"
-        f"{img_val_html}<div class='kpi-sub'>{img_sub}</div></div>"
+        f"<div class='kpi-card'><div class='kpi-label'>Ước lượng % AI tổng thể</div>"
+        f"<div class='kpi-value'>{overall_pct:.1f}%</div>{overall_bar}<div class='kpi-sub'>{overall_sub}</div></div>"
+        f"<div class='kpi-card'><div class='kpi-label'>Ước lượng % AI văn bản</div>"
+        f"<div class='kpi-value'>{text_pct:.1f}%</div>{text_bar}<div class='kpi-sub'>Mô hình Ridge (Task 1)</div></div>"
+        f"<div class='kpi-card'><div class='kpi-label'>Ước lượng % AI hình ảnh</div>{img_body}</div>"
         f"<div class='kpi-card'><div class='kpi-label'>Thời gian xử lý (CPU)</div>"
-        f"<div class='kpi-value'>{(parse_s + infer_s):.2f}s</div><div class='kpi-sub'>{n_words} từ tiếng Việt</div></div>"
+        f"<div class='kpi-value'>{(parse_s + infer_s):.2f}s</div>"
+        f"<div class='kpi-bar-track'><div class='kpi-bar-fill' style='width:100%;background:#1E3A5F;'></div></div>"
+        f"<div class='kpi-sub'>{n_words} từ tiếng Việt</div></div>"
         "</div>"
     )
     st.markdown(kpi_html, unsafe_allow_html=True)
 
-    # Hang Task 2 (4 the badge) va Task 4 (Cum phong cach)
-    c_left, c_right = st.columns([1.35, 1.0])
+    # Hang Task 2 (4 the nhan) & Task 4 (Cum phong cach)
+    c_left, c_right = st.columns([1.3, 1.0])
     with c_left:
-        st.subheader("Phân loại đa nhãn (Task 2)")
         badges = []
         for key in config.TASK2_LABELS:
             label_vi, tone = TASK2_DISPLAY[key]
             active = result["task2_flags"][key] == 1
             if active:
                 cls = "badge-on-ok" if tone == "ok" else "badge-on-warn"
-                prefix = "CÓ — "
+                prefix = "CÓ · "
             else:
                 cls = "badge-off"
-                prefix = "KHÔNG — "
+                prefix = "KHÔNG · "
             badges.append(f"<span class='badge {cls}'>{prefix}{label_vi}</span>")
-        st.markdown("<div class='badge-row'>" + "".join(badges) + "</div>", unsafe_allow_html=True)
 
-    with c_right:
-        st.subheader("Cụm phong cách (Task 4)")
-        cl_title, cl_desc = CLUSTER_PROFILES[result["cluster_id"]]
         st.markdown(
-            f"<div class='info-card'><strong>{cl_title}</strong><br>{cl_desc}</div>",
+            "<div class='panel-card'>"
+            "<div class='section-heading'>Phân loại đa nhãn (Task 2)</div>"
+            "<div class='badge-row'>" + "".join(badges) + "</div>"
+            "</div>",
             unsafe_allow_html=True,
         )
 
-    st.divider()
+    with c_right:
+        cl_title, cl_desc = CLUSTER_PROFILES[result["cluster_id"]]
+        st.markdown(
+            "<div class='panel-card'>"
+            "<div class='section-heading'>Cụm phong cách (Task 4)</div>"
+            f"<div style='font-weight:600;color:#1E293B;font-size:0.92rem;margin-bottom:0.2rem;'>{cl_title}</div>"
+            f"<div style='font-size:0.86rem;color:#475569;line-height:1.5;'>{cl_desc}</div>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
-    # Khu vuc chinh: Highlight kieu GPTZero (trai) + Ly do nghi ngo & Cau hoi van dap (phai)
+    # Khu vuc phan tich chi tiet: Highlight cau (trai) + Ly do & Cau hoi van dap (phai)
     mean_sent_len = float(raw_stats[TEXT_STAT_NAMES.index("avg_sent_len")])
     hl_html, n_total, n_mid, n_high = build_highlighted_html(raw_text, mean_sent_len)
     reasons = build_suspicion_reasons(
@@ -645,29 +879,42 @@ if ready_to_run:
 
     col_hl, col_explain = st.columns([1.45, 1.0])
     with col_hl:
-        st.subheader("Đánh dấu câu nghi vấn (tham khảo GPTZero)")
         st.markdown(
-            f"<small>"
-            f"<span class='hl-high'>Nghi vấn cao ({n_high} câu)</span> &nbsp; "
-            f"<span class='hl-mid'>Nghi vấn vừa ({n_mid} câu)</span> &nbsp; "
-            f"Tổng số câu phân tích: <strong>{n_total}</strong> "
-            f"(di chuột lên câu tô màu để xem lý do)"
-            f"</small>",
+            "<div class='section-heading'>Đánh dấu câu nghi vấn (tham khảo GPTZero)</div>"
+            "<div class='hl-legend'>"
+            f"<span><span class='hl-high'>Nghi vấn cao ({n_high})</span></span>"
+            f"<span><span class='hl-mid'>Nghi vấn vừa ({n_mid})</span></span>"
+            f"<span>Tổng số câu: <strong>{n_total}</strong></span>"
+            "<span>(di chuột lên câu tô màu để xem lý do)</span>"
+            "</div>"
+            + hl_html,
             unsafe_allow_html=True,
         )
-        st.markdown(hl_html, unsafe_allow_html=True)
 
     with col_explain:
-        st.subheader("Lý do nghi ngờ & tín hiệu phát hiện")
-        for r in reasons:
-            st.markdown(f"- {r}")
+        reason_items = "".join(f"<li>{html.escape(r)}</li>" for r in reasons)
+        st.markdown(
+            "<div class='panel-card'>"
+            "<div class='section-heading'>Lý do nghi ngờ &amp; tín hiệu phát hiện</div>"
+            f"<ul class='reason-list'>{reason_items}</ul>"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
-        st.subheader("Gợi ý câu hỏi vấn đáp cho giảng viên")
-        for idx, q in enumerate(questions, start=1):
-            st.markdown(f"**Câu {idx}.** {q}")
+        q_items = "".join(
+            f"<div class='q-item'><span class='q-num'>{idx}</span><span>{html.escape(q)}</span></div>"
+            for idx, q in enumerate(questions, start=1)
+        )
+        st.markdown(
+            "<div class='panel-card-muted'>"
+            "<div class='section-heading'>Gợi ý câu hỏi vấn đáp cho giảng viên</div>"
+            f"{q_items}"
+            "</div>",
+            unsafe_allow_html=True,
+        )
 
     if show_stats_table:
-        st.subheader("Chi tiết 8 chỉ số hành văn tiếng Việt")
+        st.markdown("<div class='section-heading' style='margin-top:0.5rem;'>Chi tiết 8 chỉ số hành văn tiếng Việt</div>", unsafe_allow_html=True)
         df_stats = pd.DataFrame({
             "Chỉ số": [STAT_LABELS_VI[k] for k in TEXT_STAT_NAMES],
             "Mã đặc trưng": TEXT_STAT_NAMES,
@@ -675,24 +922,27 @@ if ready_to_run:
         })
         st.dataframe(df_stats, width="stretch", hide_index=True)
 
-    # Xem truoc toi da 8 anh da tach duoc tu bai nop
+    # Xem truoc toi da 8 anh da tach tu bai nop
     if has_image == 1:
-        st.divider()
-        preview_imgs = valid_images[:8]
         header_txt = f"Hình ảnh trích xuất từ bài nộp ({len(valid_images)} ảnh hợp lệ"
         if skipped_small > 0:
             header_txt += f", đã lọc {skipped_small} icon/logo < {config.MIN_IMG_SIZE}×{config.MIN_IMG_SIZE} px"
         header_txt += ")"
-        st.subheader(header_txt)
+        st.markdown(f"<div class='section-heading' style='margin-top:0.8rem;'>{header_txt}</div>", unsafe_allow_html=True)
         if len(valid_images) > 8:
             st.caption("Hiển thị xem trước 8 ảnh đầu tiên; mô hình đã tính đặc trưng trên toàn bộ ảnh hợp lệ.")
 
+        preview_imgs = valid_images[:8]
         cols = st.columns(4)
         for idx, im in enumerate(preview_imgs):
             with cols[idx % 4]:
                 st.image(im, caption=f"Ảnh {idx + 1} ({im.size[0]}×{im.size[1]} px)", width="stretch")
 else:
-    st.info(
-        "Tải lên file báo cáo `.docx` hoặc `.pdf` ở trên để bắt đầu sàng lọc. "
-        "Toàn bộ 9 file mô hình và MobileNetV2 đều chạy cục bộ trên CPU."
+    st.markdown(
+        "<div class='panel-card' style='color:#475569;font-size:0.92rem;'>"
+        "Tải lên file báo cáo <strong>.docx</strong> hoặc <strong>.pdf</strong> ở tab đầu tiên, "
+        "hoặc chuyển sang tab <strong>Kiểm tra nhanh bằng văn bản</strong> để dùng thử ngay với 2 đoạn mẫu có sẵn. "
+        "Toàn bộ 9 file mô hình và MobileNetV2 chạy hoàn toàn cục bộ trên CPU."
+        "</div>",
+        unsafe_allow_html=True,
     )
