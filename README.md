@@ -23,6 +23,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `README.md` | Trang tổng quan dự án, sơ đồ tuần tự, cấu trúc repo, cách chạy nhanh, quy tắc nhóm & mốc bàn giao. | Đọc đầu tiên khi mở repo. |
 | `AGENTS.md` | **Luật trung tâm (Single Source of Truth):** toàn bộ ràng buộc kỹ thuật, chống Data Leakage, Single Owner & quy tắc Git cho cả người và AI coding assistant. | AI tự đọc; thành viên đọc khi cần tra luật nhanh. |
 | `docs/SETUP.md` | Hướng dẫn cài môi trường theo từng thành viên (`TV1`/`TV2`/`TV3`), lập Drive chung, quy trình Git/PR và **prompt copy-paste cho AI** (Mục 8). | Đọc trước khi bắt đầu Issue đầu tiên. |
+| `docs/RUN_DEMO.md` | Hướng dẫn chi tiết 5 bước tải 14 tệp mô hình, kiểm tra môi trường và chạy ứng dụng web `app.py` (Tab 1 và Tab 2). | Đọc khi cần chạy web demo trên máy bất kỳ. |
 | `docs/DATA_CONTRACT.md` | Hợp đồng cứng: tên cột `reports_*.csv`, key/shape/dtype file `.npz`, schema 9 cột `results/*.csv` và tên 9 file `.joblib`. | Tra cứu mỗi khi xuất hoặc đọc file bàn giao. |
 | `docs/project_specification.md` | Bản đặc tả đầy đủ đề tài: 4 Task, 6 thuật toán chính, ràng buộc kỹ thuật, phân công 3 người & cấu trúc báo cáo cuối kỳ. | Đọc để hiểu sâu yêu cầu & khi viết báo cáo. |
 | `.github/pull_request_template.md` | Mẫu checklist tự động hiện ra khi thành viên mở Pull Request để TV1 duyệt nhanh. | Tự hiện khi tạo PR trên GitHub. |
@@ -42,7 +43,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `results/` | File CSV kết quả metric chuẩn 9 cột (`decision_tree_metrics.csv`, `random_forest_metrics.csv`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
 | `figures/` | Biểu đồ `.png` xuất từ notebook (phân bố nhãn, cây quyết định, Confusion Matrix, Elbow/Silhouette, `k-distance`, Ablation) để dán vào Chương 4 báo cáo. | GitHub |
 | `.github/` | Cấu hình tự động trên GitHub (chứa mẫu Pull Request template). | GitHub |
-| `app.py` | Giao diện Demo **Streamlit** (TV1 hoàn thiện ở `#10`): upload `.docx`/`.pdf`, tách chữ/ảnh, chạy 4 model, highlight câu nghi vấn kiểu GPTZero & gợi ý vấn đáp. | GitHub |
+| `app.py` | Ứng dụng web **Streamlit** 2 tab: Tab 1 kiểm tra văn bản, `.docx`/`.pdf`/`.txt` và hình ảnh kèm highlight từng câu; Tab 2 phân tích quy trình tổng hợp 5 bước và đường đi suy luận của cả 6 thuật toán. | GitHub |
 | `requirements.txt` | Danh sách thư viện Python cần cài (PyTorch CPU cài riêng theo lệnh bên dưới). | GitHub |
 | `.gitignore` | Chặn file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) không bị đẩy nhầm lên GitHub. | GitHub |
 
@@ -55,10 +56,18 @@ pip install -r requirements.txt
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ```
 
-## Chạy Demo
+## Chạy Demo Web (`app.py`)
 
-```bash
-streamlit run app.py
+Xem hướng dẫn đầy đủ từng bước (lấy code, tải đủ 14 tệp `.joblib` từ Drive, kiểm tra offline `MobileNetV2` và xử lý lỗi) tại **[docs/RUN_DEMO.md](docs/RUN_DEMO.md)**.
+
+Lệnh chạy nhanh khi đã cài môi trường và tải đủ tệp mô hình:
+
+```powershell
+# Windows (PowerShell)
+.\.venv\Scripts\streamlit.exe run app.py
+
+# macOS / Linux
+./.venv/bin/streamlit run app.py
 ```
 
 ## Hợp đồng dữ liệu & Quy tắc Git cho nhóm
