@@ -282,6 +282,96 @@ CUSTOM_CSS = """
 .chip-warn { background: #FFF7ED; color: #9A3412; border-color: #FDBA74; }
 .chip-ok { background: #ECFDF5; color: #065F46; border-color: #6EE7B7; }
 .chip-muted { background: #F8FAFC; color: #64748B; border-color: #E2E8F0; }
+.consensus-foot {
+    margin-top: auto;
+    padding-top: 0.78rem;
+    border-top: 1px solid #F1F5F9;
+    font-size: 0.77rem;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Luoi 6 the ket qua thuat toan trong tab Ket qua 6 thuat toan */
+.alg-summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.8rem;
+}
+.alg-sum-box {
+    background: #FAFBFD;
+    border: 1px solid #E2E8F0;
+    border-radius: 11px;
+    padding: 0.72rem 0.9rem;
+}
+.alg-sum-kicker {
+    font-size: 0.71rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748B;
+}
+.alg-sum-val {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 0.2rem;
+    font-variant-numeric: tabular-nums;
+}
+.alg-sum-sub { font-size: 0.76rem; color: #64748B; margin-top: 0.14rem; }
+
+.alg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.7rem;
+}
+.alg-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.48rem;
+}
+.alg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid #F1F5F9;
+}
+.alg-name { font-size: 0.92rem; font-weight: 800; color: #0F172A; }
+.alg-role { font-size: 0.74rem; color: #64748B; margin-top: 1px; }
+.alg-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.16rem 0.54rem;
+    border-radius: 999px;
+    border: 1px solid;
+    white-space: nowrap;
+}
+.alg-tag-main { background: #EFF6FF; color: #1E3A8A; border-color: #BFDBFE; }
+.alg-tag-ok { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+.alg-tag-warn { background: #FFF7ED; color: #C2410C; border-color: #FED7AA; }
+.alg-tag-muted { background: #F8FAFC; color: #64748B; border-color: #E2E8F0; }
+.alg-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 0.83rem;
+}
+.alg-k { color: #64748B; }
+.alg-v { color: #0F172A; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.alg-note { font-size: 0.77rem; color: #64748B; line-height: 1.45; margin-top: 0.1rem; }
 
 /* The 03: Noi dung danh dau cau, tin hieu van phong va hinh anh */
 .reader-box {
@@ -533,6 +623,16 @@ def load_artifacts():
     return preprocessors, best_models, backbone, img_preprocess
 
 
+@st.cache_resource(show_spinner="Đang nạp đầy đủ 6 thuật toán...")
+def load_extra_models():
+    missing = [p.name for p in config.EXTRA_MODEL_PATHS.values() if not p.is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "Thiếu file mô hình đối chiếu trong thư mục models/: " + ", ".join(missing)
+        )
+    return {k: joblib.load(p) for k, p in config.EXTRA_MODEL_PATHS.items()}
+
+
 # ==============================================================================
 # 2. Tach van ban va hinh anh tu .docx / .pdf va anh tai len truc tiep
 # ==============================================================================
@@ -692,10 +792,23 @@ def score_individual_images(embs, preprocessors, best_models):
     if embs is None or len(embs) == 0:
         return []
 
+    X_scaled = build_image_only_scaled_matrix(embs, preprocessors)
+    pct_arr = np.clip(best_models["task1"].predict(X_scaled)[:, 1], 0.0, 100.0)
+    img_lbl_idx = config.TASK2_LABELS.index("Co_anh_AI")
+    flag_arr = best_models["task2"].predict(X_scaled)[:, img_lbl_idx].astype(int)
+
+    return [
+        {"pct_ai": float(pct_arr[i]), "co_anh_ai": int(flag_arr[i])}
+        for i in range(len(embs))
+    ]
+
+
+def build_image_only_scaled_matrix(embs, preprocessors):
+    """Tao ma tran chuan hoa 137 chieu cho nhanh anh le (72 chieu van ban dat ve 0.0)."""
     n = len(embs)
     pca = preprocessors["image_pca"]
     scaler = preprocessors["final_scaler"]
-    # voi 1 anh don le, dung mean_std cua tap train de tranh lech do std = 0
+    # voi anh don le, dung mean_std cua tap train de tranh lech do std = 0
     mean_std = np.tile(pca.mean_[1280:].astype(np.float32), (n, 1))
     pooled = np.hstack([embs, mean_std]).astype(np.float32)
     X_img_pca = pca.transform(pooled).astype(np.float32)
@@ -704,15 +817,171 @@ def score_individual_images(embs, preprocessors, best_models):
     X_scaled = scaler.transform(X_raw).astype(np.float32)
     # dat 72 chieu van ban ve trung binh chuan hoa (0.0) de khong gay nhieu sang nhanh anh
     X_scaled[:, :72] = 0.0
+    return X_scaled
 
-    pct_arr = np.clip(best_models["task1"].predict(X_scaled)[:, 1], 0.0, 100.0)
+
+def predict_dbscan_outlier(X_scaled, dbscan_detector):
+    """Kiem tra bai nop co la ngoai lai theo ban kinh diem loi DBSCAN PCA(3) hay khong."""
+    z3 = dbscan_detector["pca"].transform(X_scaled)
+    dists, idxs = dbscan_detector["nn"].kneighbors(z3)
+    min_dist = float(dists[0, 0])
+    eps = float(dbscan_detector["eps"])
+    if min_dist <= eps:
+        label = int(dbscan_detector["core_labels"][idxs[0, 0]])
+        is_outlier = False
+    else:
+        label = -1
+        is_outlier = True
+    return {
+        "label": label,
+        "is_outlier": is_outlier,
+        "core_dist": min_dist,
+        "eps": eps,
+    }
+
+
+def predict_kmeans_detail(X_scaled, kmeans_pipe):
+    z3 = kmeans_pipe.named_steps["pca"].transform(X_scaled)
+    km = kmeans_pipe.named_steps["kmeans"]
+    cid = int(km.predict(z3)[0])
+    center = km.cluster_centers_[cid]
+    dist = float(np.linalg.norm(z3[0] - center))
+    return {"cluster_id": cid, "centroid_dist": dist}
+
+
+def run_all_six_algorithms(
+    X_scaled, has_image, best_models, extra_models, primary_result=None, image_only=False, X_img_batch=None, img_res=None
+):
+    """Chay truc tiep du ca 6 thuat toan (Ridge, SVM, Random Forest, Decision Tree, K-Means++, DBSCAN)."""
     img_lbl_idx = config.TASK2_LABELS.index("Co_anh_AI")
-    flag_arr = best_models["task2"].predict(X_scaled)[:, img_lbl_idx].astype(int)
 
-    return [
-        {"pct_ai": float(pct_arr[i]), "co_anh_ai": int(flag_arr[i])}
-        for i in range(n)
-    ]
+    if image_only:
+        # voi che do chi tai anh, dung ma tran anh le da trung tinh hoa 72 chieu chu
+        X_ref = X_img_batch.mean(axis=0, keepdims=True).astype(np.float32)
+
+        # 1. Ridge
+        ridge_out = {
+            "pct_ai_text": None,
+            "pct_ai_image": img_res["pct_ai_image"],
+            "pct_ai_overall": img_res["pct_ai_image"],
+        }
+
+        # 2. SVM (LinearSVC)
+        svm_pred2 = best_models["task2"].predict(X_ref)[0].astype(int)
+        svm_alert = int(best_models["task3"].predict(X_ref)[0])
+        svm_out = {
+            "alert_level": svm_alert,
+            "task2_flags": dict(zip(config.TASK2_LABELS, svm_pred2.tolist())),
+            "co_anh_ai": int(img_res["co_anh_ai"]),
+        }
+
+        # 3. Random Forest
+        rf_pct_arr = np.clip(extra_models["rf_task1"].predict(X_img_batch)[:, 1], 0.0, 100.0)
+        rf_pct_img = float(np.mean(rf_pct_arr))
+        rf_pred2_arr = extra_models["rf_task2"].predict(X_img_batch).astype(int)
+        rf_co_anh_ai = int(any(p >= 50.0 for p in rf_pct_arr) or rf_pct_img >= 50.0)
+        rf_proba3 = extra_models["rf_task3"].predict_proba(X_ref)[0]
+        rf_alert = int(np.argmax(rf_proba3))
+        rf_out = {
+            "pct_ai_text": None,
+            "pct_ai_image": rf_pct_img,
+            "pct_ai_overall": rf_pct_img,
+            "task2_flags": dict(zip(config.TASK2_LABELS, rf_pred2_arr[0].tolist())),
+            "co_anh_ai": rf_co_anh_ai,
+            "alert_level": rf_alert,
+            "alert_proba": [float(p) for p in rf_proba3],
+        }
+
+        # 4. Decision Tree
+        dt_proba3 = extra_models["dt_task3"].predict_proba(X_ref)[0]
+        dt_alert = int(np.argmax(dt_proba3))
+        dt_out = {
+            "alert_level": dt_alert,
+            "alert_proba": [float(p) for p in dt_proba3],
+        }
+
+        # 5. K-Means++ & 6. DBSCAN
+        km_out = predict_kmeans_detail(X_ref, best_models["task4"])
+        db_out = predict_dbscan_outlier(X_ref, extra_models["dbscan"])
+
+        agree_count = sum(1 for lvl in (svm_alert, rf_alert, dt_alert) if lvl == svm_alert)
+        return {
+            "image_only": True,
+            "ridge": ridge_out,
+            "svm": svm_out,
+            "random_forest": rf_out,
+            "decision_tree": dt_out,
+            "kmeans": km_out,
+            "dbscan": db_out,
+            "agree_count": agree_count,
+        }
+
+    # Che do Van ban / Da phuong thuc (137 chieu day du)
+    if primary_result is None:
+        primary_result = run_inference(X_scaled, has_image, best_models)
+
+    # 1. Ridge
+    ridge_out = {
+        "pct_ai_text": primary_result["pct_ai_text"],
+        "pct_ai_image": primary_result["pct_ai_image"],
+        "pct_ai_overall": primary_result["pct_ai_overall"],
+    }
+
+    # 2. SVM (LinearSVC)
+    svm_out = {
+        "alert_level": primary_result["alert_level"],
+        "task2_flags": primary_result["task2_flags"],
+    }
+
+    # 3. Random Forest (Task 1, Task 2, Task 3)
+    rf_raw1 = np.clip(extra_models["rf_task1"].predict(X_scaled)[0], 0.0, 100.0)
+    rf_pct_text = float(rf_raw1[0])
+    if has_image == 1:
+        rf_pct_img = float(rf_raw1[1])
+        rf_pct_all = config.TEXT_WEIGHT * rf_pct_text + config.IMAGE_WEIGHT * rf_pct_img
+    else:
+        rf_pct_img = None
+        rf_pct_all = rf_pct_text
+
+    rf_pred2 = extra_models["rf_task2"].predict(X_scaled)[0].astype(int)
+    if has_image == 0:
+        rf_pred2[img_lbl_idx] = 0
+    rf_proba3 = extra_models["rf_task3"].predict_proba(X_scaled)[0]
+    rf_alert = int(np.argmax(rf_proba3))
+    rf_out = {
+        "pct_ai_text": rf_pct_text,
+        "pct_ai_image": rf_pct_img,
+        "pct_ai_overall": rf_pct_all,
+        "task2_flags": dict(zip(config.TASK2_LABELS, rf_pred2.tolist())),
+        "alert_level": rf_alert,
+        "alert_proba": [float(p) for p in rf_proba3],
+    }
+
+    # 4. Decision Tree (Task 3)
+    dt_proba3 = extra_models["dt_task3"].predict_proba(X_scaled)[0]
+    dt_alert = int(np.argmax(dt_proba3))
+    dt_out = {
+        "alert_level": dt_alert,
+        "alert_proba": [float(p) for p in dt_proba3],
+    }
+
+    # 5. K-Means++ & 6. DBSCAN (Task 4)
+    km_out = predict_kmeans_detail(X_scaled, best_models["task4"])
+    db_out = predict_dbscan_outlier(X_scaled, extra_models["dbscan"])
+
+    primary_alert = svm_out["alert_level"]
+    agree_count = sum(1 for lvl in (primary_alert, rf_alert, dt_alert) if lvl == primary_alert)
+
+    return {
+        "image_only": False,
+        "ridge": ridge_out,
+        "svm": svm_out,
+        "random_forest": rf_out,
+        "decision_tree": dt_out,
+        "kmeans": km_out,
+        "dbscan": db_out,
+        "agree_count": agree_count,
+    }
 
 
 def run_image_only_inference(embs, preprocessors, best_models, per_img_scores=None):
@@ -998,10 +1267,216 @@ def render_image_section(valid_images, image_names, per_img_scores, skipped_smal
     )
 
 
+def format_active_labels(flags_dict):
+    names = [TASK2_DISPLAY[k][0] for k in config.TASK2_LABELS if flags_dict.get(k) == 1]
+    return ", ".join(names) if names else "Không có nhãn kích hoạt"
+
+
+def alert_short_name(level):
+    return ["Thấp", "Trung bình", "Cao"][int(level)]
+
+
+def render_six_algorithms_section(six_res):
+    if six_res is None:
+        cards_idle = [
+            ("01 · Ridge Regression", "Hồi quy tỷ lệ % AI", "Ước lượng riêng % AI văn bản và % AI hình ảnh."),
+            ("02 · SVM (LinearSVC)", "Phân loại & Đa nhãn", "Dự đoán 4 nhãn đặc điểm nội dung và 3 mức cảnh báo."),
+            ("03 · Random Forest", "Hồi quy, Đa nhãn & Cảnh báo", "Đối chiếu độc lập % AI, 4 nhãn nội dung và xác suất cảnh báo."),
+            ("04 · Decision Tree", "Phân loại mức cảnh báo", "Dự đoán mức cảnh báo kèm phân bổ xác suất lá cây."),
+            ("05 · K-Means++", "Phân cụm nhóm văn phong", "Xếp tài liệu vào 1 trong 3 cụm văn phong trên không gian PCA(3)."),
+            ("06 · DBSCAN", "Phát hiện bài ngoại lai", "Đo khoảng cách tới điểm lõi tập huấn luyện để phát hiện mẫu bất thường."),
+        ]
+        html_idle = "".join(
+            "<div class='alg-card'>"
+            "<div class='alg-head'>"
+            f"<div><div class='alg-name'>{name}</div><div class='alg-role'>{role}</div></div>"
+            "<span class='alg-tag alg-tag-muted'>Sẵn sàng</span>"
+            "</div>"
+            f"<div class='alg-note'>{desc}</div>"
+            "</div>"
+            for name, role, desc in cards_idle
+        )
+        st.markdown(f"<div class='alg-grid'>{html_idle}</div>", unsafe_allow_html=True)
+        return
+
+    is_img_only = six_res["image_only"]
+    r_res = six_res["ridge"]
+    s_res = six_res["svm"]
+    rf_res = six_res["random_forest"]
+    dt_res = six_res["decision_tree"]
+    km_res = six_res["kmeans"]
+    db_res = six_res["dbscan"]
+
+    # 3 o tom tat nhanh tren cung
+    reg_diff = abs(r_res["pct_ai_overall"] - rf_res["pct_ai_overall"])
+    km_title = STYLE_PROFILES[km_res["cluster_id"]][0]
+    db_status = "Ngoại lai (Noise)" if db_res["is_outlier"] else "Trong phân bố chuẩn"
+
+    if is_img_only:
+        sum_col1 = (
+            "<div class='alg-sum-box'>"
+            "<div class='alg-sum-kicker'>Hồi quy tỷ lệ ảnh AI</div>"
+            f"<div class='alg-sum-val'>Ridge {r_res['pct_ai_image']:.1f}% · RF {rf_res['pct_ai_image']:.1f}%</div>"
+            f"<div class='alg-sum-sub'>Độ lệch giữa 2 mô hình: {reg_diff:.1f}%</div>"
+            "</div>"
+        )
+        svm_img_txt = "Ảnh AI" if s_res["co_anh_ai"] == 1 else "Ảnh thật"
+        rf_img_txt = "Ảnh AI" if rf_res["co_anh_ai"] == 1 else "Ảnh thật"
+        agree_img = "Đồng thuận" if s_res["co_anh_ai"] == rf_res["co_anh_ai"] else "Khác nhận định"
+        sum_col2 = (
+            "<div class='alg-sum-box'>"
+            "<div class='alg-sum-kicker'>Phân loại ảnh AI</div>"
+            f"<div class='alg-sum-val'>{agree_img}</div>"
+            f"<div class='alg-sum-sub'>SVM: {svm_img_txt} · Random Forest: {rf_img_txt}</div>"
+            "</div>"
+        )
+    else:
+        sum_col1 = (
+            "<div class='alg-sum-box'>"
+            "<div class='alg-sum-kicker'>Đồng thuận mức cảnh báo</div>"
+            f"<div class='alg-sum-val'>{six_res['agree_count']}/3 mô hình cùng mức</div>"
+            f"<div class='alg-sum-sub'>SVM: {alert_short_name(s_res['alert_level'])} · RF: {alert_short_name(rf_res['alert_level'])} · DT: {alert_short_name(dt_res['alert_level'])}</div>"
+            "</div>"
+        )
+        sum_col2 = (
+            "<div class='alg-sum-box'>"
+            "<div class='alg-sum-kicker'>Đối chiếu % AI hồi quy</div>"
+            f"<div class='alg-sum-val'>Ridge {r_res['pct_ai_overall']:.1f}% · RF {rf_res['pct_ai_overall']:.1f}%</div>"
+            f"<div class='alg-sum-sub'>Độ lệch giữa 2 mô hình: {reg_diff:.1f}%</div>"
+            "</div>"
+        )
+
+    sum_col3 = (
+        "<div class='alg-sum-box'>"
+        "<div class='alg-sum-kicker'>Phân tích không giám sát</div>"
+        f"<div class='alg-sum-val'>{db_status}</div>"
+        f"<div class='alg-sum-sub'>K-Means++: Cụm {km_res['cluster_id']} · DBSCAN d = {db_res['core_dist']:.2f}</div>"
+        "</div>"
+    )
+
+    # 6 the ket qua rieng cua tung thuat toan
+    r_txt_str = "N/A" if r_res["pct_ai_text"] is None else f"{r_res['pct_ai_text']:.1f}%"
+    r_img_str = "N/A" if r_res["pct_ai_image"] is None else f"{r_res['pct_ai_image']:.1f}%"
+    card_ridge = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>01 · Ridge Regression</div><div class='alg-role'>Hồi quy đa đầu ra (alpha = 0.1)</div></div>"
+        "<span class='alg-tag alg-tag-main'>Mô hình chính · % AI</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Văn bản AI</span><span class='alg-v'>{r_txt_str}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Hình ảnh AI</span><span class='alg-v'>{r_img_str}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Tổng hợp ước tính</span><span class='alg-v'>{r_res['pct_ai_overall']:.1f}%</span></div>"
+        "</div>"
+    )
+
+    svm_alert_lbl, svm_alert_col = ALERT_META[s_res["alert_level"]]
+    svm_labels_txt = (
+        ("Hình ảnh AI" if s_res["co_anh_ai"] == 1 else "Ảnh thật / tự chụp")
+        if is_img_only
+        else format_active_labels(s_res["task2_flags"])
+    )
+    card_svm = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>02 · SVM (LinearSVC)</div><div class='alg-role'>Đa nhãn (C = 0.01) &amp; Cảnh báo (C = 0.1)</div></div>"
+        "<span class='alg-tag alg-tag-main'>Mô hình chính · Nhãn</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Mức cảnh báo</span><span class='alg-v' style='color:{svm_alert_col};'>{svm_alert_lbl}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Đặc điểm kích hoạt</span><span class='alg-v'>{html.escape(svm_labels_txt)}</span></div>"
+        "</div>"
+    )
+
+    rf_txt_str = "N/A" if rf_res["pct_ai_text"] is None else f"{rf_res['pct_ai_text']:.1f}%"
+    rf_img_str = "N/A" if rf_res["pct_ai_image"] is None else f"{rf_res['pct_ai_image']:.1f}%"
+    rf_alert_lbl, rf_alert_col = ALERT_META[rf_res["alert_level"]]
+    rf_conf = max(rf_res["alert_proba"]) * 100.0
+    rf_agree = (rf_res["co_anh_ai"] == s_res["co_anh_ai"]) if is_img_only else (rf_res["alert_level"] == s_res["alert_level"])
+    rf_tag_cls = "alg-tag-ok" if rf_agree else "alg-tag-warn"
+    rf_tag_txt = "Đồng thuận" if rf_agree else "Khác mức"
+    rf_labels_txt = (
+        ("Hình ảnh AI" if rf_res["co_anh_ai"] == 1 else "Ảnh thật / tự chụp")
+        if is_img_only
+        else format_active_labels(rf_res["task2_flags"])
+    )
+    card_rf = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>03 · Random Forest</div><div class='alg-role'>Hồi quy, ClassifierChain &amp; Phân loại</div></div>"
+        f"<span class='alg-tag {rf_tag_cls}'>{rf_tag_txt}</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Ước lượng % AI</span><span class='alg-v'>Văn bản {rf_txt_str} · Ảnh {rf_img_str}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Mức cảnh báo</span><span class='alg-v' style='color:{rf_alert_col};'>{rf_alert_lbl} ({rf_conf:.0f}%)</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Đặc điểm kích hoạt</span><span class='alg-v'>{html.escape(rf_labels_txt)}</span></div>"
+        "</div>"
+    )
+
+    dt_alert_lbl, dt_alert_col = ALERT_META[dt_res["alert_level"]]
+    dt_p = dt_res["alert_proba"]
+    dt_agree = dt_res["alert_level"] == s_res["alert_level"]
+    dt_tag_cls = "alg-tag-ok" if dt_agree else "alg-tag-warn"
+    dt_tag_txt = "Đồng thuận" if dt_agree else "Khác mức"
+    dt_note = (
+        "Chế độ ảnh lẻ: đánh giá trên vector ảnh với đặc trưng văn bản ở mức trung tính."
+        if is_img_only
+        else f"Xác suất theo lớp: Thấp {dt_p[0]*100:.0f}% · Trung bình {dt_p[1]*100:.0f}% · Cao {dt_p[2]*100:.0f}%."
+    )
+    card_dt = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>04 · Decision Tree</div><div class='alg-role'>Cây quyết định phân mức cảnh báo</div></div>"
+        f"<span class='alg-tag {dt_tag_cls}'>{dt_tag_txt}</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Mức cảnh báo</span><span class='alg-v' style='color:{dt_alert_col};'>{dt_alert_lbl}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Độ tin cậy lá cây</span><span class='alg-v'>{max(dt_p)*100:.0f}%</span></div>"
+        f"<div class='alg-note'>{dt_note}</div>"
+        "</div>"
+    )
+
+    km_desc = STYLE_PROFILES[km_res["cluster_id"]][1]
+    card_km = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>05 · K-Means++</div><div class='alg-role'>Phân cụm không giám sát (PCA 3D, k = 3)</div></div>"
+        f"<span class='alg-tag alg-tag-main'>Cụm {km_res['cluster_id']}</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Nhóm văn phong</span><span class='alg-v'>{km_title}</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Khoảng cách tới tâm cụm</span><span class='alg-v'>{km_res['centroid_dist']:.2f}</span></div>"
+        f"<div class='alg-note'>{km_desc}</div>"
+        "</div>"
+    )
+
+    db_tag_cls = "alg-tag-warn" if db_res["is_outlier"] else "alg-tag-ok"
+    db_tag_txt = "Ngoại lai (Noise)" if db_res["is_outlier"] else "Trong phân bố"
+    db_note = (
+        "Bài nằm ngoài vùng mật độ chuẩn của tập huấn luyện, nên ưu tiên kiểm tra kỹ hơn."
+        if db_res["is_outlier"]
+        else "Bài nằm trong vùng mật độ điểm lõi của tập huấn luyện."
+    )
+    db_lbl_txt = "Noise (-1)" if db_res["is_outlier"] else f"Cụm lõi {db_res['label']}"
+    card_db = (
+        "<div class='alg-card'>"
+        "<div class='alg-head'>"
+        "<div><div class='alg-name'>06 · DBSCAN</div><div class='alg-role'>Phát hiện ngoại lai (PCA 3D, eps = 1.0)</div></div>"
+        f"<span class='alg-tag {db_tag_cls}'>{db_tag_txt}</span>"
+        "</div>"
+        f"<div class='alg-kv'><span class='alg-k'>Khoảng cách điểm lõi gần nhất</span><span class='alg-v'>{db_res['core_dist']:.2f} (ngưỡng {db_res['eps']:.2f})</span></div>"
+        f"<div class='alg-kv'><span class='alg-k'>Nhãn mật độ</span><span class='alg-v'>{db_lbl_txt}</span></div>"
+        f"<div class='alg-note'>{db_note}</div>"
+        "</div>"
+    )
+
+    st.markdown(
+        f"<div class='alg-summary-row'>{sum_col1}{sum_col2}{sum_col3}</div>"
+        f"<div class='alg-grid'>{card_ridge}{card_svm}{card_rf}{card_dt}{card_km}{card_db}</div>",
+        unsafe_allow_html=True,
+    )
+
+
 # ==============================================================================
 # 5. Khoi tao trang thai & giao dien chinh
 # ==============================================================================
 preprocessors, best_models, backbone, img_preprocess = load_artifacts()
+extra_models = load_extra_models()
 
 if "pasted_text" not in st.session_state:
     st.session_state["pasted_text"] = ""
@@ -1227,6 +1702,7 @@ has_uploaded_images = len(valid_images) > 0
 result_kind = "idle"
 result = None
 img_res = None
+six_res = None
 raw_stats = None
 clean_text = ""
 reader_html = ""
@@ -1252,6 +1728,9 @@ if ready_to_run:
                 raw_text, valid_images, preprocessors, backbone, img_preprocess, embs=embs
             )
             result = run_inference(X_scaled, has_image, best_models)
+            six_res = run_all_six_algorithms(
+                X_scaled, has_image, best_models, extra_models, primary_result=result, image_only=False
+            )
             infer_s = time.perf_counter() - t0
             mean_sent_len = float(raw_stats[TEXT_STAT_NAMES.index("avg_sent_len")])
             reader_html, n_total, n_mid, n_high, scored_items = analyze_sentences(raw_text, mean_sent_len)
@@ -1260,7 +1739,11 @@ if ready_to_run:
             )
             result_kind = "multimodal" if has_image == 1 else "text"
         else:
+            X_img_batch = build_image_only_scaled_matrix(embs, preprocessors)
             img_res = run_image_only_inference(embs, preprocessors, best_models, per_img_scores=per_img_scores)
+            six_res = run_all_six_algorithms(
+                X_img_batch, 1, best_models, extra_models, image_only=True, X_img_batch=X_img_batch, img_res=img_res
+            )
             infer_s = time.perf_counter() - t0
             result_kind = "image_only"
 
@@ -1310,10 +1793,13 @@ with col_02:
                 lbl_vi, tone = TASK2_DISPLAY[key]
                 cls = "chip-ok" if tone == "ok" else "chip-warn"
                 active_chips.append(f"<span class='trait-chip {cls}'>{lbl_vi}</span>")
+        if six_res["dbscan"]["is_outlier"]:
+            active_chips.append("<span class='trait-chip chip-warn'>Văn phong ngoại lai</span>")
         if not active_chips:
             active_chips.append("<span class='trait-chip chip-muted'>Chưa phát hiện dấu hiệu rõ</span>")
 
         caption_txt = "Tỷ lệ AI tổng hợp" if result_kind == "multimodal" else "Tỷ lệ AI ước tính"
+        db_foot = "Ngoại lai" if six_res["dbscan"]["is_outlier"] else "Phân bố chuẩn"
         st.markdown(
             "<div class='card-02'>"
             "<div class='step-head'>"
@@ -1332,6 +1818,10 @@ with col_02:
             + img_bar_html
             + "<div class='sub-kicker'>Đặc điểm nội dung</div>"
             "<div class='chip-row'>" + "".join(active_chips) + "</div>"
+            "<div class='consensus-foot'>"
+            f"<span>Đồng thuận cảnh báo: <strong>{six_res['agree_count']}/3</strong> mô hình</span>"
+            f"<span>DBSCAN: <strong>{db_foot}</strong></span>"
+            "</div>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -1346,6 +1836,7 @@ with col_02:
             if img_res["co_anh_ai"] == 1
             else "<span class='trait-chip chip-ok'>Ảnh thật / tự chụp</span>"
         )
+        rf_img_pct = six_res["random_forest"]["pct_ai_image"]
 
         st.markdown(
             "<div class='card-02'>"
@@ -1372,6 +1863,9 @@ with col_02:
             "</div>"
             "<div class='sub-kicker'>Đặc điểm nội dung</div>"
             f"<div class='chip-row'>{chip_html}</div>"
+            "<div class='consensus-foot'>"
+            f"<span>Đối chiếu hồi quy: <strong>Ridge {img_pct:.0f}%</strong> · <strong>RF {rf_img_pct:.0f}%</strong></span>"
+            "</div>"
             "</div>",
             unsafe_allow_html=True,
         )
@@ -1430,7 +1924,7 @@ with st.container(border=False, key="card_03"):
 
     review_tab = st.segmented_control(
         "Mục chi tiết rà soát",
-        options=["Đánh dấu câu", "Tín hiệu văn phong", "Hình ảnh"],
+        options=["Đánh dấu câu", "Tín hiệu văn phong", "Hình ảnh", "Kết quả 6 thuật toán"],
         selection_mode="single",
         required=True,
         label_visibility="collapsed",
@@ -1482,14 +1976,23 @@ with st.container(border=False, key="card_03"):
     elif review_tab == "Tín hiệu văn phong":
         if result_kind in ("text", "multimodal"):
             style_title, style_desc = STYLE_PROFILES[result["cluster_id"]]
+            db_info = six_res["dbscan"]
+            db_txt = (
+                f"Ngoại lai / Bất thường (d = {db_info['core_dist']:.2f} > {db_info['eps']:.2f})"
+                if db_info["is_outlier"]
+                else f"Trong phân bố chuẩn (d = {db_info['core_dist']:.2f} ≤ {db_info['eps']:.2f})"
+            )
+            db_col = "#C2410C" if db_info["is_outlier"] else "#0F766E"
             c_sig, c_tbl = st.columns([1.15, 1.0], gap="large")
             with c_sig:
                 reason_li = "".join(f"<li>{html.escape(r)}</li>" for r in reasons)
                 st.markdown(
                     "<div class='signal-card'>"
-                    "<div style='font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;'>Nhóm văn phong</div>"
+                    "<div style='font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;'>Nhóm văn phong (K-Means++)</div>"
                     f"<div style='font-size:0.95rem;font-weight:700;color:#0F172A;margin-top:0.2rem;'>{style_title}</div>"
-                    f"<div style='font-size:0.83rem;color:#64748B;margin-top:0.15rem;margin-bottom:0.75rem;'>{style_desc}</div>"
+                    f"<div style='font-size:0.83rem;color:#64748B;margin-top:0.15rem;margin-bottom:0.65rem;'>{style_desc}</div>"
+                    "<div style='font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;'>Kiểm tra ngoại lai (DBSCAN)</div>"
+                    f"<div style='font-size:0.88rem;font-weight:700;color:{db_col};margin-top:0.2rem;margin-bottom:0.7rem;'>{db_txt}</div>"
                     "<div style='font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;'>Tín hiệu ghi nhận</div>"
                     f"<ul class='reason-list'>{reason_li}</ul>"
                     "</div>",
@@ -1516,7 +2019,7 @@ with st.container(border=False, key="card_03"):
                 unsafe_allow_html=True,
             )
 
-    else:
+    elif review_tab == "Hình ảnh":
         if has_uploaded_images:
             render_image_section(valid_images, image_names, per_img_scores, skipped_small_count)
         else:
@@ -1524,6 +2027,9 @@ with st.container(border=False, key="card_03"):
                 "<div class='empty-box'>Hình ảnh tải lên hoặc trích xuất từ tệp DOCX, PDF sẽ hiển thị và chấm điểm riêng từng ảnh tại đây.</div>",
                 unsafe_allow_html=True,
             )
+
+    else:
+        render_six_algorithms_section(six_res)
 
 # Chan trang
 st.markdown(

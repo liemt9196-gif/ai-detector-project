@@ -53,3 +53,12 @@ BEST_MODEL_PATHS = {
     "task3": MODELS_DIR / "best_task3.joblib",
     "task4": MODELS_DIR / "best_task4.joblib",
 }
+
+# Cac mo hinh doi chieu bo sung de app.py chay truc tiep du ca 6 thuat toan
+EXTRA_MODEL_PATHS = {
+    "rf_task1": MODELS_DIR / "cand_tv1_task1_rf.joblib",
+    "rf_task2": MODELS_DIR / "cand_tv1_task2_rf.joblib",
+    "rf_task3": MODELS_DIR / "cand_tv1_task3_rf.joblib",
+    "dt_task3": MODELS_DIR / "cand_tv1_task3_dt.joblib",
+    "dbscan": MODELS_DIR / "dbscan_detector.joblib",
+}
