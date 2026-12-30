@@ -33,19 +33,56 @@ matplotlib.use("Agg")
 st.set_page_config(
     page_title="Kiểm tra nội dung AI",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 CUSTOM_CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* An hoan toan header, toolbar, menu va footer mac dinh cua Streamlit */
-#MainMenu, footer, header,
-[data-testid="stHeader"], [data-testid="stToolbar"],
+/* An menu mac dinh, deploy va footer; giu nguyen stSidebar va nut dong/mo sidebar */
+#MainMenu, footer,
 [data-testid="stAppDeployButton"], .stDeployButton,
-[data-testid="collapsedControl"], [data-testid="stSidebar"] {
+[data-testid="stToolbarActions"], [data-testid="stMainMenu"],
+[data-testid="stDecoration"] {
     display: none !important;
+}
+[data-testid="stHeader"] {
+    background: transparent !important;
+    border-bottom: none !important;
+    height: 2.75rem !important;
+    pointer-events: none;
+}
+[data-testid="stHeader"] button,
+[data-testid="stExpandSidebarButton"],
+[data-testid="collapsedControl"],
+[data-testid="stSidebarCollapseButton"] {
+    pointer-events: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+[data-testid="stExpandSidebarButton"] button,
+[data-testid="collapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    background: #FFFFFF !important;
+    border: 1px solid #D0D7DE !important;
+    border-radius: 8px !important;
+    color: #1F2328 !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+[data-testid="stExpandSidebarButton"] button:hover,
+[data-testid="collapsedControl"] button:hover,
+[data-testid="stSidebarCollapseButton"] button:hover {
+    border-color: #0969DA !important;
+    color: #0969DA !important;
+    background: #EFF6FF !important;
 }
 
 html, body, [data-testid="stAppViewContainer"], .stApp {
@@ -56,14 +93,105 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
 }
 .block-container,
 [data-testid="stMainBlockContainer"] {
-    max-width: 96% !important;
-    width: 96% !important;
-    padding-top: 1.5rem !important;
-    padding-bottom: 3rem !important;
-    padding-left: 2.5rem !important;
-    padding-right: 2.5rem !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0.75rem 2rem 2rem 2rem !important;
+}
+/* Khi thu gon sidebar, nut mo lai (») xuat hien o goc trai -> chừa khoang de khong cham tab */
+.stApp:has([data-testid="stExpandSidebarButton"]) .st-key-top_underline_header,
+.stApp:has([data-testid="collapsedControl"]) .st-key-top_underline_header {
+    padding-left: 3.5rem !important;
+}
+
+/* Sidebar bat/tat duoc (nen #F6F8FA, vien phai #D0D7DE, rong ~280px chi khi dang mo) */
+[data-testid="stSidebar"] {
+    background-color: #F6F8FA !important;
+    border-right: 1px solid #D0D7DE !important;
+}
+.stApp:not(:has([data-testid="stExpandSidebarButton"])):not(:has([data-testid="collapsedControl"])) section[data-testid="stSidebar"] {
+    width: 280px !important;
+    min-width: 276px !important;
+    max-width: 286px !important;
+}
+[data-testid="stSidebarContent"] {
+    background-color: #F6F8FA !important;
+    padding-top: 0.4rem !important;
+}
+[data-testid="stSidebarUserContent"] {
+    padding: 0.4rem 1.05rem 1.5rem 1.05rem !important;
+}
+[data-testid="stSidebarUserContent"] [data-testid="stVerticalBlock"] {
+    gap: 0.55rem !important;
+}
+.sb-section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #656D76;
+    margin: 0.25rem 0 0.25rem 0.1rem;
+}
+.sb-divider {
+    border: none;
+    border-top: 1px solid #D0D7DE;
+    margin: 0.75rem 0 0.65rem 0;
+}
+/* Chi ap dung cho 7 the menu trong stSidebarUserContent, khong cham vao nut dong sidebar « */
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    border-radius: 10px !important;
+    padding: 0.72rem 0.95rem !important;
+    min-height: 0 !important;
+    line-height: 1.35 !important;
+    box-shadow: none !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] > div,
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] [data-testid="stMarkdownContainer"] {
+    width: 100% !important;
+    text-align: left !important;
+    display: block !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] p {
+    width: 100% !important;
+    text-align: left !important;
+    margin: 0 !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] p:first-child {
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid^="stBaseButton"] p:last-child {
+    font-size: 0.83rem !important;
+    font-weight: 400 !important;
+    margin-top: 2px !important;
+    color: #656D76 !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-secondary"] {
+    background: #FFFFFF !important;
+    border: 1px solid #D0D7DE !important;
+    color: #1F2328 !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-secondary"]:hover {
+    border-color: #0969DA !important;
+    background: #F8FBFF !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-primary"] {
+    background: #EFF6FF !important;
+    border: 1.5px solid #0969DA !important;
+    color: #0969DA !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-primary"] p:first-child,
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-primary"] p:last-child {
+    color: #0969DA !important;
+}
+[data-testid="stSidebarUserContent"] button[data-testid="stBaseButton-primary"]:hover {
+    background: #DBEAFE !important;
+    border-color: #0969DA !important;
+    color: #0969DA !important;
 }
 
 /* Cho phep cot phai Tab 1 dung position: sticky hoat dong on dinh */
@@ -75,53 +203,99 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     top: 1.25rem !important;
 }
 
-/* Thanh dieu huong tren cung trai rong full-width */
-.header-divider {
-    border: none;
-    border-top: 1px solid #D0D7DE;
-    margin: 0.9rem 0 1.5rem 0;
+/* Thanh dieu huong tren cung kieu Underline Tabs co lon (GitHub Light Mode) */
+.st-key-top_underline_header {
+    border-bottom: 1px solid #D0D7DE !important;
+    margin-bottom: 1.55rem !important;
+    padding-bottom: 0 !important;
 }
-.st-key-top_nav_pill {
-    background: #F6F8FA !important;
-    border: 1px solid #D0D7DE !important;
-    border-radius: 999px !important;
-    padding: 5px !important;
+.st-key-top_underline_header [data-testid="stHorizontalBlock"] {
+    align-items: flex-end !important;
+    gap: 1rem !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
 }
-.st-key-top_nav_pill [data-testid="stHorizontalBlock"] {
-    gap: 6px !important;
+.st-key-top_underline_header [data-testid="stColumn"] > div,
+.st-key-top_underline_header [data-testid="stVerticalBlock"] {
+    gap: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+.st-key-underline_tabs_row {
+    gap: 2.5rem !important;
+    align-items: flex-end !important;
+    margin-bottom: -1px !important;
+    padding-bottom: 0 !important;
+}
+.st-key-underline_tabs_row [data-testid="stElementContainer"],
+.st-key-underline_tabs_row [data-testid="stButton"] {
+    width: auto !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    display: flex !important;
+    align-items: flex-end !important;
+}
+.st-key-underline_tabs_row button[data-testid^="stBaseButton"] {
+    display: flex !important;
     align-items: center !important;
-}
-.st-key-top_nav_pill button {
-    border-radius: 999px !important;
-    font-size: 1rem !important;
-    padding: 0.55rem 1.8rem !important;
-    min-height: 2.75rem !important;
-    box-shadow: none !important;
-}
-.st-key-top_nav_pill button[kind="primary"] {
-    background: #0969DA !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
+    background: transparent !important;
     border: none !important;
+    border-radius: 0 !important;
+    border-bottom: 3.5px solid transparent !important;
+    padding: 0.9rem 0.25rem !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    white-space: nowrap !important;
+    transition: color 0.15s ease, border-color 0.15s ease !important;
 }
-.st-key-top_nav_pill button[kind="secondary"] {
+.st-key-underline_tabs_row button[data-testid^="stBaseButton"] p {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-primary"] {
     background: transparent !important;
     color: #1F2328 !important;
-    font-weight: 500 !important;
-    border: none !important;
+    border-bottom: 3.5px solid #0969DA !important;
 }
-.st-key-top_nav_pill button[kind="secondary"]:hover {
-    background: #EFF6FF !important;
-    color: #0969DA !important;
+.st-key-underline_tabs_row button[data-testid="stBaseButton-primary"] p {
+    font-weight: 700 !important;
+    color: #1F2328 !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-primary"]:hover {
+    background: transparent !important;
+    color: #1F2328 !important;
+    border-bottom: 3.5px solid #0969DA !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    color: #656D76 !important;
+    border-bottom: 3.5px solid transparent !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-secondary"] p {
+    font-weight: 500 !important;
+    color: #656D76 !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-secondary"]:hover {
+    background: transparent !important;
+    color: #1F2328 !important;
+}
+.st-key-underline_tabs_row button[data-testid="stBaseButton-secondary"]:hover p {
+    color: #1F2328 !important;
 }
 
+.st-key-header_meta_row {
+    padding-bottom: 0.65rem !important;
+    align-items: center !important;
+}
 .header-source-pill {
     display: inline-block;
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
     border-radius: 999px;
-    padding: 0.48rem 1.05rem;
-    font-size: 0.92rem;
+    padding: 0.52rem 1.15rem;
+    font-size: 0.96rem;
     font-weight: 500;
     color: #1F2328;
     max-width: 100%;
@@ -137,9 +311,10 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     border: 1px solid #D0D7DE !important;
     border-radius: 9px !important;
     font-weight: 600 !important;
-    font-size: 0.92rem !important;
-    padding: 0.48rem 1.05rem !important;
-    min-height: 2.6rem !important;
+    font-size: 0.94rem !important;
+    padding: 0.5rem 1.1rem !important;
+    min-height: 2.55rem !important;
+    white-space: nowrap !important;
 }
 .st-key-btn_new_sample button:hover {
     background: #F6F8FA !important;
@@ -484,63 +659,7 @@ button[kind="primary"]:hover {
 .pill-muted { background: #F6F8FA; color: #656D76; border-color: #D0D7DE; }
 .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-/* Tab 2: Menu doc 7 the tach roi ben trai (24%) */
-.t2-menu-label {
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #656D76;
-    margin: 0.15rem 0 0.55rem 0.1rem;
-}
-.st-key-tab2_sidebar {
-    background: #F6F8FA !important;
-    border: 1px solid #D0D7DE !important;
-    border-radius: 14px !important;
-    padding: 1.15rem 1rem !important;
-}
-.st-key-tab2_sidebar button,
-.st-key-tab2_sidebar button[data-testid^="stBaseButton"] {
-    width: 100% !important;
-    display: flex !important;
-    text-align: left !important;
-    justify-content: flex-start !important;
-    align-items: flex-start !important;
-    border-radius: 11px !important;
-    padding: 0.78rem 1rem !important;
-    line-height: 1.38 !important;
-    box-shadow: none !important;
-}
-.st-key-tab2_sidebar button *,
-.st-key-tab2_sidebar button > div,
-.st-key-tab2_sidebar button [data-testid="stMarkdownContainer"],
-.st-key-tab2_sidebar button p {
-    width: 100% !important;
-    text-align: left !important;
-    margin: 0 !important;
-    font-size: 0.95rem !important;
-}
-.st-key-tab2_sidebar button[kind="secondary"] {
-    background: #FFFFFF !important;
-    border: 1px solid #D0D7DE !important;
-    color: #1F2328 !important;
-}
-.st-key-tab2_sidebar button[kind="secondary"]:hover {
-    border-color: #0969DA !important;
-    background: #F8FBFF !important;
-}
-.st-key-tab2_sidebar button[kind="primary"] {
-    background: #EFF6FF !important;
-    border: 1.5px solid #0969DA !important;
-    color: #0969DA !important;
-}
-.st-key-tab2_sidebar button[kind="primary"]:hover {
-    background: #DBEAFE !important;
-    border-color: #0969DA !important;
-    color: #0969DA !important;
-}
-
-/* Tab 2 ben phai (76%): Tieu de 27px, muc 18px, padding rong rai */
+/* Tab 2: Tieu de 27px, muc 18px, trai rong 100% vung chinh */
 .t2-heading {
     font-size: 1.7rem;
     font-weight: 800;
@@ -1752,67 +1871,98 @@ def switch_to_tab(tab_key):
     st.session_state["active_tab"] = tab_key
 
 
-def select_tab2_mode(mode_key):
+def open_tab2_mode(mode_key):
     st.session_state["tab2_mode"] = mode_key
+    st.session_state["active_tab"] = "tab2"
+
+
+def render_sidebar():
+    active_tab = st.session_state["active_tab"]
+    cur_mode = st.session_state.get("tab2_mode", "overview")
+
+    with st.sidebar:
+        st.markdown("<div class='sb-section-label'>CHẾ ĐỘ PHÂN TÍCH</div>", unsafe_allow_html=True)
+        st.button(
+            "**Quy trình tổng hợp**\n\nChạy cả 6 thuật toán",
+            type="primary" if (active_tab == "tab2" and cur_mode == "overview") else "secondary",
+            width="stretch",
+            key="sb_nav_overview",
+            on_click=open_tab2_mode,
+            args=("overview",),
+        )
+
+        st.markdown("<hr class='sb-divider'/>", unsafe_allow_html=True)
+        st.markdown("<div class='sb-section-label'>CHI TIẾT THUẬT TOÁN</div>", unsafe_allow_html=True)
+        algo_items = [
+            ("dt", "Decision Tree", "Cây quyết định"),
+            ("rf", "Random Forest", "Rừng ngẫu nhiên"),
+            ("ridge", "Ridge Regression", "Hồi quy tuyến tính"),
+            ("svm", "SVM", "Mạng vector hỗ trợ"),
+            ("kmeans", "K-Means++", "Phân cụm tâm"),
+            ("dbscan", "DBSCAN", "Phân cụm mật độ"),
+        ]
+        for key_id, title, sub in algo_items:
+            st.button(
+                f"**{title}**\n\n{sub}",
+                type="primary" if (active_tab == "tab2" and cur_mode == key_id) else "secondary",
+                width="stretch",
+                key=f"sb_nav_{key_id}",
+                on_click=open_tab2_mode,
+                args=(key_id,),
+            )
 
 
 def render_shared_header():
     active_tab = st.session_state["active_tab"]
     analysis = st.session_state.get("analysis")
 
-    # Ben trai de trong; chinh giua la segmented pill rong; ben phai can sat mep phai
-    c_left, c_mid, c_right = st.columns([0.18, 0.44, 0.38], vertical_alignment="center")
+    with st.container(key="top_underline_header"):
+        c_tabs, c_right = st.columns([0.56, 0.44], vertical_alignment="bottom")
 
-    with c_mid:
-        with st.container(key="top_nav_pill"):
-            t1_col, t2_col = st.columns(2, gap="small")
-            t1_col.button(
-                "Kiểm tra nội dung",
-                type="primary" if active_tab == "tab1" else "secondary",
-                width="stretch",
-                key="nav_tab1",
-                on_click=switch_to_tab,
-                args=("tab1",),
-            )
-            t2_col.button(
-                "Phân tích 6 thuật toán",
-                type="primary" if active_tab == "tab2" else "secondary",
-                width="stretch",
-                key="nav_tab2",
-                on_click=switch_to_tab,
-                args=("tab2",),
-            )
-
-    with c_right:
-        if analysis is not None:
-            n_words = len(analysis["clean_text"].split()) if analysis["has_text"] else 0
-            count_part = f"{n_words} từ" if analysis["has_text"] else f"{len(analysis['valid_images'])} ảnh"
-            pill_text = f"{analysis['source_name']} · {count_part}"
-            if active_tab == "tab1":
-                rc1, rc2 = st.columns([0.58, 0.42], vertical_alignment="center", gap="small")
-                rc1.markdown(
-                    f"<div style='text-align:right;'><span class='header-source-pill' title='{html.escape(pill_text)}'>{html.escape(pill_text)}</span></div>",
-                    unsafe_allow_html=True,
+        with c_tabs:
+            with st.container(key="underline_tabs_row", horizontal=True, gap="large"):
+                st.button(
+                    "Kiểm tra nội dung",
+                    type="primary" if active_tab == "tab1" else "secondary",
+                    key="nav_tab1",
+                    on_click=switch_to_tab,
+                    args=("tab1",),
                 )
-                with rc2:
-                    st.button(
-                        "Kiểm tra mẫu mới",
-                        width="stretch",
-                        key="btn_new_sample",
-                        on_click=reset_to_new_sample,
+                st.button(
+                    "Phân tích 6 thuật toán",
+                    type="primary" if active_tab == "tab2" else "secondary",
+                    key="nav_tab2",
+                    on_click=switch_to_tab,
+                    args=("tab2",),
+                )
+
+        with c_right:
+            with st.container(
+                key="header_meta_row",
+                horizontal=True,
+                horizontal_alignment="right",
+                vertical_alignment="center",
+                gap="small",
+            ):
+                if analysis is not None:
+                    n_words = len(analysis["clean_text"].split()) if analysis["has_text"] else 0
+                    count_part = f"{n_words} từ" if analysis["has_text"] else f"{len(analysis['valid_images'])} ảnh"
+                    pill_text = f"{analysis['source_name']} · {count_part}"
+                    st.markdown(
+                        f"<span class='header-source-pill' title='{html.escape(pill_text)}'>{html.escape(pill_text)}</span>",
+                        unsafe_allow_html=True,
                     )
-            else:
-                st.markdown(
-                    f"<div style='text-align:right;'><span class='header-source-pill' title='{html.escape(pill_text)}'>{html.escape(pill_text)}</span></div>",
-                    unsafe_allow_html=True,
-                )
-        else:
-            st.markdown(
-                "<div style='text-align:right;'><span class='header-source-pill' style='color:#656D76;'>Chưa có mẫu phân tích</span></div>",
-                unsafe_allow_html=True,
-            )
-
-    st.markdown("<hr class='header-divider'/>", unsafe_allow_html=True)
+                    if active_tab == "tab1":
+                        st.button(
+                            "Kiểm tra mẫu mới",
+                            key="btn_new_sample",
+                            on_click=reset_to_new_sample,
+                        )
+                else:
+                    st.markdown(
+                        "<span class='header-source-pill' style='color:#656D76;'>Chưa có mẫu phân tích</span>",
+                        unsafe_allow_html=True,
+                    )
 
 
 def render_tab1(preprocessors, best_models, extra_models, backbone, img_preprocess, ref_data):
@@ -2535,51 +2685,15 @@ def render_tab2(best_models, ref_data):
         )
         return
 
-    col_menu, col_main = st.columns([0.24, 0.76], gap="large")
     cur_mode = st.session_state.get("tab2_mode", "overview")
-
-    # Cot trai (24%): Menu doc 7 the tach roi
-    with col_menu:
-        with st.container(key="tab2_sidebar"):
-            st.markdown("<div class='t2-menu-label'>CHẾ ĐỘ PHÂN TÍCH</div>", unsafe_allow_html=True)
-            st.button(
-                "**Quy trình tổng hợp**\n\nChạy cả 6 thuật toán",
-                type="primary" if cur_mode == "overview" else "secondary",
-                width="stretch",
-                key="t2_nav_overview",
-                on_click=select_tab2_mode,
-                args=("overview",),
-            )
-
-            st.markdown("<div class='t2-menu-label' style='margin-top:0.9rem;'>CHI TIẾT THUẬT TOÁN</div>", unsafe_allow_html=True)
-            algo_items = [
-                ("dt", "Decision Tree", "Cây quyết định"),
-                ("rf", "Random Forest", "Rừng ngẫu nhiên"),
-                ("ridge", "Ridge Regression", "Hồi quy tuyến tính"),
-                ("svm", "SVM", "Mạng vector hỗ trợ"),
-                ("kmeans", "K-Means++", "Phân cụm tâm"),
-                ("dbscan", "DBSCAN", "Phân cụm mật độ"),
-            ]
-            for key_id, title, sub in algo_items:
-                st.button(
-                    f"**{title}**\n\n{sub}",
-                    type="primary" if cur_mode == key_id else "secondary",
-                    width="stretch",
-                    key=f"t2_nav_{key_id}",
-                    on_click=select_tab2_mode,
-                    args=(key_id,),
-                )
-
-    # Cot phai (76%): Noi dung tuong ung che do dang chon
-    with col_main:
-        if cur_mode == "overview":
-            render_tab2_overview(analysis)
-        else:
-            render_tab2_algorithm(cur_mode, analysis, best_models, ref_data)
+    if cur_mode == "overview":
+        render_tab2_overview(analysis)
+    else:
+        render_tab2_algorithm(cur_mode, analysis, best_models, ref_data)
 
 
 # ==============================================================================
-# 6. Khoi chay ung dung chinh (Header chung + 2 Tab dong bo qua st.session_state)
+# 6. Khoi chay ung dung chinh (Sidebar + Header chung + 2 Tab dong bo session_state)
 # ==============================================================================
 preprocessors, best_models, backbone, img_preprocess = load_artifacts()
 extra_models = load_extra_models()
@@ -2594,6 +2708,7 @@ if "active_tab" not in st.session_state:
 if "tab2_mode" not in st.session_state:
     st.session_state["tab2_mode"] = "overview"
 
+render_sidebar()
 render_shared_header()
 
 if st.session_state["active_tab"] == "tab1":
