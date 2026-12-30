@@ -47,16 +47,20 @@ CUSTOM_CSS = """
 [data-testid="stDecoration"] {
     display: none !important;
 }
-[data-testid="stHeader"] {
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+.stAppToolbar {
     background: transparent !important;
     border-bottom: none !important;
     height: 2.75rem !important;
-    pointer-events: none;
+    pointer-events: none !important;
 }
-[data-testid="stHeader"] button,
 [data-testid="stExpandSidebarButton"],
+[data-testid="stExpandSidebarButton"] *,
 [data-testid="collapsedControl"],
-[data-testid="stSidebarCollapseButton"] {
+[data-testid="collapsedControl"] *,
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapseButton"] * {
     pointer-events: auto !important;
     visibility: visible !important;
     opacity: 1 !important;
@@ -2708,10 +2712,30 @@ if "active_tab" not in st.session_state:
 if "tab2_mode" not in st.session_state:
     st.session_state["tab2_mode"] = "overview"
 
-render_sidebar()
+if st.session_state["active_tab"] == "tab2":
+    render_sidebar()
+
 render_shared_header()
 
 if st.session_state["active_tab"] == "tab1":
     render_tab1(preprocessors, best_models, extra_models, backbone, img_preprocess, ref_data)
+    # Dat CSS an sidebar o cuoi trang de khong tao khoang trong 16px phia tren header Tab 1
+    st.markdown(
+        """
+        <style>
+        [data-testid="stSidebar"],
+        [data-testid="stHeader"],
+        [data-testid="stExpandSidebarButton"],
+        [data-testid="collapsedControl"],
+        [data-testid="stSidebarCollapseButton"] {
+            display: none !important;
+        }
+        .st-key-top_underline_header {
+            padding-left: 0 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 else:
     render_tab2(best_models, ref_data)
