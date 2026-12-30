@@ -494,26 +494,6 @@ STAT_LABELS_VI = {
     "hapax_ratio": "Tỷ lệ từ dùng duy nhất 1 lần",
 }
 
-DEMO_SAMPLE_HUMAN = (
-    "Trong bài thực hành này, em thử so sánh hai thuật toán cây quyết định và rừng ngẫu nhiên trên bộ dữ liệu "
-    "điểm học phần của sinh viên năm ba. Lúc mới chạy thử, em để độ sâu cây không giới hạn nên kết quả trên tập "
-    "huấn luyện gần như đúng hết nhưng sang tập kiểm tra lại giảm khá mạnh.\n\n"
-    "Sau đó em giới hạn độ sâu xuống 6 tầng thì mô hình ổn định hơn rõ rệt mà chạy chưa tới một giây trên laptop. "
-    "Tiêu chí Gini tính nhanh hơn Entropy một chút còn độ chính xác hai bên gần tương đương nhau. "
-    "Ở bước tiếp theo, em chuẩn hóa dữ liệu rồi chạy thêm SVM tuyến tính để đối chiếu kết quả."
-)
-
-DEMO_SAMPLE_AI_MIX = (
-    "Trong bối cảnh chuyển đổi số giáo dục hiện nay, trí tuệ nhân tạo đóng vai trò quan trọng trong việc hỗ trợ "
-    "giảng viên đánh giá bài tập và theo dõi tiến độ học tập một cách hiệu quả. Bên cạnh đó, việc ứng dụng các "
-    "mô hình học máy truyền thống không chỉ giúp tiết kiệm thời gian, mà còn mang lại góc nhìn khách quan hơn "
-    "trong quá trình tổng hợp dữ liệu thực nghiệm. Tuy nhiên, không thể phủ nhận rằng các hệ thống tự động vẫn "
-    "cần sự kiểm duyệt trực tiếp của con người.\n\n"
-    "Ngoài ra, điều này cho thấy việc kết hợp đặc trưng văn bản tiếng Việt và hình ảnh có thể cải thiện đáng kể "
-    "chất lượng sàng lọc. Hơn nữa, kết quả là sai số dự đoán giảm rõ rệt so với việc chỉ sử dụng một nhánh dữ liệu "
-    "đơn lẻ. Tóm lại, cách tiếp cận đa phương thức mang lại nhiều lợi ích thiết thực cho công tác đào tạo đại học."
-)
-
 LOGO_SVG = (
     "<svg width='34' height='34' viewBox='0 0 34 34' fill='none'>"
     "<rect width='34' height='34' rx='9' fill='#1E3A8A'/>"
@@ -1040,19 +1020,10 @@ if "pasted_text" not in st.session_state:
     st.session_state["pasted_text"] = ""
 if "text_analyzed" not in st.session_state:
     st.session_state["text_analyzed"] = False
-if "sample_label" not in st.session_state:
-    st.session_state["sample_label"] = "Văn bản nhập trực tiếp"
 
 
-def set_demo_sample(sample_text, label):
-    st.session_state["pasted_text"] = sample_text
-    st.session_state["sample_label"] = label
-    st.session_state["text_analyzed"] = True
-
-
-def clear_demo_text():
+def clear_text_input():
     st.session_state["pasted_text"] = ""
-    st.session_state["sample_label"] = "Văn bản nhập trực tiếp"
     st.session_state["text_analyzed"] = False
 
 
@@ -1155,23 +1126,18 @@ with col_left:
                 key="doc_and_img_uploader",
             )
 
-            f1, f2, f3, f4 = st.columns([1.05, 1.05, 0.7, 1.35], vertical_alignment="center")
-            f1.button(
-                "Mẫu tự viết",
-                width="stretch",
-                on_click=set_demo_sample,
-                args=(DEMO_SAMPLE_HUMAN, "Mẫu thử — Văn bản tự viết"),
+            word_count = len(pasted.split()) if pasted.strip() else 0
+            char_count = len(pasted)
+            f_left, f_clear, f_run = st.columns([2.2, 0.85, 1.35], vertical_alignment="center")
+            f_left.markdown(
+                f"<div style='font-size:0.8rem;color:#64748B;font-variant-numeric:tabular-nums;'>"
+                f"{word_count} từ · {char_count} ký tự"
+                f"</div>",
+                unsafe_allow_html=True,
             )
-            f2.button(
-                "Mẫu nghi AI",
-                width="stretch",
-                on_click=set_demo_sample,
-                args=(DEMO_SAMPLE_AI_MIX, "Mẫu thử — Văn bản nghi AI"),
-            )
-            f3.button("Xóa", width="stretch", on_click=clear_demo_text)
-            if f4.button("Kiểm tra ngay", type="primary", width="stretch"):
+            f_clear.button("Xóa", width="stretch", on_click=clear_text_input)
+            if f_run.button("Kiểm tra ngay", type="primary", width="stretch"):
                 if pasted.strip():
-                    st.session_state["sample_label"] = "Văn bản nhập trực tiếp"
                     st.session_state["text_analyzed"] = True
                 elif not uploaded_files:
                     st.warning("Vui lòng nhập văn bản hoặc tải tệp .docx, .pdf, hình ảnh trước khi kiểm tra.")
@@ -1238,7 +1204,7 @@ with col_left:
                 valid_images = []
                 image_names = []
                 skipped_small_count = 0
-                source_name = st.session_state["sample_label"]
+                source_name = "Văn bản nhập trực tiếp"
                 parse_s = 0.0
                 ready_to_run = True
 
@@ -1514,7 +1480,7 @@ else:
         idle_desc = (
             "Tải lên một hoặc nhiều ảnh <strong>PNG, JPG, WEBP</strong> ở khung bên trái để kiểm tra tỷ lệ ảnh AI cho từng ảnh."
             if is_img_mode
-            else "Dán văn bản, tải tệp <strong>.docx / .pdf</strong>, đính kèm <strong>ảnh</strong> ở khung bên trái hoặc chọn <strong>Mẫu nghi AI</strong> để xem kết quả ngay."
+            else "Dán văn bản, tải tệp <strong>.docx / .pdf</strong> hoặc đính kèm <strong>ảnh</strong> ở khung bên trái rồi bấm <strong>Kiểm tra ngay</strong>."
         )
         zone_pills = (
             "<span class='zone-pill' style='background:#F0FDFA;color:#0F766E;border-color:#99F6E4;'>Ảnh thật (&lt; 35%)</span>"
