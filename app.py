@@ -52,11 +52,18 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     background-color: #FFFFFF !important;
     color: #1F2328 !important;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-size: 16px !important;
 }
-.block-container {
-    padding-top: 1.05rem !important;
-    padding-bottom: 2.5rem !important;
-    max-width: 1280px !important;
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    max-width: 96% !important;
+    width: 96% !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 3rem !important;
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
 /* Cho phep cot phai Tab 1 dung position: sticky hoat dong on dinh */
@@ -65,30 +72,30 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
 }
 .st-key-tab1_right_sticky {
     position: sticky !important;
-    top: 1rem !important;
+    top: 1.25rem !important;
 }
 
-/* Thanh dieu huong tren cung: giua la segmented pill, phai la nguon + nut kiem tra moi */
+/* Thanh dieu huong tren cung trai rong full-width */
 .header-divider {
     border: none;
     border-top: 1px solid #D0D7DE;
-    margin: 0.72rem 0 1.25rem 0;
+    margin: 0.9rem 0 1.5rem 0;
 }
 .st-key-top_nav_pill {
     background: #F6F8FA !important;
     border: 1px solid #D0D7DE !important;
     border-radius: 999px !important;
-    padding: 4px !important;
+    padding: 5px !important;
 }
 .st-key-top_nav_pill [data-testid="stHorizontalBlock"] {
-    gap: 4px !important;
+    gap: 6px !important;
     align-items: center !important;
 }
 .st-key-top_nav_pill button {
     border-radius: 999px !important;
-    font-size: 0.86rem !important;
-    padding: 0.4rem 0.9rem !important;
-    min-height: 2.25rem !important;
+    font-size: 1rem !important;
+    padding: 0.55rem 1.8rem !important;
+    min-height: 2.75rem !important;
     box-shadow: none !important;
 }
 .st-key-top_nav_pill button[kind="primary"] {
@@ -113,8 +120,8 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
     border-radius: 999px;
-    padding: 0.36rem 0.85rem;
-    font-size: 0.8rem;
+    padding: 0.48rem 1.05rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: #1F2328;
     max-width: 100%;
@@ -128,11 +135,11 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     background: #FFFFFF !important;
     color: #1F2328 !important;
     border: 1px solid #D0D7DE !important;
-    border-radius: 8px !important;
+    border-radius: 9px !important;
     font-weight: 600 !important;
-    font-size: 0.82rem !important;
-    padding: 0.38rem 0.78rem !important;
-    min-height: 2.2rem !important;
+    font-size: 0.92rem !important;
+    padding: 0.48rem 1.05rem !important;
+    min-height: 2.6rem !important;
 }
 .st-key-btn_new_sample button:hover {
     background: #F6F8FA !important;
@@ -140,27 +147,29 @@ html, body, [data-testid="stAppViewContainer"], .stApp {
     color: #0969DA !important;
 }
 
-/* Nut hanh dong chinh mau xanh GitHub #0969DA */
+/* Nut hanh dong chinh mau xanh GitHub #0969DA to ro */
 button[kind="primary"] {
     background-color: #0969DA !important;
     border-color: #0969DA !important;
     color: #FFFFFF !important;
-    border-radius: 8px !important;
+    border-radius: 9px !important;
     font-weight: 600 !important;
+    font-size: 0.98rem !important;
+    min-height: 2.75rem !important;
 }
 button[kind="primary"]:hover {
     background-color: #0550AE !important;
     border-color: #0550AE !important;
 }
 
-/* O nhap van ban & khung tai tep */
+/* O nhap van ban & khung tai tep rong rai */
 .stTextArea textarea {
     background: #FFFFFF !important;
     border: 1px solid #D0D7DE !important;
-    border-radius: 10px !important;
-    padding: 0.9rem 1rem !important;
-    font-size: 0.94rem !important;
-    line-height: 1.68 !important;
+    border-radius: 12px !important;
+    padding: 1.05rem 1.2rem !important;
+    font-size: 1rem !important;
+    line-height: 1.72 !important;
     color: #1F2328 !important;
 }
 .stTextArea textarea:focus {
@@ -169,99 +178,99 @@ button[kind="primary"]:hover {
 }
 [data-testid="stFileUploader"] section {
     background: #F6F8FA !important;
-    border: 1px dashed #D0D7DE !important;
-    border-radius: 10px !important;
-    padding: 0.85rem 1rem !important;
+    border: 1.5px dashed #D0D7DE !important;
+    border-radius: 12px !important;
+    padding: 1.25rem 1.4rem !important;
 }
 [data-testid="stFileUploader"] section:hover {
     border-color: #0969DA !important;
     background: #EFF6FF !important;
 }
 
-/* The chung GitHub Light Mode */
+/* The chung GitHub Light Mode voi padding thoang 1.25rem 1.5rem */
 .gh-card {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
     border-radius: 12px;
-    padding: 1rem 1.15rem;
-    margin-bottom: 0.95rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.15rem;
 }
 .gh-kicker {
-    font-size: 0.74rem;
+    font-size: 0.92rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     color: #656D76;
-    margin: 0.95rem 0 0.5rem 0;
+    margin: 1.25rem 0 0.65rem 0;
 }
 
-/* Tab 1: Thanh phan bo tung cau & trang doc cuon doc */
+/* Tab 1: Thanh phan bo tung cau & trang doc cuon doc 460px */
 .bd-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.7rem;
 }
-.bd-title { font-size: 0.9rem; font-weight: 700; color: #1F2328; }
-.bd-meta { font-size: 0.8rem; color: #656D76; font-variant-numeric: tabular-nums; }
+.bd-title { font-size: 1.12rem; font-weight: 700; color: #1F2328; }
+.bd-meta { font-size: 0.94rem; color: #656D76; font-variant-numeric: tabular-nums; }
 .bd-bar {
     display: flex;
     width: 100%;
-    height: 10px;
+    height: 12px;
     border-radius: 999px;
     overflow: hidden;
     background: #EAECEF;
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.8rem;
 }
 .bd-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.1rem;
-    font-size: 0.81rem;
+    gap: 1.35rem;
+    font-size: 0.95rem;
     color: #1F2328;
     font-variant-numeric: tabular-nums;
 }
 .bd-dot {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     display: inline-block;
-    margin-right: 0.35rem;
+    margin-right: 0.42rem;
 }
 
 .doc-scroll {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
     border-radius: 12px;
-    padding: 1.1rem 1.25rem;
-    font-size: 0.97rem;
-    line-height: 1.92;
+    padding: 1.3rem 1.5rem;
+    font-size: 1.03rem;
+    line-height: 1.95;
     color: #1F2328;
-    max-height: 380px;
+    max-height: 460px;
     overflow-y: auto;
-    margin-top: 0.35rem;
-    margin-bottom: 0.95rem;
+    margin-top: 0.45rem;
+    margin-bottom: 1.15rem;
 }
-.doc-scroll p { margin: 0 0 0.9rem 0; }
+.doc-scroll p { margin: 0 0 1rem 0; }
 .doc-scroll p:last-child { margin-bottom: 0; }
 .hl-ai {
     background: #FFEBE9;
-    border-bottom: 1.8px solid #CF222E;
-    padding: 1px 3px;
-    border-radius: 3px;
+    border-bottom: 2px solid #CF222E;
+    padding: 1px 4px;
+    border-radius: 4px;
 }
 .hl-mix {
     background: #FFF8C5;
-    border-bottom: 1.8px solid #EAB308;
-    padding: 1px 3px;
-    border-radius: 3px;
+    border-bottom: 2px solid #EAB308;
+    padding: 1px 4px;
+    border-radius: 4px;
 }
 .hl-tag {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 5px;
-    margin-left: 5px;
+    margin-left: 6px;
     vertical-align: middle;
     white-space: nowrap;
     border: 1px solid;
@@ -274,82 +283,102 @@ button[kind="primary"]:hover {
 .stat4-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.65rem;
-    margin-bottom: 1rem;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
 }
 .stat4-card {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+    padding: 1.05rem 1.2rem;
 }
-.stat4-name { font-size: 0.76rem; color: #656D76; font-weight: 500; }
+.stat4-name { font-size: 0.9rem; color: #656D76; font-weight: 600; }
 .stat4-val {
-    font-size: 1.08rem;
+    font-size: 1.38rem;
     font-weight: 800;
     color: #1F2328;
-    margin: 0.16rem 0 0.2rem 0;
+    margin: 0.25rem 0 0.28rem 0;
     font-variant-numeric: tabular-nums;
 }
-.stat4-note { font-size: 0.74rem; line-height: 1.35; }
+.stat4-note { font-size: 0.86rem; line-height: 1.4; }
 
-/* Bang chi tiet phan tich tung cau cuon noi bo */
+/* Bang chi tiet phan tich tung cau cuon noi bo 340px */
 .sent-tbl-wrap {
-    max-height: 280px;
+    max-height: 340px;
     overflow-y: auto;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
+    border-radius: 12px;
     background: #FFFFFF;
-    margin-top: 0.45rem;
+    margin-top: 0.6rem;
 }
 .gh-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.83rem;
+    font-size: 0.95rem;
 }
 .gh-table th {
     position: sticky;
     top: 0;
     z-index: 2;
     text-align: left;
-    font-size: 0.75rem;
+    font-size: 0.88rem;
     font-weight: 700;
     color: #1F2328;
     background: #F6F8FA;
-    padding: 0.58rem 0.78rem;
+    padding: 0.78rem 1rem;
     border-bottom: 1px solid #D0D7DE;
 }
 .gh-table td {
-    padding: 0.58rem 0.78rem;
+    padding: 0.76rem 1rem;
     border-bottom: 1px solid #EAECEF;
     color: #1F2328;
     vertical-align: top;
-    line-height: 1.48;
+    line-height: 1.55;
 }
 .gh-table tr:last-child td { border-bottom: none; }
 
-/* Luoi anh thumbnail Tab 1 (khoanh vung rieng de khong anh huong bieu do Tab 2) */
+/* Anh trich xuat kem van ban Tab 1 */
 .st-key-tab1_thumbs [data-testid="stImage"] img {
-    height: 148px;
+    height: 210px;
     width: 100%;
     object-fit: contain;
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 5px;
+    border-radius: 12px;
+    padding: 8px;
+}
+/* Anh phong to toan chieu rong cot trai cho che do chi kiem tra hinh anh */
+.st-key-tab1_hero_single [data-testid="stImage"] img {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 560px !important;
+    object-fit: contain;
+    background: #F6F8FA;
+    border: 1px solid #D0D7DE;
+    border-radius: 12px;
+    padding: 12px;
+}
+.st-key-tab1_hero_multi [data-testid="stImage"] img {
+    width: 100% !important;
+    height: 340px !important;
+    object-fit: contain;
+    background: #F6F8FA;
+    border: 1px solid #D0D7DE;
+    border-radius: 12px;
+    padding: 10px;
 }
 .thumb-cap {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.35rem;
-    margin-top: -0.35rem;
-    margin-bottom: 0.7rem;
-    padding: 0.34rem 0.55rem;
+    gap: 0.5rem;
+    margin-top: -0.3rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.85rem;
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
-    border-radius: 8px;
-    font-size: 0.75rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
 }
 .thumb-name {
     color: #1F2328;
@@ -359,32 +388,32 @@ button[kind="primary"]:hover {
     white-space: nowrap;
 }
 
-/* Cot phai Tab 1: Panel ket qua #F6F8FA + vien nhan tren 3px #0969DA + thanh nhiet do gradient */
+/* Cot phai Tab 1: Panel ket qua #F6F8FA + so % lon 48px + thanh nhiet do gradient */
 .result-panel-top {
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
-    border-top: 3px solid #0969DA;
-    border-radius: 12px;
-    padding: 1.15rem 1.2rem 1rem 1.2rem;
-    margin-bottom: 0.65rem;
+    border-top: 3.5px solid #0969DA;
+    border-radius: 14px;
+    padding: 1.45rem 1.55rem 1.35rem 1.55rem;
+    margin-bottom: 0.85rem;
 }
 .rp-kicker {
-    font-size: 0.73rem;
+    font-size: 0.86rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #656D76;
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.55rem;
 }
 .rp-score-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.7rem;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
 }
 .rp-score-big {
-    font-size: 2.55rem;
+    font-size: 3.1rem;
     font-weight: 800;
     line-height: 1;
     color: #1F2328;
@@ -392,11 +421,10 @@ button[kind="primary"]:hover {
     font-variant-numeric: tabular-nums;
 }
 
-/* Thanh nhiet do gradient + cham tron trang vien #1F2328 */
-.temp-wrap { position: relative; margin: 0.25rem 0 0.28rem 0; }
+.temp-wrap { position: relative; margin: 0.35rem 0 0.38rem 0; }
 .temp-bar {
     width: 100%;
-    height: 9px;
+    height: 11px;
     border-radius: 999px;
     background: linear-gradient(90deg, #1A7F37 0%, #EAB308 45%, #F97316 75%, #CF222E 100%);
 }
@@ -404,47 +432,47 @@ button[kind="primary"]:hover {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 16px;
-    height: 16px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     background: #FFFFFF;
-    border: 2.5px solid #1F2328;
-    box-shadow: 0 1px 3px rgba(31, 35, 40, 0.28);
+    border: 3px solid #1F2328;
+    box-shadow: 0 1px 4px rgba(31, 35, 40, 0.3);
 }
 .temp-axis {
     display: flex;
     justify-content: space-between;
-    font-size: 0.74rem;
+    font-size: 0.86rem;
     color: #656D76;
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.05rem;
     font-variant-numeric: tabular-nums;
 }
 
 .rp-branch-box {
     display: flex;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.6rem;
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 9px;
-    padding: 0.68rem 0.85rem;
-    font-size: 0.84rem;
+    border-radius: 10px;
+    padding: 0.88rem 1.1rem;
+    font-size: 0.98rem;
     color: #1F2328;
-    margin-bottom: 0.95rem;
+    margin-bottom: 1.1rem;
     font-variant-numeric: tabular-nums;
 }
 .rp-section {
-    padding-top: 0.8rem;
-    margin-top: 0.8rem;
+    padding-top: 1rem;
+    margin-top: 1rem;
     border-top: 1px solid #D0D7DE;
 }
 
-/* Pill ngu nghia GitHub Light Mode */
+/* Pill ngu nghia GitHub Light Mode to ro */
 .pill {
     display: inline-block;
-    padding: 0.22rem 0.66rem;
+    padding: 0.28rem 0.82rem;
     border-radius: 999px;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     font-weight: 600;
     border: 1px solid;
     white-space: nowrap;
@@ -454,39 +482,43 @@ button[kind="primary"]:hover {
 .pill-red { background: #FFEBE9; color: #CF222E; border-color: #FFCECB; }
 .pill-blue { background: #EFF6FF; color: #0969DA; border-color: #BFDBFE; }
 .pill-muted { background: #F6F8FA; color: #656D76; border-color: #D0D7DE; }
-.pill-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* Tab 2: Menu doc 7 the tach roi ben trai (24%) */
 .t2-menu-label {
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #656D76;
-    margin: 0.1rem 0 0.45rem 0.1rem;
+    margin: 0.15rem 0 0.55rem 0.1rem;
 }
 .st-key-tab2_sidebar {
     background: #F6F8FA !important;
     border: 1px solid #D0D7DE !important;
-    border-radius: 12px !important;
-    padding: 0.9rem 0.78rem !important;
+    border-radius: 14px !important;
+    padding: 1.15rem 1rem !important;
 }
-.st-key-tab2_sidebar button {
+.st-key-tab2_sidebar button,
+.st-key-tab2_sidebar button[data-testid^="stBaseButton"] {
     width: 100% !important;
+    display: flex !important;
     text-align: left !important;
     justify-content: flex-start !important;
-    border-radius: 10px !important;
-    padding: 0.6rem 0.82rem !important;
-    line-height: 1.32 !important;
+    align-items: flex-start !important;
+    border-radius: 11px !important;
+    padding: 0.78rem 1rem !important;
+    line-height: 1.38 !important;
     box-shadow: none !important;
 }
+.st-key-tab2_sidebar button *,
 .st-key-tab2_sidebar button > div,
 .st-key-tab2_sidebar button [data-testid="stMarkdownContainer"],
 .st-key-tab2_sidebar button p {
     width: 100% !important;
     text-align: left !important;
     margin: 0 !important;
-    font-size: 0.84rem !important;
+    font-size: 0.95rem !important;
 }
 .st-key-tab2_sidebar button[kind="secondary"] {
     background: #FFFFFF !important;
@@ -508,187 +540,188 @@ button[kind="primary"]:hover {
     color: #0969DA !important;
 }
 
-/* Tab 2 ben phai (76%): Quy trinh tong hop doc 5 buoc + 4 phan chi tiet thuat toan */
+/* Tab 2 ben phai (76%): Tieu de 27px, muc 18px, padding rong rai */
 .t2-heading {
-    font-size: 1.28rem;
+    font-size: 1.7rem;
     font-weight: 800;
     color: #1F2328;
     letter-spacing: -0.02em;
     margin: 0;
 }
 .t2-sub {
-    font-size: 0.86rem;
+    font-size: 0.98rem;
     color: #656D76;
-    margin: 0.16rem 0 1rem 0;
+    margin: 0.25rem 0 1.25rem 0;
 }
 .t2-sec-title {
-    font-size: 0.92rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: #1F2328;
-    margin: 1.05rem 0 0.55rem 0;
+    margin: 1.35rem 0 0.7rem 0;
 }
 
 .step-badge {
     display: inline-block;
-    font-size: 0.72rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: #0969DA;
     background: #EFF6FF;
     border: 1px solid #BFDBFE;
-    padding: 0.14rem 0.52rem;
+    padding: 0.18rem 0.65rem;
     border-radius: 6px;
     letter-spacing: 0.03em;
 }
 .pipe-card {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.88rem 1.05rem;
+    border-radius: 12px;
+    padding: 1.2rem 1.45rem;
 }
 .pipe-card-accent {
-    border-left: 3px solid #0969DA;
+    border-left: 3.5px solid #0969DA;
 }
 .pipe-card-final {
     background: #F6F8FA;
-    border-left: 3px solid #0969DA;
+    border-left: 3.5px solid #0969DA;
 }
 .pipe-hdr {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
-    margin-bottom: 0.5rem;
+    gap: 0.65rem;
+    margin-bottom: 0.65rem;
 }
-.pipe-title { font-size: 0.92rem; font-weight: 700; color: #1F2328; }
+.pipe-title { font-size: 1.1rem; font-weight: 700; color: #1F2328; }
 .pipe-arrow-v {
     text-align: center;
     color: #656D76;
-    font-size: 1.1rem;
-    line-height: 1.25;
-    padding: 0.2rem 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
+    padding: 0.25rem 0;
 }
 .pipe-chip {
     display: inline-block;
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
-    border-radius: 6px;
-    padding: 0.16rem 0.52rem;
-    font-size: 0.78rem;
+    border-radius: 7px;
+    padding: 0.24rem 0.68rem;
+    font-size: 0.92rem;
     color: #1F2328;
     font-variant-numeric: tabular-nums;
 }
 .pipe-grid2 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.35rem 1.4rem;
-    font-size: 0.84rem;
+    gap: 0.5rem 1.8rem;
+    font-size: 0.98rem;
     color: #1F2328;
+    line-height: 1.5;
 }
 
 /* 4 the buoc ngang + 4 the metric + 3 the cay RF */
 .hflow-row {
     display: flex;
     align-items: stretch;
-    gap: 0.45rem;
-    margin-bottom: 0.3rem;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
 }
 .hflow-card {
     flex: 1;
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.7rem 0.82rem;
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
 }
 .hflow-text {
-    font-size: 0.84rem;
+    font-size: 0.97rem;
     font-weight: 600;
     color: #1F2328;
-    margin-top: 0.42rem;
-    line-height: 1.38;
+    margin-top: 0.55rem;
+    line-height: 1.42;
 }
 .hflow-arrow {
     display: flex;
     align-items: center;
     color: #656D76;
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 600;
 }
 
 .kpi4-row {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.65rem;
-    margin-bottom: 0.3rem;
+    gap: 0.9rem;
+    margin-bottom: 0.4rem;
 }
 .kpi4-card {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.76rem 0.9rem;
+    border-radius: 12px;
+    padding: 1.05rem 1.25rem;
 }
-.kpi4-label { font-size: 0.76rem; color: #656D76; font-weight: 500; }
+.kpi4-label { font-size: 0.88rem; color: #656D76; font-weight: 600; }
 .kpi4-val {
-    font-size: 1.15rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: #1F2328;
-    margin: 0.2rem 0 0.14rem 0;
+    margin: 0.25rem 0 0.2rem 0;
     font-variant-numeric: tabular-nums;
 }
-.kpi4-sub { font-size: 0.74rem; color: #656D76; }
+.kpi4-sub { font-size: 0.86rem; color: #656D76; }
 
 .rf3-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.7rem;
+    gap: 0.95rem;
 }
 .rf3-card {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.85rem 0.9rem;
+    border-radius: 12px;
+    padding: 1.15rem 1.25rem;
     text-align: center;
 }
 .rf3-head {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.4rem;
-    font-size: 0.86rem;
+    gap: 0.45rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #1F2328;
-    margin-bottom: 0.55rem;
+    margin-bottom: 0.7rem;
 }
 .rf3-cond {
-    font-size: 0.79rem;
+    font-size: 0.92rem;
     color: #1F2328;
     font-variant-numeric: tabular-nums;
-    line-height: 1.4;
+    line-height: 1.45;
 }
-.rf3-arr { color: #656D76; font-size: 0.82rem; margin: 0.15rem 0; }
+.rf3-arr { color: #656D76; font-size: 0.95rem; margin: 0.2rem 0; }
 .rf3-leaf {
     display: inline-block;
-    margin-top: 0.28rem;
-    padding: 0.2rem 0.65rem;
-    border-radius: 6px;
-    font-size: 0.79rem;
+    margin-top: 0.35rem;
+    padding: 0.28rem 0.8rem;
+    border-radius: 7px;
+    font-size: 0.9rem;
     font-weight: 700;
 }
 
 .dt-chain {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
-    border-radius: 10px;
-    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
 }
 .dt-node-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.46rem 0.75rem;
+    gap: 0.8rem;
+    padding: 0.65rem 1rem;
     background: #F6F8FA;
     border: 1px solid #D0D7DE;
-    border-radius: 8px;
-    font-size: 0.83rem;
+    border-radius: 9px;
+    font-size: 0.96rem;
 }
 .dt-node-leaf {
     background: #EFF6FF;
@@ -700,7 +733,7 @@ button[kind="primary"]:hover {
     background: #FFFFFF;
     border: 1px solid #D0D7DE;
     border-radius: 12px;
-    padding: 0.7rem 0.85rem 0.3rem 0.85rem;
+    padding: 0.9rem 1.05rem 0.4rem 1.05rem;
 }
 </style>
 """
@@ -1371,14 +1404,14 @@ def style_ax(ax):
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_color("#D0D7DE")
     ax.spines["bottom"].set_color("#D0D7DE")
-    ax.tick_params(colors="#656D76", labelsize=8.8)
+    ax.tick_params(colors="#656D76", labelsize=10)
     ax.grid(alpha=0.28, color="#D0D7DE", linestyle="-")
 
 
 def plot_decision_tree_path(dt_detail):
     steps = dt_detail["steps"]
     n_steps = len(steps)
-    fig, ax = plt.subplots(figsize=(9.0, max(4.0, n_steps * 0.85)), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, max(4.6, n_steps * 0.96)), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     ax.set_facecolor("#FFFFFF")
     ax.set_xlim(0, 10)
@@ -1391,48 +1424,48 @@ def plot_decision_tree_path(dt_detail):
         if stp["is_leaf"]:
             c = stp["pred_cls"]
             box = mpatches.FancyBboxPatch(
-                (1.7, y - 0.34), 6.6, 0.68,
+                (1.5, y - 0.35), 7.0, 0.70,
                 boxstyle="round,pad=0.06,rounding_size=0.14",
                 facecolor="#EFF6FF", edgecolor="#0969DA", linewidth=2.0,
             )
             ax.add_patch(box)
             p_txt = f"Thấp {stp['probs'][0]*100:.0f}%  |  Trung bình {stp['probs'][1]*100:.0f}%  |  Cao {stp['probs'][2]*100:.0f}%"
             ax.text(
-                5.0, y + 0.09,
+                5.0, y + 0.1,
                 f"Nút lá #{stp['node_id']}  ->  Nhãn dự đoán: {cls_names[c]}",
-                ha="center", va="center", fontsize=10, fontweight="bold", color="#0969DA",
+                ha="center", va="center", fontsize=11.5, fontweight="bold", color="#0969DA",
             )
             ax.text(
                 5.0, y - 0.16,
                 f"{p_txt}  (n = {stp['n_samples']} mẫu train)",
-                ha="center", va="center", fontsize=8.3, color="#656D76",
+                ha="center", va="center", fontsize=9.5, color="#656D76",
             )
         else:
             box = mpatches.FancyBboxPatch(
-                (1.4, y - 0.32), 7.2, 0.64,
+                (1.2, y - 0.33), 7.6, 0.66,
                 boxstyle="round,pad=0.05,rounding_size=0.12",
                 facecolor="#F6F8FA" if i == 0 else "#FFFFFF",
                 edgecolor="#0969DA" if i == 0 else "#93C5FD",
-                linewidth=1.5 if i == 0 else 1.2,
+                linewidth=1.6 if i == 0 else 1.25,
             )
             ax.add_patch(box)
             prefix = "Nút gốc" if i == 0 else f"Nút #{stp['node_id']}"
             ax.text(
-                5.0, y + 0.09,
+                5.0, y + 0.1,
                 f"{prefix}:  {stp['feature_name']}  {stp['op']}  {stp['threshold']:.3f}",
-                ha="center", va="center", fontsize=9.3, fontweight="bold", color="#1F2328",
+                ha="center", va="center", fontsize=10.8, fontweight="bold", color="#1F2328",
             )
             ax.text(
-                5.0, y - 0.14,
+                5.0, y - 0.15,
                 f"Mẫu mới = {stp['value']:.3f}  (thỏa nhánh {stp['op']})",
-                ha="center", va="center", fontsize=8.2, color="#656D76",
+                ha="center", va="center", fontsize=9.4, color="#656D76",
             )
             ax.annotate(
-                "", xy=(5.0, y - 0.64), xytext=(5.0, y - 0.35),
-                arrowprops=dict(arrowstyle="->", color="#0969DA", lw=1.5),
+                "", xy=(5.0, y - 0.65), xytext=(5.0, y - 0.35),
+                arrowprops=dict(arrowstyle="->", color="#0969DA", lw=1.7),
             )
 
-    ax.set_title("Sơ đồ đường đi từ nút gốc đến nút lá (Decision Tree)", fontsize=10.5, fontweight="bold", color="#1F2328", pad=8)
+    ax.set_title("Sơ đồ đường đi từ nút gốc đến nút lá (Decision Tree)", fontsize=12.2, fontweight="bold", color="#1F2328", pad=10)
     fig.tight_layout()
     return fig
 
@@ -1442,21 +1475,20 @@ def plot_random_forest_bars(rf_detail, show_importance=False):
         fi_items = rf_detail["top5_fi"][::-1]
         names = [x[0] for x in fi_items]
         vals = [x[1] * 100.0 for x in fi_items]
-        fig, ax = plt.subplots(figsize=(9.2, 3.6), dpi=140)
+        fig, ax = plt.subplots(figsize=(11.2, 4.3), dpi=150)
         fig.patch.set_facecolor("#FFFFFF")
         bar_colors = ["#CBD5E1", "#93C5FD", "#60A5FA", "#3B82F6", "#2563EB"][-len(vals):]
-        bars = ax.barh(names, vals, color=bar_colors, height=0.52)
+        bars = ax.barh(names, vals, color=bar_colors, height=0.54)
         style_ax(ax)
         ax.grid(axis="y", visible=False)
         ax.set_xlim(0, max(vals) * 1.26 + 0.5)
-        ax.set_xlabel("Độ quan trọng đặc trưng (%)", fontsize=9, color="#656D76")
-        ax.set_title("Top 5 đặc trưng quan trọng nhất (Random Forest)", fontsize=10.2, fontweight="bold", color="#1F2328", loc="left", pad=10)
+        ax.set_xlabel("Độ quan trọng đặc trưng (%)", fontsize=10.5, color="#656D76")
+        ax.set_title("Top 5 đặc trưng quan trọng nhất (Random Forest)", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
         for b, v in zip(bars, vals):
-            ax.text(v + max(vals) * 0.025, b.get_y() + b.get_height() / 2.0, f"{v:.2f}%", va="center", ha="left", fontsize=8.6, fontweight="bold", color="#1F2328")
+            ax.text(v + max(vals) * 0.025, b.get_y() + b.get_height() / 2.0, f"{v:.2f}%", va="center", ha="left", fontsize=10, fontweight="bold", color="#1F2328")
         fig.tight_layout()
         return fig
 
-    # Bieu do cot ngang phan bo phieu bau (khop mockup: Cao / Trung binh / Thap)
     n_t = max(rf_detail["n_trees"], 1)
     rows = [
         (f"Thấp: {rf_detail['vote_counts'][0]} cây ({rf_detail['vote_counts'][0]/n_t*100:.1f}%)", rf_detail["vote_counts"][0], 0),
@@ -1469,16 +1501,16 @@ def plot_random_forest_bars(rf_detail, show_importance=False):
     palette_by_rank = {int(order[0]): "#CBD5E1", int(order[1]): "#60A5FA", int(order[2]): "#2563EB"}
     colors = [palette_by_rank[i] for i in range(3)]
 
-    fig, ax = plt.subplots(figsize=(9.2, 3.45), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, 4.1), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
-    ax.barh(labels, counts, color=colors, height=0.54)
+    ax.barh(labels, counts, color=colors, height=0.55)
     style_ax(ax)
     ax.grid(axis="y", visible=False)
     ax.set_xlim(0, n_t)
     ax.set_xticks([0, 50, 100, 150, n_t])
     ax.set_xticklabels(["0", "50", "100", "150", f"{n_t} cây"])
-    ax.tick_params(axis="y", colors="#1F2328", labelsize=9.2)
-    ax.set_title(f"Phân bổ phiếu bầu từ {n_t} cây quyết định", fontsize=10.3, fontweight="bold", color="#1F2328", loc="left", pad=10)
+    ax.tick_params(axis="y", colors="#1F2328", labelsize=10.8)
+    ax.set_title(f"Phân bổ phiếu bầu từ {n_t} cây quyết định", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
     fig.tight_layout()
     return fig
 
@@ -1491,18 +1523,18 @@ def plot_ridge_contributions(ridge_detail):
     vals = [x[1] for x in items]
     colors = ["#2563EB" if v > 0 else "#94A3B8" for v in vals]
 
-    fig, ax = plt.subplots(figsize=(9.2, max(3.5, len(items) * 0.4 + 0.9)), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, max(4.3, len(items) * 0.46 + 1.0)), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     bars = ax.barh(names, vals, color=colors, height=0.56)
     style_ax(ax)
     ax.grid(axis="y", visible=False)
-    ax.axvline(0.0, color="#1F2328", linewidth=1.1)
+    ax.axvline(0.0, color="#1F2328", linewidth=1.2)
     max_abs = max(abs(v) for v in vals) if vals else 1.0
     ax.set_xlim(-max_abs * 1.32, max_abs * 1.32)
-    ax.set_xlabel("Đóng góp tuyến tính w_i · x_i (xanh: tăng % AI, xám: giảm % AI)", fontsize=8.8, color="#656D76")
+    ax.set_xlabel("Đóng góp tuyến tính w_i · x_i (xanh: tăng % AI, xám: giảm % AI)", fontsize=10.2, color="#656D76")
     ax.set_title(
         f"Đóng góp tăng / giảm của từng đặc trưng (b = {ridge_detail['intercept']:.1f}  ->  y_hat = {ridge_detail['clipped_y']:.1f}%)",
-        fontsize=10, fontweight="bold", color="#1F2328", loc="left", pad=10,
+        fontsize=11.6, fontweight="bold", color="#1F2328", loc="left", pad=12,
     )
     for bar, v in zip(bars, vals):
         off = max_abs * 0.03
@@ -1510,7 +1542,7 @@ def plot_ridge_contributions(ridge_detail):
             v + off if v >= 0 else v - off,
             bar.get_y() + bar.get_height() / 2.0,
             f"{v:+.2f}", va="center", ha="left" if v >= 0 else "right",
-            fontsize=8.3, fontweight="bold", color="#1F2328",
+            fontsize=9.6, fontweight="bold", color="#1F2328",
         )
     fig.tight_layout()
     return fig
@@ -1539,12 +1571,11 @@ def plot_svm_margin_2d(svm3_model, svm_detail, X_scaled, ref_data):
     x_new_2 = float(X_scaled[0] @ u2)
     margin_w = 1.0 / w1_norm
 
-    fig, ax = plt.subplots(figsize=(9.2, 4.15), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, 5.0), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     style_ax(ax)
 
     cls_names = ["Thấp", "Trung bình", "Cao"]
-    # Bang mau trung tinh + xanh duong #2563EB cho lop thang
     c_map = {c_win: "#2563EB"}
     rem = [i for i in range(3) if i != c_win]
     c_map[rem[0]] = "#93C5FD"
@@ -1552,38 +1583,37 @@ def plot_svm_margin_2d(svm3_model, svm_detail, X_scaled, ref_data):
 
     for cid in range(3):
         m = y_tr == cid
-        ax.scatter(x_tr_1[m], x_tr_2[m], s=22, alpha=0.48, color=c_map[cid], label=f"Lớp {cls_names[cid]}", edgecolors="none")
+        ax.scatter(x_tr_1[m], x_tr_2[m], s=26, alpha=0.48, color=c_map[cid], label=f"Lớp {cls_names[cid]}", edgecolors="none")
 
-    # Khoanh tron cac diem gan le (Support Vectors xap xi |f(x)| <= 1.05)
     sv_mask = np.abs(f_tr) <= 1.05
     if sv_mask.any():
         sv_idx = np.where(sv_mask)[0][::max(1, int(sv_mask.sum() // 28))]
         ax.scatter(
-            x_tr_1[sv_idx], x_tr_2[sv_idx], s=52, facecolors="none",
-            edgecolors="#1E3A8A", linewidths=1.0, alpha=0.65, label="Điểm vùng lề (Support Vectors)",
+            x_tr_1[sv_idx], x_tr_2[sv_idx], s=60, facecolors="none",
+            edgecolors="#1E3A8A", linewidths=1.1, alpha=0.68, label="Điểm vùng lề (Support Vectors)",
         )
 
     ax.axvspan(-margin_w, margin_w, color="#EFF6FF", alpha=0.55, label="Vùng lề (-1 ≤ f(x) ≤ +1)")
-    ax.axvline(0.0, color="#0969DA", linewidth=2.0, label=f"Ranh giới f_{cls_names[c_win]}(x) = 0")
-    ax.axvline(margin_w, color="#64748B", linewidth=1.15, linestyle="--")
-    ax.axvline(-margin_w, color="#64748B", linewidth=1.15, linestyle="--")
+    ax.axvline(0.0, color="#0969DA", linewidth=2.2, label=f"Ranh giới f_{cls_names[c_win]}(x) = 0")
+    ax.axvline(margin_w, color="#64748B", linewidth=1.25, linestyle="--")
+    ax.axvline(-margin_w, color="#64748B", linewidth=1.25, linestyle="--")
 
     ax.scatter(
-        [x_new_1], [x_new_2], s=260, marker="*", color="#1E3A8A",
-        edgecolors="#FFFFFF", linewidths=1.1, zorder=6, label="Mẫu mới",
+        [x_new_1], [x_new_2], s=320, marker="*", color="#1E3A8A",
+        edgecolors="#FFFFFF", linewidths=1.2, zorder=6, label="Mẫu mới",
     )
     ax.annotate(
         f"Mẫu mới\nf(x) = {svm_detail['scores'][c_win]:+.2f}",
         xy=(x_new_1, x_new_2), xytext=(x_new_1 + margin_w * 0.42, x_new_2 + 0.55),
-        fontsize=8.4, fontweight="bold", color="#1F2328",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#FFFFFF", edgecolor="#0969DA", lw=1),
-        arrowprops=dict(arrowstyle="->", color="#0969DA", lw=1.2),
+        fontsize=9.6, fontweight="bold", color="#1F2328",
+        bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFFFFF", edgecolor="#0969DA", lw=1.1),
+        arrowprops=dict(arrowstyle="->", color="#0969DA", lw=1.4),
     )
 
-    ax.set_xlabel(f"Khoảng cách hình học có dấu tới siêu phẳng lớp '{cls_names[c_win]}' (d = f(x) / ||w||)", fontsize=8.8, color="#656D76")
-    ax.set_ylabel("Trục phân tách trực giao", fontsize=8.8, color="#656D76")
-    ax.set_title("Biểu đồ 2D ranh giới quyết định, vùng lề và vị trí mẫu mới (SVM)", fontsize=10.2, fontweight="bold", color="#1F2328", loc="left", pad=10)
-    ax.legend(loc="upper left", fontsize=7.9, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE", ncol=2)
+    ax.set_xlabel(f"Khoảng cách hình học có dấu tới siêu phẳng lớp '{cls_names[c_win]}' (d = f(x) / ||w||)", fontsize=10.2, color="#656D76")
+    ax.set_ylabel("Trục phân tách trực giao", fontsize=10.2, color="#656D76")
+    ax.set_title("Biểu đồ 2D ranh giới quyết định, vùng lề và vị trí mẫu mới (SVM)", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.legend(loc="upper left", fontsize=9.2, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE", ncol=2)
     fig.tight_layout()
     return fig
 
@@ -1597,45 +1627,42 @@ def plot_kmeans_scatter(kmeans_pipe, km_detail, ref_data):
     z_new = km_detail["z3"]
     c_win = km_detail["cluster_id"]
 
-    fig, ax = plt.subplots(figsize=(9.2, 4.2), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, 5.0), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     style_ax(ax)
 
-    # Bang mau xanh duong + xam trung tinh giong mockup K-Means++
     c_colors = {0: "#2563EB", 1: "#60A5FA", 2: "#94A3B8"}
     for cid in range(3):
         m = lbl_tr == cid
-        ax.scatter(z3_tr[m, 0], z3_tr[m, 1], s=22, alpha=0.42, color=c_colors[cid], label=CLUSTER_NAMES[cid], edgecolors="none")
-        # Tam cum dang hinh tron co dau +
+        ax.scatter(z3_tr[m, 0], z3_tr[m, 1], s=26, alpha=0.44, color=c_colors[cid], label=CLUSTER_NAMES[cid], edgecolors="none")
         ax.scatter(
-            [centers[cid, 0]], [centers[cid, 1]], s=140, marker="o",
-            facecolor="#EFF6FF", edgecolor=c_colors[cid], linewidths=1.8, zorder=5,
+            [centers[cid, 0]], [centers[cid, 1]], s=165, marker="o",
+            facecolor="#EFF6FF", edgecolor=c_colors[cid], linewidths=2.0, zorder=5,
         )
-        ax.scatter([centers[cid, 0]], [centers[cid, 1]], s=42, marker="+", color="#1F2328", linewidths=1.4, zorder=6)
-        ax.text(centers[cid, 0] + 0.15, centers[cid, 1] + 0.16, f"C{cid + 1}", fontsize=9.2, fontweight="bold", color="#1F2328", zorder=6)
+        ax.scatter([centers[cid, 0]], [centers[cid, 1]], s=52, marker="+", color="#1F2328", linewidths=1.5, zorder=6)
+        ax.text(centers[cid, 0] + 0.16, centers[cid, 1] + 0.16, f"C{cid + 1}", fontsize=10.5, fontweight="bold", color="#1F2328", zorder=6)
 
-    # Duong net dut noi Mau moi ve tam gan nhat
     ax.plot(
         [z_new[0], centers[c_win, 0]], [z_new[1], centers[c_win, 1]],
-        linestyle="--", linewidth=1.8, color="#0969DA", zorder=5,
+        linestyle="--", linewidth=2.0, color="#0969DA", zorder=5,
     )
     mid_x = (z_new[0] + centers[c_win, 0]) / 2.0
     mid_y = (z_new[1] + centers[c_win, 1]) / 2.0
     ax.text(
         mid_x, mid_y, f"d = {km_detail['dists'][c_win]:.2f}",
-        fontsize=8.3, fontweight="bold", color="#0969DA",
-        bbox=dict(boxstyle="round,pad=0.2", facecolor="#FFFFFF", edgecolor="#BFDBFE", lw=0.8),
+        fontsize=9.6, fontweight="bold", color="#0969DA",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#BFDBFE", lw=0.9),
         zorder=7,
     )
 
     ax.scatter(
-        [z_new[0]], [z_new[1]], s=290, marker="*", color="#1E3A8A",
-        edgecolors="#FFFFFF", linewidths=1.2, zorder=7, label=f"Mẫu mới (Gán vào C{c_win + 1})",
+        [z_new[0]], [z_new[1]], s=340, marker="*", color="#1E3A8A",
+        edgecolors="#FFFFFF", linewidths=1.3, zorder=7, label=f"Mẫu mới (Gán vào C{c_win + 1})",
     )
-    ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=8.8, color="#656D76")
-    ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=8.8, color="#656D76")
-    ax.set_title("Vị trí mẫu mới so với 3 tâm cụm K-Means++", fontsize=10.2, fontweight="bold", color="#1F2328", loc="left", pad=10)
-    ax.legend(loc="upper right", fontsize=8, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
+    ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=10.2, color="#656D76")
+    ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=10.2, color="#656D76")
+    ax.set_title("Vị trí mẫu mới so với 3 tâm cụm K-Means++", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.legend(loc="upper right", fontsize=9.3, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
     fig.tight_layout()
     return fig
 
@@ -1649,14 +1676,14 @@ def plot_dbscan_scatter(db_detail):
     in_eps = dists <= eps
     out_eps = ~in_eps
 
-    fig, ax = plt.subplots(figsize=(9.2, 4.25), dpi=140)
+    fig, ax = plt.subplots(figsize=(11.2, 5.1), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
     style_ax(ax)
 
-    ax.scatter(z_tr[out_eps, 0], z_tr[out_eps, 1], s=20, alpha=0.36, color="#94A3B8", label="Điểm mật độ ngoài ε", edgecolors="none")
+    ax.scatter(z_tr[out_eps, 0], z_tr[out_eps, 1], s=24, alpha=0.38, color="#94A3B8", label="Điểm mật độ ngoài ε", edgecolors="none")
     if in_eps.any():
         ax.scatter(
-            z_tr[in_eps, 0], z_tr[in_eps, 1], s=36, alpha=0.88, color="#2563EB",
+            z_tr[in_eps, 0], z_tr[in_eps, 1], s=44, alpha=0.88, color="#2563EB",
             label=f"Lân cận trong bán kính ε (n = {db_detail['n_neighbors_eps']})",
             edgecolors="#FFFFFF", linewidths=0.4, zorder=4,
         )
@@ -1665,21 +1692,21 @@ def plot_dbscan_scatter(db_detail):
     circ = mpatches.Circle(
         (z_new[0], z_new[1]), radius=eps,
         facecolor=ring_c, alpha=0.09, edgecolor=ring_c,
-        linestyle="--", linewidth=1.8, zorder=3,
+        linestyle="--", linewidth=2.0, zorder=3,
         label=f"Vòng tròn bán kính ε = {eps:.1f}",
     )
     ax.add_patch(circ)
     ax.scatter(
-        [z_new[0]], [z_new[1]], s=290, marker="*", color=ring_c,
-        edgecolors="#1F2328", linewidths=1.0, zorder=6,
+        [z_new[0]], [z_new[1]], s=340, marker="*", color=ring_c,
+        edgecolors="#1F2328", linewidths=1.1, zorder=6,
         label="Mẫu mới (Ngoại lai -1)" if db_detail["is_outlier"] else "Mẫu mới (Bình thường)",
     )
 
     ax.set_aspect("equal", adjustable="datalim")
-    ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=8.8, color="#656D76")
-    ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=8.8, color="#656D76")
-    ax.set_title("Biểu đồ mật độ DBSCAN và vòng tròn bán kính ε quanh mẫu mới", fontsize=10.2, fontweight="bold", color="#1F2328", loc="left", pad=10)
-    ax.legend(loc="upper right", fontsize=8, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
+    ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=10.2, color="#656D76")
+    ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=10.2, color="#656D76")
+    ax.set_title("Biểu đồ mật độ DBSCAN và vòng tròn bán kính ε quanh mẫu mới", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.legend(loc="upper right", fontsize=9.3, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
     fig.tight_layout()
     return fig
 
@@ -1733,8 +1760,8 @@ def render_shared_header():
     active_tab = st.session_state["active_tab"]
     analysis = st.session_state.get("analysis")
 
-    # Ben trai de trong hoan toan; chinh giua la segmented pill; ben phai la nguon + nut Kiem tra mau moi
-    c_left, c_mid, c_right = st.columns([22, 42, 36], vertical_alignment="center")
+    # Ben trai de trong; chinh giua la segmented pill rong; ben phai can sat mep phai
+    c_left, c_mid, c_right = st.columns([0.18, 0.44, 0.38], vertical_alignment="center")
 
     with c_mid:
         with st.container(key="top_nav_pill"):
@@ -1762,7 +1789,7 @@ def render_shared_header():
             count_part = f"{n_words} từ" if analysis["has_text"] else f"{len(analysis['valid_images'])} ảnh"
             pill_text = f"{analysis['source_name']} · {count_part}"
             if active_tab == "tab1":
-                rc1, rc2 = st.columns([60, 40], vertical_alignment="center", gap="small")
+                rc1, rc2 = st.columns([0.58, 0.42], vertical_alignment="center", gap="small")
                 rc1.markdown(
                     f"<div style='text-align:right;'><span class='header-source-pill' title='{html.escape(pill_text)}'>{html.escape(pill_text)}</span></div>",
                     unsafe_allow_html=True,
@@ -1790,13 +1817,13 @@ def render_shared_header():
 
 def render_tab1(preprocessors, best_models, extra_models, backbone, img_preprocess, ref_data):
     analysis = st.session_state.get("analysis")
-    col_l, col_r = st.columns([65, 35], gap="large")
+    col_l, col_r = st.columns([1.9, 1.0], gap="large")
 
     # ---------------- COT TRAI (65%) ----------------
     with col_l:
         if analysis is None:
             st.markdown(
-                "<div style='font-size:1.05rem;font-weight:700;color:#1F2328;margin-bottom:0.55rem;'>"
+                "<div style='font-size:1.25rem;font-weight:700;color:#1F2328;margin-bottom:0.75rem;'>"
                 "Nhập văn bản hoặc tải tệp báo cáo để kiểm tra"
                 "</div>",
                 unsafe_allow_html=True,
@@ -1804,7 +1831,7 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
             pasted = st.text_area(
                 "Văn bản tiếng Việt",
                 key="input_text_area",
-                height=245,
+                height=320,
                 label_visibility="collapsed",
                 placeholder="Dán văn bản tiếng Việt vào đây, hoặc kéo thả tệp .docx, .pdf, .txt và hình ảnh ở bên dưới...",
             )
@@ -1819,9 +1846,9 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
             )
 
             w_cnt = len(pasted.split()) if pasted.strip() else 0
-            b_info, b_run = st.columns([70, 30], vertical_alignment="center")
+            b_info, b_run = st.columns([0.72, 0.28], vertical_alignment="center")
             b_info.markdown(
-                f"<div style='font-size:0.82rem;color:#656D76;font-variant-numeric:tabular-nums;'>"
+                f"<div style='font-size:0.94rem;color:#656D76;font-variant-numeric:tabular-nums;'>"
                 f"{w_cnt} từ · Hỗ trợ DOCX, PDF, TXT và ảnh PNG/JPG/WEBP"
                 f"</div>",
                 unsafe_allow_html=True,
@@ -1980,29 +2007,67 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                         unsafe_allow_html=True,
                     )
 
-            # Luoi anh trich xuat hoac anh tai len truc tiep
+            # Luoi anh trich xuat hoac khung anh phong to (che do chi kiem tra hinh anh)
             if analysis["has_image"] == 1:
-                st.markdown(
-                    f"<div class='gh-kicker'>HÌNH ẢNH TRONG NỘI DUNG ({len(analysis['valid_images'])} ẢNH)</div>",
-                    unsafe_allow_html=True,
-                )
-                with st.container(key="tab1_thumbs"):
-                    shown = analysis["valid_images"][:8]
-                    cols = st.columns(2 if len(shown) <= 2 else 3)
-                    for idx, im in enumerate(shown):
-                        sc_info = analysis["per_img_scores"][idx]
-                        lbl = "Nghi vấn AI" if sc_info["is_ai"] else "Thật"
-                        p_cls = "pill-red" if sc_info["is_ai"] else "pill-green"
-                        nm = analysis["image_names"][idx] if idx < len(analysis["image_names"]) else f"Ảnh {idx + 1}"
-                        with cols[idx % len(cols)]:
+                shown = analysis["valid_images"][:8]
+                if analysis["image_only"]:
+                    st.markdown(
+                        f"<div class='gh-kicker' style='margin-top:0;'>HÌNH ẢNH KIỂM TRA ({len(analysis['valid_images'])} ẢNH)</div>",
+                        unsafe_allow_html=True,
+                    )
+                    if len(shown) == 1:
+                        with st.container(key="tab1_hero_single"):
+                            im = shown[0]
+                            sc_info = analysis["per_img_scores"][0]
+                            lbl = "Nghi vấn AI" if sc_info["is_ai"] else "Thật"
+                            p_cls = "pill-red" if sc_info["is_ai"] else "pill-green"
+                            nm = analysis["image_names"][0] if analysis["image_names"] else "Ảnh 1"
                             st.image(im, width="stretch")
                             st.markdown(
                                 "<div class='thumb-cap'>"
-                                f"<span class='thumb-name' title='{html.escape(nm)}'>{html.escape(nm)}</span>"
-                                f"<span class='pill {p_cls}' style='padding:1px 7px;font-size:0.71rem;'>{lbl} · {sc_info['pct_ai']:.0f}%</span>"
+                                f"<span class='thumb-name' title='{html.escape(nm)}'>{html.escape(nm)} ({im.size[0]}×{im.size[1]} px)</span>"
+                                f"<span class='pill {p_cls}'>{lbl} · {sc_info['pct_ai']:.1f}% AI</span>"
                                 "</div>",
                                 unsafe_allow_html=True,
                             )
+                    else:
+                        with st.container(key="tab1_hero_multi"):
+                            cols = st.columns(2, gap="medium")
+                            for idx, im in enumerate(shown):
+                                sc_info = analysis["per_img_scores"][idx]
+                                lbl = "Nghi vấn AI" if sc_info["is_ai"] else "Thật"
+                                p_cls = "pill-red" if sc_info["is_ai"] else "pill-green"
+                                nm = analysis["image_names"][idx] if idx < len(analysis["image_names"]) else f"Ảnh {idx + 1}"
+                                with cols[idx % 2]:
+                                    st.image(im, width="stretch")
+                                    st.markdown(
+                                        "<div class='thumb-cap'>"
+                                        f"<span class='thumb-name' title='{html.escape(nm)}'>{html.escape(nm)}</span>"
+                                        f"<span class='pill {p_cls}' style='padding:2px 9px;font-size:0.82rem;'>{lbl} · {sc_info['pct_ai']:.0f}%</span>"
+                                        "</div>",
+                                        unsafe_allow_html=True,
+                                    )
+                else:
+                    st.markdown(
+                        f"<div class='gh-kicker'>HÌNH ẢNH TRONG NỘI DUNG ({len(analysis['valid_images'])} ẢNH)</div>",
+                        unsafe_allow_html=True,
+                    )
+                    with st.container(key="tab1_thumbs"):
+                        cols = st.columns(2 if len(shown) <= 2 else 3, gap="medium")
+                        for idx, im in enumerate(shown):
+                            sc_info = analysis["per_img_scores"][idx]
+                            lbl = "Nghi vấn AI" if sc_info["is_ai"] else "Thật"
+                            p_cls = "pill-red" if sc_info["is_ai"] else "pill-green"
+                            nm = analysis["image_names"][idx] if idx < len(analysis["image_names"]) else f"Ảnh {idx + 1}"
+                            with cols[idx % len(cols)]:
+                                st.image(im, width="stretch")
+                                st.markdown(
+                                    "<div class='thumb-cap'>"
+                                    f"<span class='thumb-name' title='{html.escape(nm)}'>{html.escape(nm)}</span>"
+                                    f"<span class='pill {p_cls}' style='padding:2px 8px;font-size:0.8rem;'>{lbl} · {sc_info['pct_ai']:.0f}%</span>"
+                                    "</div>",
+                                    unsafe_allow_html=True,
+                                )
 
     # ---------------- COT PHAI (35% — STICKY RESULT PANEL) ----------------
     with col_r:
@@ -2073,7 +2138,7 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                     "<div class='rp-section'>"
                     "<div class='rp-kicker'>Phong cách bài nộp</div>"
                     f"<span class='pill {style_cls}'>{style_lbl}</span>"
-                    f"<div style='font-size:0.82rem;color:#656D76;margin-top:0.45rem;line-height:1.45;'>{style_note}</div>"
+                    f"<div style='font-size:0.94rem;color:#656D76;margin-top:0.55rem;line-height:1.52;'>{style_note}</div>"
                     "</div></div>",
                     unsafe_allow_html=True,
                 )
@@ -2144,7 +2209,7 @@ def render_tab2_overview(analysis):
         # BUOC 1
         "<div class='pipe-card'>"
         "<div class='pipe-hdr'><span class='step-badge'>BƯỚC 1</span><span class='pipe-title'>Đầu vào</span></div>"
-        "<div style='display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;font-size:0.84rem;'>"
+        "<div style='display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;font-size:0.96rem;'>"
         f"<span>Nguồn: <strong>{html.escape(analysis['source_name'])}</strong></span>"
         f"<span class='pipe-chip'>Số từ: <strong>{n_words}</strong></span>"
         f"<span class='pipe-chip'>Số câu: <strong>{n_sents}</strong></span>"
@@ -2154,7 +2219,7 @@ def render_tab2_overview(analysis):
         # BUOC 2
         "<div class='pipe-card'>"
         "<div class='pipe-hdr'><span class='step-badge'>BƯỚC 2</span><span class='pipe-title'>Trích xuất đặc trưng</span></div>"
-        "<div style='display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;font-size:0.84rem;'>"
+        "<div style='display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;font-size:0.96rem;'>"
         "<span>Đặc trưng đã trích xuất (chuẩn hóa StandardScaler 137D):</span>"
         f"<span class='pipe-chip'>Burstiness: <strong>{burst_s}</strong></span>"
         f"<span class='pipe-chip'>Từ nối: <strong>{conn_s}</strong></span>"
@@ -2184,12 +2249,12 @@ def render_tab2_overview(analysis):
         # BUOC 5
         "<div class='pipe-card pipe-card-final'>"
         "<div class='pipe-hdr'><span class='step-badge'>BƯỚC 5</span><span class='pipe-title'>Kết quả tổng hợp</span></div>"
-        "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;'>"
-        "<div style='display:flex;align-items:center;gap:0.65rem;'>"
-        f"<span style='font-size:1.55rem;font-weight:800;color:#1F2328;font-variant-numeric:tabular-nums;'>{overall:.0f}% nghi vấn AI</span>"
+        "<div style='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.9rem;'>"
+        "<div style='display:flex;align-items:center;gap:0.8rem;'>"
+        f"<span style='font-size:1.85rem;font-weight:800;color:#1F2328;font-variant-numeric:tabular-nums;'>{overall:.0f}% nghi vấn AI</span>"
         f"<span class='pill {lvl_cls}'>Mức {lvl_txt}</span>"
         "</div>"
-        "<div style='display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;color:#656D76;'>"
+        "<div style='display:flex;align-items:center;gap:0.6rem;font-size:0.96rem;color:#656D76;'>"
         f"<span>Phong cách bài nộp:</span><span class='pill {style_cls}'>{style_lbl}</span>"
         "</div>"
         "</div></div>",
@@ -2470,7 +2535,7 @@ def render_tab2(best_models, ref_data):
         )
         return
 
-    col_menu, col_main = st.columns([24, 76], gap="large")
+    col_menu, col_main = st.columns([0.24, 0.76], gap="large")
     cur_mode = st.session_state.get("tab2_mode", "overview")
 
     # Cot trai (24%): Menu doc 7 the tach roi
