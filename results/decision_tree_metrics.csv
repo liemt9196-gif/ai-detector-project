@@ -1,0 +1,9 @@
+﻿member,task,model,variant,split,metric,value,train_time_s,notes
+tv1,task3,DecisionTree,entropy,val,accuracy,0.488889,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,val,macro_f1,0.455508,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,test,accuracy,0.44,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,test,macro_f1,0.423475,0.0812,max_depth=6
+tv1,task3,DecisionTree,gini,val,accuracy,0.484444,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,val,macro_f1,0.462354,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,test,accuracy,0.457778,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,test,macro_f1,0.449974,0.0391,max_depth=6
