@@ -1,0 +1,662 @@
+﻿member,task,model,variant,split,metric,value,train_time_s,notes
+tv1,task3,DecisionTree,entropy,val,accuracy,0.488889,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,val,macro_f1,0.455508,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,test,accuracy,0.44,0.0812,max_depth=6
+tv1,task3,DecisionTree,entropy,test,macro_f1,0.423475,0.0812,max_depth=6
+tv1,task3,DecisionTree,gini,val,accuracy,0.484444,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,val,macro_f1,0.462354,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,test,accuracy,0.457778,0.0391,max_depth=6
+tv1,task3,DecisionTree,gini,test,macro_f1,0.449974,0.0391,max_depth=6
+tv1,task1,RandomForest,overall,val,mae,23.521558,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,overall,val,rmse,29.249315,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,overall,val,r2,0.461718,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,val,mae,28.24563,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,val,rmse,32.493375,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,val,r2,0.348318,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,val,mae,18.797487,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,val,rmse,26.005254,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,val,r2,0.575118,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,val,mae,22.861808,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,val,rmse,28.679165,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,val,r2,0.475955,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,overall,test,mae,23.752188,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,overall,test,rmse,30.020647,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,overall,test,r2,0.391379,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,test,mae,26.508889,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,test,rmse,31.092663,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_text,test,r2,0.326095,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,test,mae,20.995487,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,test,rmse,28.94863,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_all,test,r2,0.456663,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,test,mae,25.535052,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,test,rmse,31.925184,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task1,RandomForest,pct_ai_image_has_img,test,r2,0.299352,0.3766,n_estimators=100;max_depth=None;clipped_0_100
+tv1,task2,RandomForest,multi_output,val,hamming_loss,0.208889,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,micro_f1,0.826888,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,macro_f1,0.731475,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,subset_accuracy,0.44,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,f1_Co_van_ban_AI,0.856369,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,f1_Co_anh_AI,0.817891,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,f1_Tu_lam_goc,0.391304,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,val,f1_Tron_lan_nguoi_AI,0.860335,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,hamming_loss,0.182222,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,micro_f1,0.851986,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,macro_f1,0.745664,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,subset_accuracy,0.493333,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,f1_Co_van_ban_AI,0.865435,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,f1_Co_anh_AI,0.8625,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,f1_Tu_lam_goc,0.378378,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,multi_output,test,f1_Tron_lan_nguoi_AI,0.876344,0.7016,n_estimators=200;max_depth=12;class_weight=balanced
+tv1,task2,RandomForest,chain_ordered,val,hamming_loss,0.215556,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,micro_f1,0.82037,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,macro_f1,0.672939,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,subset_accuracy,0.44,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,f1_Co_van_ban_AI,0.856369,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,f1_Co_anh_AI,0.817891,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,f1_Tu_lam_goc,0.166667,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,val,f1_Tron_lan_nguoi_AI,0.850829,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,hamming_loss,0.178889,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,micro_f1,0.854299,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,macro_f1,0.706455,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,subset_accuracy,0.511111,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,f1_Co_van_ban_AI,0.865435,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,f1_Co_anh_AI,0.8625,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,f1_Tu_lam_goc,0.214286,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_ordered,test,f1_Tron_lan_nguoi_AI,0.883598,0.713,"n_estimators=200;max_depth=12;class_weight=balanced;order=[0, 1, 2, 3]"
+tv1,task2,RandomForest,chain_random,val,hamming_loss,0.198889,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,micro_f1,0.835023,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,macro_f1,0.737471,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,subset_accuracy,0.466667,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,f1_Co_van_ban_AI,0.871658,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,f1_Co_anh_AI,0.817891,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,f1_Tu_lam_goc,0.4,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,val,f1_Tron_lan_nguoi_AI,0.860335,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,hamming_loss,0.183333,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,micro_f1,0.850679,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,macro_f1,0.728059,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,subset_accuracy,0.493333,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,f1_Co_van_ban_AI,0.860892,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,f1_Co_anh_AI,0.8625,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,f1_Tu_lam_goc,0.3125,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task2,RandomForest,chain_random,test,f1_Tron_lan_nguoi_AI,0.876344,0.761,"n_estimators=200;max_depth=12;class_weight=balanced;order=[1, 3, 0, 2]"
+tv1,task3,RandomForest,default,val,accuracy,0.586667,0.1922,n_estimators=200;max_depth=10;class_weight=balanced
+tv1,task3,RandomForest,default,val,macro_f1,0.555389,0.1922,n_estimators=200;max_depth=10;class_weight=balanced
+tv1,task3,RandomForest,default,test,accuracy,0.591111,0.1922,n_estimators=200;max_depth=10;class_weight=balanced
+tv1,task3,RandomForest,default,test,macro_f1,0.531276,0.1922,n_estimators=200;max_depth=10;class_weight=balanced
+tv2,task4,KMeans++,137d_n_init=10_k=2,train,sse,141918.375,0.0517,n_iter=39
+tv2,task4,KMeans++,137d_n_init=10_k=2,train,n_iter,39.0,0.0517,k=2
+tv2,task4,KMeans++,137d_n_init=10_k=2,train,silhouette,0.0145,0.0517,n_iter=39
+tv2,task4,KMeans++,137d_n_init=10_k=2,val,silhouette,0.0217,0.0517,n_iter=39
+tv2,task4,KMeans++,pca3_n_init=10_k=2,train,sse,5856.6616,0.0356,n_iter=13
+tv2,task4,KMeans++,pca3_n_init=10_k=2,train,n_iter,13.0,0.0356,k=2
+tv2,task4,KMeans++,pca3_n_init=10_k=2,train,silhouette,0.2372,0.0356,n_iter=13
+tv2,task4,KMeans++,pca3_n_init=10_k=2,val,silhouette,0.231,0.0356,n_iter=13
+tv2,task4,KMeans++,137d_n_init=10_k=3,train,sse,140745.0938,0.0564,n_iter=30
+tv2,task4,KMeans++,137d_n_init=10_k=3,train,n_iter,30.0,0.0564,k=3
+tv2,task4,KMeans++,137d_n_init=10_k=3,train,silhouette,0.0106,0.0564,n_iter=30
+tv2,task4,KMeans++,137d_n_init=10_k=3,val,silhouette,0.0212,0.0564,n_iter=30
+tv2,task4,KMeans++,pca3_n_init=10_k=3,train,sse,4705.0786,0.0377,n_iter=19
+tv2,task4,KMeans++,pca3_n_init=10_k=3,train,n_iter,19.0,0.0377,k=3
+tv2,task4,KMeans++,pca3_n_init=10_k=3,train,silhouette,0.2381,0.0377,n_iter=19
+tv2,task4,KMeans++,pca3_n_init=10_k=3,val,silhouette,0.233,0.0377,n_iter=19
+tv2,task4,KMeans++,137d_n_init=10_k=4,train,sse,139811.9219,0.0575,n_iter=22
+tv2,task4,KMeans++,137d_n_init=10_k=4,train,n_iter,22.0,0.0575,k=4
+tv2,task4,KMeans++,137d_n_init=10_k=4,train,silhouette,0.0067,0.0575,n_iter=22
+tv2,task4,KMeans++,137d_n_init=10_k=4,val,silhouette,0.0114,0.0575,n_iter=22
+tv2,task4,KMeans++,pca3_n_init=10_k=4,train,sse,3916.2527,0.0394,n_iter=19
+tv2,task4,KMeans++,pca3_n_init=10_k=4,train,n_iter,19.0,0.0394,k=4
+tv2,task4,KMeans++,pca3_n_init=10_k=4,train,silhouette,0.238,0.0394,n_iter=19
+tv2,task4,KMeans++,pca3_n_init=10_k=4,val,silhouette,0.2142,0.0394,n_iter=19
+tv2,task4,KMeans++,137d_n_init=10_k=5,train,sse,139247.8594,0.0654,n_iter=30
+tv2,task4,KMeans++,137d_n_init=10_k=5,train,n_iter,30.0,0.0654,k=5
+tv2,task4,KMeans++,137d_n_init=10_k=5,train,silhouette,-0.0032,0.0654,n_iter=30
+tv2,task4,KMeans++,137d_n_init=10_k=5,val,silhouette,0.0001,0.0654,n_iter=30
+tv2,task4,KMeans++,pca3_n_init=10_k=5,train,sse,3457.063,0.0386,n_iter=23
+tv2,task4,KMeans++,pca3_n_init=10_k=5,train,n_iter,23.0,0.0386,k=5
+tv2,task4,KMeans++,pca3_n_init=10_k=5,train,silhouette,0.2229,0.0386,n_iter=23
+tv2,task4,KMeans++,pca3_n_init=10_k=5,val,silhouette,0.197,0.0386,n_iter=23
+tv2,task4,KMeans++,137d_n_init=10_k=6,train,sse,138957.9062,0.0691,n_iter=26
+tv2,task4,KMeans++,137d_n_init=10_k=6,train,n_iter,26.0,0.0691,k=6
+tv2,task4,KMeans++,137d_n_init=10_k=6,train,silhouette,0.0027,0.0691,n_iter=26
+tv2,task4,KMeans++,137d_n_init=10_k=6,val,silhouette,0.004,0.0691,n_iter=26
+tv2,task4,KMeans++,pca3_n_init=10_k=6,train,sse,3077.6541,0.0424,n_iter=50
+tv2,task4,KMeans++,pca3_n_init=10_k=6,train,n_iter,50.0,0.0424,k=6
+tv2,task4,KMeans++,pca3_n_init=10_k=6,train,silhouette,0.2308,0.0424,n_iter=50
+tv2,task4,KMeans++,pca3_n_init=10_k=6,val,silhouette,0.1856,0.0424,n_iter=50
+tv2,task4,KMeans++,137d_n_init=10_k=7,train,sse,138427.3438,0.0719,n_iter=18
+tv2,task4,KMeans++,137d_n_init=10_k=7,train,n_iter,18.0,0.0719,k=7
+tv2,task4,KMeans++,137d_n_init=10_k=7,train,silhouette,0.0027,0.0719,n_iter=18
+tv2,task4,KMeans++,137d_n_init=10_k=7,val,silhouette,0.0123,0.0719,n_iter=18
+tv2,task4,KMeans++,pca3_n_init=10_k=7,train,sse,2816.7373,0.0416,n_iter=27
+tv2,task4,KMeans++,pca3_n_init=10_k=7,train,n_iter,27.0,0.0416,k=7
+tv2,task4,KMeans++,pca3_n_init=10_k=7,train,silhouette,0.2261,0.0416,n_iter=27
+tv2,task4,KMeans++,pca3_n_init=10_k=7,val,silhouette,0.164,0.0416,n_iter=27
+tv2,task4,KMeans++,137d_n_init=10_k=8,train,sse,137910.375,0.0856,n_iter=25
+tv2,task4,KMeans++,137d_n_init=10_k=8,train,n_iter,25.0,0.0856,k=8
+tv2,task4,KMeans++,137d_n_init=10_k=8,train,silhouette,0.0011,0.0856,n_iter=25
+tv2,task4,KMeans++,137d_n_init=10_k=8,val,silhouette,-0.0187,0.0856,n_iter=25
+tv2,task4,KMeans++,pca3_n_init=10_k=8,train,sse,2574.9238,0.043,n_iter=13
+tv2,task4,KMeans++,pca3_n_init=10_k=8,train,n_iter,13.0,0.043,k=8
+tv2,task4,KMeans++,pca3_n_init=10_k=8,train,silhouette,0.2336,0.043,n_iter=13
+tv2,task4,KMeans++,pca3_n_init=10_k=8,val,silhouette,0.1652,0.043,n_iter=13
+tv2,task4,KMeans,pca3_init=random_n_init=1_k=3,train,sse,4911.1411,0.0037,n_iter=7
+tv2,task4,KMeans,pca3_init=random_n_init=1_k=3,train,n_iter,7.0,0.0037,k=3
+tv2,task4,KMeans,pca3_init=random_n_init=1_k=3,train,silhouette,0.2197,0.0037,n_iter=7
+tv2,task4,KMeans,pca3_init=random_n_init=1_k=3,val,silhouette,0.1956,0.0037,n_iter=7
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=1_k=3,train,sse,4878.0308,0.0039,n_iter=9
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=1_k=3,train,n_iter,9.0,0.0039,k=3
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=1_k=3,train,silhouette,0.22,0.0039,n_iter=9
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=1_k=3,val,silhouette,0.1845,0.0039,n_iter=9
+tv2,task4,KMeans,pca3_init=random_n_init=10_k=3,train,sse,4705.0981,0.0339,n_iter=12
+tv2,task4,KMeans,pca3_init=random_n_init=10_k=3,train,n_iter,12.0,0.0339,k=3
+tv2,task4,KMeans,pca3_init=random_n_init=10_k=3,train,silhouette,0.2381,0.0339,n_iter=12
+tv2,task4,KMeans,pca3_init=random_n_init=10_k=3,val,silhouette,0.233,0.0339,n_iter=12
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=10_k=3,train,sse,4705.0786,0.0357,n_iter=19
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=10_k=3,train,n_iter,19.0,0.0357,k=3
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=10_k=3,train,silhouette,0.2381,0.0357,n_iter=19
+tv2,task4,KMeans++,pca3_init=k-means++_n_init=10_k=3,val,silhouette,0.233,0.0357,n_iter=19
+tv2,task4,KMeans++,best_pca3_k=3_n_init=10,train,sse,4705.0835,0.0742,n_iter=19;pca3_var=5.37%
+tv2,task4,KMeans++,best_pca3_k=3_n_init=10,train,silhouette,0.2381,0.0742,n_iter=19;pca3_var=5.37%
+tv2,task4,KMeans++,best_pca3_k=3_n_init=10,val,silhouette,0.233,0.0742,n_iter=19;pca3_var=5.37%
+tv2,task4,KMeans++,best_pca3_k=3_n_init=10,test,silhouette,0.2317,0.0742,n_iter=19;pca3_var=5.37%
+tv2,task4,DBSCAN,137d_eps=13.5_min_samples=10,train,n_clusters,1.0,0.0133,n_clusters=1;sizes=[841];noise_pct=19.9%
+tv2,task4,DBSCAN,137d_eps=13.5_min_samples=10,train,noise_pct,19.9048,0.0133,n_clusters=1;sizes=[841];noise_pct=19.9%
+tv2,task4,DBSCAN,137d_eps=14.0_min_samples=10,train,n_clusters,1.0,0.0136,n_clusters=1;sizes=[947];noise_pct=9.8%
+tv2,task4,DBSCAN,137d_eps=14.0_min_samples=10,train,noise_pct,9.8095,0.0136,n_clusters=1;sizes=[947];noise_pct=9.8%
+tv2,task4,DBSCAN,137d_eps=14.5_min_samples=10,train,n_clusters,1.0,0.0149,n_clusters=1;sizes=[1004];noise_pct=4.4%
+tv2,task4,DBSCAN,137d_eps=14.5_min_samples=10,train,noise_pct,4.381,0.0149,n_clusters=1;sizes=[1004];noise_pct=4.4%
+tv2,task4,DBSCAN,pca5_eps=1.8_min_samples=8,train,n_clusters,1.0,0.0109,n_clusters=1;sizes=[952];noise_pct=9.3%
+tv2,task4,DBSCAN,pca5_eps=1.8_min_samples=8,train,noise_pct,9.3333,0.0109,n_clusters=1;sizes=[952];noise_pct=9.3%
+tv2,task4,DBSCAN,pca5_eps=2.0_min_samples=8,train,n_clusters,1.0,0.0118,n_clusters=1;sizes=[994];noise_pct=5.3%
+tv2,task4,DBSCAN,pca5_eps=2.0_min_samples=8,train,noise_pct,5.3333,0.0118,n_clusters=1;sizes=[994];noise_pct=5.3%
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=8,train,n_clusters,3.0,0.0044,"n_clusters=3;sizes=[769, 8, 5];noise_pct=25.5%"
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=8,train,noise_pct,25.5238,0.0044,"n_clusters=3;sizes=[769, 8, 5];noise_pct=25.5%"
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=8,train,silhouette,0.1734,0.0044,non_noise_only
+tv2,task4,DBSCAN,pca3_eps=0.85_min_samples=8,train,n_clusters,1.0,0.005,n_clusters=1;sizes=[890];noise_pct=15.2%
+tv2,task4,DBSCAN,pca3_eps=0.85_min_samples=8,train,noise_pct,15.2381,0.005,n_clusters=1;sizes=[890];noise_pct=15.2%
+tv2,task4,DBSCAN,pca3_eps=1.0_min_samples=8,train,n_clusters,1.0,0.0057,n_clusters=1;sizes=[952];noise_pct=9.3%
+tv2,task4,DBSCAN,pca3_eps=1.0_min_samples=8,train,noise_pct,9.3333,0.0057,n_clusters=1;sizes=[952];noise_pct=9.3%
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=10,train,n_clusters,2.0,0.0043,"n_clusters=2;sizes=[732, 8];noise_pct=29.5%"
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=10,train,noise_pct,29.5238,0.0043,"n_clusters=2;sizes=[732, 8];noise_pct=29.5%"
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=10,train,silhouette,0.1556,0.0043,non_noise_only
+tv2,task4,DBSCAN,137d_eps=14.0_min_samples=10,val,noise_pct,0.0,0.0,core_sample_radius_assign
+tv2,task4,DBSCAN,pca3_eps=1.0_min_samples=8,val,noise_pct,5.7778,0.0,core_sample_radius_assign
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=8,val,noise_pct,22.2222,0.0,core_sample_radius_assign
+tv2,task4,DBSCAN,137d_eps=14.0_min_samples=10,test,noise_pct,0.0,0.0,core_sample_radius_assign
+tv2,task4,DBSCAN,pca3_eps=1.0_min_samples=8,test,noise_pct,7.5556,0.0,core_sample_radius_assign
+tv2,task4,DBSCAN,pca3_eps=0.7_min_samples=8,test,noise_pct,18.2222,0.0,core_sample_radius_assign
+tv3,task1,Ridge,alpha=0.1/overall,val,mae,18.742336,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/overall,val,rmse,24.178764,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/overall,val,r2,0.635935,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,val,mae,20.181719,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,val,rmse,24.601267,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,val,r2,0.62644,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,val,mae,17.302956,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,val,rmse,23.756268,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,val,r2,0.64543,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,val,mae,21.044136,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,val,rmse,26.198933,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,val,r2,0.562677,0.036151,clip_0_100;below_0=23;above_100=14
+tv3,task1,Ridge,alpha=1/overall,val,mae,18.752941,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/overall,val,rmse,24.182995,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/overall,val,r2,0.635806,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_text,val,mae,20.198999,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_text,val,rmse,24.609732,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_text,val,r2,0.626183,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_all,val,mae,17.306877,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_all,val,rmse,23.756256,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_all,val,r2,0.64543,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_has_img,val,mae,21.048906,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_has_img,val,rmse,26.198917,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=1/pct_ai_image_has_img,val,r2,0.562677,0.014712,clip_0_100;below_0=22;above_100=14
+tv3,task1,Ridge,alpha=10/overall,val,mae,18.845879,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/overall,val,rmse,24.223427,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/overall,val,r2,0.634577,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_text,val,mae,20.341896,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_text,val,rmse,24.687397,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_text,val,r2,0.623819,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_all,val,mae,17.349852,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_all,val,rmse,23.759457,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_all,val,r2,0.645335,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_has_img,val,mae,21.101175,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_has_img,val,rmse,26.20245,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=10/pct_ai_image_has_img,val,r2,0.562559,0.069596,clip_0_100;below_0=22;above_100=13
+tv3,task1,Ridge,alpha=100/overall,val,mae,19.521482,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/overall,val,rmse,24.607674,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/overall,val,r2,0.622785,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_text,val,mae,21.242868,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_text,val,rmse,25.31168,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_text,val,r2,0.604553,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_all,val,mae,17.800093,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_all,val,rmse,23.903669,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_all,val,r2,0.641016,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_has_img,val,mae,21.648764,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_has_img,val,rmse,26.361492,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=100/pct_ai_image_has_img,val,r2,0.557233,0.014906,clip_0_100;below_0=8;above_100=9
+tv3,task1,Ridge,alpha=500/overall,val,mae,21.892517,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/overall,val,rmse,26.463627,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/overall,val,r2,0.563453,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_text,val,mae,23.961788,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_text,val,rmse,27.553814,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_text,val,r2,0.531392,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_all,val,mae,19.823252,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_all,val,rmse,25.37344,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_all,val,r2,0.595513,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_has_img,val,mae,24.10936,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_has_img,val,rmse,27.982386,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=500/pct_ai_image_has_img,val,r2,0.50111,0.033823,clip_0_100;below_0=0;above_100=2
+tv3,task1,Ridge,alpha=0.1/overall,test,mae,18.876167,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/overall,test,rmse,24.462685,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/overall,test,r2,0.597953,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,test,mae,19.26227,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,test,rmse,23.495138,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_text,test,r2,0.615196,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,test,mae,18.49007,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,test,rmse,25.430223,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_all,test,r2,0.580711,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,test,mae,22.487925,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,test,rmse,28.045008,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,alpha=0.1/pct_ai_image_has_img,test,r2,0.459315,0.036151,clip_0_100;below_0=23;above_100=11
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,hamming_loss,0.184444,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,micro_f1,0.841905,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,macro_f1,0.689355,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,subset_accuracy,0.497778,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.893258,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.849123,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.157895,0.028198,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.857143,0.028198,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,hamming_loss,0.168889,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,micro_f1,0.857411,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,macro_f1,0.753483,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,subset_accuracy,0.577778,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.893258,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.853147,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.390244,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.877285,0.027353,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,hamming_loss,0.191111,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,micro_f1,0.836812,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,macro_f1,0.708017,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,subset_accuracy,0.502222,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.886427,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.849123,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.25641,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.840108,0.027507,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,hamming_loss,0.198889,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,micro_f1,0.821179,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,macro_f1,0.773193,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,subset_accuracy,0.448889,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.879518,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.575758,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.786585,0.031014,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,hamming_loss,0.187778,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,micro_f1,0.832839,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,macro_f1,0.748665,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,subset_accuracy,0.537778,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.879518,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.431373,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.832861,0.029313,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,hamming_loss,0.196667,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,micro_f1,0.823177,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,macro_f1,0.764439,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,subset_accuracy,0.493333,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.878338,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.535714,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.792793,0.03149,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,hamming_loss,0.178889,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,micro_f1,0.84797,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,macro_f1,0.738028,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,subset_accuracy,0.52,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.902507,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.855124,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.340426,0.033137,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.854054,0.033137,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,hamming_loss,0.163333,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,micro_f1,0.861972,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,macro_f1,0.758729,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,subset_accuracy,0.591111,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.902507,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.855124,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.4,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.877285,0.03578,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,hamming_loss,0.191111,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,micro_f1,0.836502,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,macro_f1,0.718252,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,subset_accuracy,0.511111,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.877778,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.855124,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.3,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.840108,0.035245,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,hamming_loss,0.196667,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,micro_f1,0.82423,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,macro_f1,0.753713,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,subset_accuracy,0.462222,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.893983,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.490566,0.036394,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.793939,0.036394,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,hamming_loss,0.175556,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,micro_f1,0.846304,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,macro_f1,0.760112,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,subset_accuracy,0.551111,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.893983,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.454545,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.855556,0.042182,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,hamming_loss,0.196667,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,micro_f1,0.823177,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,macro_f1,0.758715,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,subset_accuracy,0.484444,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.886957,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.52,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.791541,0.039491,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,hamming_loss,0.183333,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,micro_f1,0.843898,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,macro_f1,0.718577,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,subset_accuracy,0.506667,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.900552,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Co_anh_AI,0.846975,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Tu_lam_goc,0.272727,0.041329,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.854054,0.041329,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,hamming_loss,0.173333,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,micro_f1,0.853107,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,macro_f1,0.721546,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,subset_accuracy,0.573333,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.900552,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Co_anh_AI,0.843972,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Tu_lam_goc,0.27027,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.871391,0.071957,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,hamming_loss,0.191111,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,micro_f1,0.83619,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,macro_f1,0.727192,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,subset_accuracy,0.506667,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.880223,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Co_anh_AI,0.846975,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Tu_lam_goc,0.341463,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.840108,0.059499,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,hamming_loss,0.201111,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,micro_f1,0.8199,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,macro_f1,0.716478,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,subset_accuracy,0.457778,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.895184,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.340426,0.063904,independent_labels
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.793939,0.063904,independent_labels
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,hamming_loss,0.165556,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,micro_f1,0.856039,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,macro_f1,0.760578,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,subset_accuracy,0.6,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.895184,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.428571,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.882192,0.140621,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,hamming_loss,0.193333,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,micro_f1,0.826,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,macro_f1,0.765276,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,subset_accuracy,0.497778,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.894737,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.836364,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.538462,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.791541,0.127401,"order=[1, 3, 0, 2]"
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,hamming_loss,0.24,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,micro_f1,0.778234,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,macro_f1,0.695273,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,subset_accuracy,0.4,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Co_van_ban_AI,0.835913,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Co_anh_AI,0.859155,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Tu_lam_goc,0.37037,0.031014,independent_labels
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Tron_lan_nguoi_AI,0.715655,0.031014,independent_labels
+tv3,task3,LinearSVC,linear/C=0.1,val,accuracy,0.64,0.019548,kernel=linear;C=0.1
+tv3,task3,LinearSVC,linear/C=0.1,val,macro_f1,0.605654,0.019548,kernel=linear;C=0.1
+tv3,task3,SVC,rbf/C=0.1,val,accuracy,0.337778,0.046432,kernel=rbf;C=0.1
+tv3,task3,SVC,rbf/C=0.1,val,macro_f1,0.18458,0.046432,kernel=rbf;C=0.1
+tv3,task3,LinearSVC,linear/C=1,val,accuracy,0.626667,0.022843,kernel=linear;C=1
+tv3,task3,LinearSVC,linear/C=1,val,macro_f1,0.590344,0.022843,kernel=linear;C=1
+tv3,task3,SVC,rbf/C=1,val,accuracy,0.582222,0.047653,kernel=rbf;C=1
+tv3,task3,SVC,rbf/C=1,val,macro_f1,0.54388,0.047653,kernel=rbf;C=1
+tv3,task3,LinearSVC,linear/C=10,val,accuracy,0.622222,0.023226,kernel=linear;C=10
+tv3,task3,LinearSVC,linear/C=10,val,macro_f1,0.583071,0.023226,kernel=linear;C=10
+tv3,task3,SVC,rbf/C=10,val,accuracy,0.595556,0.056169,kernel=rbf;C=10
+tv3,task3,SVC,rbf/C=10,val,macro_f1,0.566401,0.056169,kernel=rbf;C=10
+tv3,task3,LinearSVC,linear/C=0.1,test,accuracy,0.684444,0.019548,kernel=linear;C=0.1
+tv3,task3,LinearSVC,linear/C=0.1,test,macro_f1,0.662878,0.019548,kernel=linear;C=0.1
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/overall,test,mae,23.752188,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/overall,test,rmse,30.020647,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/overall,test,r2,0.391379,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_text,test,mae,26.508889,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_text,test,rmse,31.092663,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_text,test,r2,0.326095,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_all,test,mae,20.995487,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_all,test,rmse,28.94863,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_all,test,r2,0.456663,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_has_img,test,mae,25.535052,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_has_img,test,rmse,31.925184,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,final/cand_tv1_task1_rf/pct_ai_image_has_img,test,r2,0.299352,0.3766,candidate;clip_0_100;below_0=0;above_100=0
+tv1,task1,RandomForest,selection/cand_tv1_task1_rf,val,mae,23.521558,0.3766,candidate
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/overall,test,mae,18.876167,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/overall,test,rmse,24.462685,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/overall,test,r2,0.597953,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_text,test,mae,19.26227,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_text,test,rmse,23.495138,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_text,test,r2,0.615196,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_all,test,mae,18.49007,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_all,test,rmse,25.430223,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_all,test,r2,0.580711,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_has_img,test,mae,22.487925,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_has_img,test,rmse,28.045008,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,final/cand_tv3_task1_ridge/pct_ai_image_has_img,test,r2,0.459315,0.036151,winner;clip_0_100;below_0=23;above_100=11
+tv3,task1,Ridge,selection/cand_tv3_task1_ridge,val,mae,18.742336,0.036151,winner
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,hamming_loss,0.183333,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,micro_f1,0.850679,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,macro_f1,0.728059,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,subset_accuracy,0.493333,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,f1_Co_van_ban_AI,0.860892,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,f1_Co_anh_AI,0.8625,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,f1_Tu_lam_goc,0.3125,0.761,candidate
+tv1,task2,RandomForest,final/cand_tv1_task2_rf,test,f1_Tron_lan_nguoi_AI,0.876344,0.761,candidate
+tv1,task2,RandomForest,selection/cand_tv1_task2_rf,val,macro_f1,0.737471,0.761,candidate
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,hamming_loss,0.24,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,micro_f1,0.778234,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,macro_f1,0.695273,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,subset_accuracy,0.4,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,f1_Co_van_ban_AI,0.835913,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,f1_Co_anh_AI,0.859155,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,f1_Tu_lam_goc,0.37037,0.031014,winner
+tv3,task2,LinearSVC,final/cand_tv3_task2_svm,test,f1_Tron_lan_nguoi_AI,0.715655,0.031014,winner
+tv3,task2,LinearSVC,selection/cand_tv3_task2_svm,val,macro_f1,0.773193,0.031014,winner
+tv1,task3,DecisionTree,final/cand_tv1_task3_dt,test,accuracy,0.457778,0.0391,candidate
+tv1,task3,DecisionTree,final/cand_tv1_task3_dt,test,macro_f1,0.449974,0.0391,candidate
+tv1,task3,DecisionTree,selection/cand_tv1_task3_dt,val,macro_f1,0.462354,0.0391,candidate
+tv1,task3,RandomForest,final/cand_tv1_task3_rf,test,accuracy,0.591111,0.1922,candidate
+tv1,task3,RandomForest,final/cand_tv1_task3_rf,test,macro_f1,0.531276,0.1922,candidate
+tv1,task3,RandomForest,selection/cand_tv1_task3_rf,val,macro_f1,0.555389,0.1922,candidate
+tv3,task3,LinearSVC,final/cand_tv3_task3_svm,test,accuracy,0.684444,0.019548,winner
+tv3,task3,LinearSVC,final/cand_tv3_task3_svm,test,macro_f1,0.662878,0.019548,winner
+tv3,task3,LinearSVC,selection/cand_tv3_task3_svm,val,macro_f1,0.605654,0.019548,winner
+tv3,task1,DummyRegressor,baseline/overall,val,mae,32.98452,0.000254,mean
+tv3,task1,DummyRegressor,baseline/overall,val,rmse,38.267632,0.000254,mean
+tv3,task1,DummyRegressor,baseline/overall,val,r2,0.086198,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,val,mae,36.67625,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,val,rmse,40.3596,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,val,r2,-0.005401,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,val,mae,29.292789,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,val,rmse,36.175644,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,val,r2,0.177799,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,val,mae,35.626362,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,val,rmse,39.895294,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,val,r2,-0.014095,0.000254,mean
+tv3,task2,DummyClassifier,baseline,val,hamming_loss,0.216667,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,micro_f1,0.827891,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,macro_f1,0.63555,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,subset_accuracy,0.462222,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,f1_Co_van_ban_AI,0.854962,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,f1_Co_anh_AI,0.817891,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,f1_Tu_lam_goc,0.0,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,val,f1_Tron_lan_nguoi_AI,0.869347,0.001754,most_frequent
+tv3,task3,DummyClassifier,baseline,val,accuracy,0.324444,0.000129,most_frequent
+tv3,task3,DummyClassifier,baseline,val,macro_f1,0.163311,0.000129,most_frequent
+tv3,task3,Ridge,threshold_from_task1,val,accuracy,0.622222,0.0,cut_20_60_from_best_task1
+tv3,task3,Ridge,threshold_from_task1,val,macro_f1,0.543439,0.0,cut_20_60_from_best_task1
+tv3,task3,LinearSVC,direct_task3,val,accuracy,0.64,0.019548,best_task3_direct
+tv3,task3,LinearSVC,direct_task3,val,macro_f1,0.605654,0.019548,best_task3_direct
+tv3,task1,DummyRegressor,baseline/overall,test,mae,31.090576,0.000254,mean
+tv3,task1,DummyRegressor,baseline/overall,test,rmse,36.612686,0.000254,mean
+tv3,task1,DummyRegressor,baseline/overall,test,r2,0.094847,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,test,mae,33.903343,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,test,rmse,37.89151,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_text,test,r2,-0.000845,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,test,mae,28.277807,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,test,rmse,35.333847,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_all,test,r2,0.19054,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,test,mae,34.39193,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,test,rmse,38.966942,0.000254,mean
+tv3,task1,DummyRegressor,baseline/pct_ai_image_has_img,test,r2,-0.04382,0.000254,mean
+tv3,task2,DummyClassifier,baseline,test,hamming_loss,0.176667,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,micro_f1,0.861859,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,macro_f1,0.656473,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,subset_accuracy,0.524444,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,f1_Co_van_ban_AI,0.863636,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,f1_Co_anh_AI,0.854489,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,f1_Tu_lam_goc,0.0,0.001754,most_frequent
+tv3,task2,DummyClassifier,baseline,test,f1_Tron_lan_nguoi_AI,0.907767,0.001754,most_frequent
+tv3,task3,DummyClassifier,baseline,test,accuracy,0.426667,0.000129,most_frequent
+tv3,task3,DummyClassifier,baseline,test,macro_f1,0.199377,0.000129,most_frequent
+tv3,task3,Ridge,threshold_from_task1,test,accuracy,0.675556,0.0,cut_20_60_from_best_task1
+tv3,task3,Ridge,threshold_from_task1,test,macro_f1,0.617517,0.0,cut_20_60_from_best_task1
+tv3,task3,LinearSVC,direct_task3,test,accuracy,0.684444,0.019548,best_task3_direct
+tv3,task3,LinearSVC,direct_task3,test,macro_f1,0.662878,0.019548,best_task3_direct
+tv3,task1,Ridge,ablation/Text/overall,val,mae,24.916285,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/overall,val,rmse,30.686256,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/overall,val,r2,0.387223,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,val,mae,20.088221,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,val,rmse,24.445536,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,val,r2,0.631154,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,val,mae,29.744345,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,val,rmse,36.926979,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,val,r2,0.143291,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,val,mae,36.175552,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,val,rmse,40.723881,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,val,r2,-0.056656,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,val,mae,27.195095,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,val,rmse,32.395927,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,val,r2,0.300307,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,val,mae,37.215633,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,val,rmse,41.293724,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,val,r2,-0.05248,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,val,mae,17.174557,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,val,rmse,23.498123,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,val,r2,0.653094,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,val,mae,20.887974,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,val,rmse,25.914246,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,val,r2,0.572129,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,val,mae,18.742336,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,val,rmse,24.178764,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,val,r2,0.635935,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,val,mae,20.181719,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,val,rmse,24.601267,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,val,r2,0.62644,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,val,mae,17.302956,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,val,rmse,23.756268,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,val,r2,0.64543,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,val,mae,21.044136,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,val,rmse,26.198933,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,val,r2,0.562677,0.00639,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,hamming_loss,0.313333,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,micro_f1,0.697425,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,macro_f1,0.627251,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,subset_accuracy,0.253333,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,f1_Co_van_ban_AI,0.879518,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,f1_Co_anh_AI,0.533333,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,f1_Tu_lam_goc,0.410256,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,val,f1_Tron_lan_nguoi_AI,0.685897,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,hamming_loss,0.333333,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,micro_f1,0.688797,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,macro_f1,0.628888,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,subset_accuracy,0.262222,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,f1_Co_van_ban_AI,0.51711,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,f1_Co_anh_AI,0.848057,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,f1_Tu_lam_goc,0.373626,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,val,f1_Tron_lan_nguoi_AI,0.776758,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,hamming_loss,0.198889,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,micro_f1,0.821179,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,macro_f1,0.773193,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,subset_accuracy,0.448889,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,f1_Co_van_ban_AI,0.879518,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,f1_Co_anh_AI,0.850909,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,f1_Tu_lam_goc,0.575758,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,val,f1_Tron_lan_nguoi_AI,0.786585,0.027811,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Text,val,accuracy,0.617778,0.010022,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Text,val,macro_f1,0.524047,0.010022,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Image,val,accuracy,0.333333,0.004882,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Image,val,macro_f1,0.268304,0.004882,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Multimodal,val,accuracy,0.64,0.018315,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Multimodal,val,macro_f1,0.605654,0.018315,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/overall,test,mae,24.279522,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/overall,test,rmse,29.925152,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/overall,test,r2,0.380242,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,test,mae,19.393501,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,test,rmse,23.651657,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_text,test,r2,0.610052,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,test,mae,29.165539,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,test,rmse,36.198654,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_all,test,r2,0.150432,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,test,mae,35.4716,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,test,rmse,39.92067,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Text/pct_ai_image_has_img,test,r2,-0.095541,0.001068,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,test,mae,26.138737,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,test,rmse,31.570004,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/overall,test,r2,0.290209,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,test,mae,34.022804,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,test,rmse,38.15657,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_text,test,r2,-0.014896,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,test,mae,18.254665,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,test,rmse,24.983437,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_all,test,r2,0.595314,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,test,mae,22.201618,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,test,rmse,27.552282,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Image/pct_ai_image_has_img,test,r2,0.478147,0.00063,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,test,mae,18.876167,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,test,rmse,24.462685,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/overall,test,r2,0.597953,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,test,mae,19.26227,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,test,rmse,23.495138,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_text,test,r2,0.615196,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,test,mae,18.49007,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,test,rmse,25.430223,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_all,test,r2,0.580711,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,test,mae,22.487925,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,test,rmse,28.045008,0.00639,winner_hyperparams_fixed
+tv3,task1,Ridge,ablation/Multimodal/pct_ai_image_has_img,test,r2,0.459315,0.00639,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,hamming_loss,0.333333,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,micro_f1,0.680851,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,macro_f1,0.591761,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,subset_accuracy,0.213333,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,f1_Co_van_ban_AI,0.849231,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,f1_Co_anh_AI,0.617391,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,f1_Tu_lam_goc,0.246575,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Text,test,f1_Tron_lan_nguoi_AI,0.653846,0.016159,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,hamming_loss,0.334444,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,micro_f1,0.686131,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,macro_f1,0.609307,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,subset_accuracy,0.288889,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,f1_Co_van_ban_AI,0.576642,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,f1_Co_anh_AI,0.854093,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,f1_Tu_lam_goc,0.26506,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Image,test,f1_Tron_lan_nguoi_AI,0.741433,0.010571,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,hamming_loss,0.24,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,micro_f1,0.778234,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,macro_f1,0.695273,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,subset_accuracy,0.4,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,f1_Co_van_ban_AI,0.835913,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,f1_Co_anh_AI,0.859155,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,f1_Tu_lam_goc,0.37037,0.027811,winner_hyperparams_fixed
+tv3,task2,LinearSVC,ablation/Multimodal,test,f1_Tron_lan_nguoi_AI,0.715655,0.027811,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Text,test,accuracy,0.635556,0.010022,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Text,test,macro_f1,0.548614,0.010022,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Image,test,accuracy,0.382222,0.004882,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Image,test,macro_f1,0.289122,0.004882,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Multimodal,test,accuracy,0.684444,0.018315,winner_hyperparams_fixed
+tv3,task3,LinearSVC,ablation/Multimodal,test,macro_f1,0.662878,0.018315,winner_hyperparams_fixed
