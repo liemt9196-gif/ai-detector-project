@@ -1,0 +1,167 @@
+﻿member,task,model,variant,split,metric,value,train_time_s,notes
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,hamming_loss,0.1844444444444444,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,micro_f1,0.8419047619047619,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,macro_f1,0.6893547069921996,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,subset_accuracy,0.4977777777777777,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.8932584269662921,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.8491228070175438,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.1578947368421052,0.0317652999997335,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8571428571428571,0.0317652999997335,
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,hamming_loss,0.1688888888888889,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,micro_f1,0.8574108818011257,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,macro_f1,0.7534834444631077,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,subset_accuracy,0.5777777777777777,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.8932584269662921,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.8531468531468531,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.3902439024390244,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8772845953002611,0.0339204999995672,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,hamming_loss,0.1911111111111111,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,micro_f1,0.8368121442125237,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,macro_f1,0.7080170143273987,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,subset_accuracy,0.5022222222222222,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Co_van_ban_AI,0.8864265927977839,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Co_anh_AI,0.8491228070175438,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Tu_lam_goc,0.2564102564102564,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8401084010840109,0.0431035999999949,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,hamming_loss,0.1988888888888889,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,micro_f1,0.8211788211788211,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,macro_f1,0.7731925262023704,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,subset_accuracy,0.4488888888888889,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.8795180722891566,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909090909091,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.5757575757575758,0.0494220000000495,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.7865853658536586,0.0494220000000495,
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,hamming_loss,0.1877777777777777,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,micro_f1,0.8328387734915925,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,macro_f1,0.7486652255048889,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,subset_accuracy,0.5377777777777778,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.8795180722891566,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909090909091,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.4313725490196078,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.8328611898016998,0.0498327000000244,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,hamming_loss,0.1966666666666666,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,micro_f1,0.8231768231768232,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,macro_f1,0.76443861208698,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,subset_accuracy,0.4933333333333333,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Co_van_ban_AI,0.8783382789317508,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Co_anh_AI,0.850909090909091,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Tu_lam_goc,0.5357142857142857,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.01/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.7927927927927928,0.0451195000000552,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,hamming_loss,0.1788888888888888,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,micro_f1,0.8479697828139755,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,macro_f1,0.7380275561672274,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,subset_accuracy,0.52,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.9025069637883008,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.8551236749116607,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.3404255319148936,0.0523612000001776,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8540540540540541,0.0523612000001776,
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,hamming_loss,0.1633333333333333,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,micro_f1,0.8619718309859155,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,macro_f1,0.7587288085000556,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,subset_accuracy,0.5911111111111111,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.9025069637883008,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.8551236749116607,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.4,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8772845953002611,0.0629643999996005,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,hamming_loss,0.1911111111111111,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,micro_f1,0.8365019011406845,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,macro_f1,0.7182524634433622,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,subset_accuracy,0.5111111111111111,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Co_van_ban_AI,0.8777777777777778,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Co_anh_AI,0.8551236749116607,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Tu_lam_goc,0.3,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8401084010840109,0.055641999999807,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,hamming_loss,0.1966666666666666,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,micro_f1,0.8242303872889771,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,macro_f1,0.7537129690154505,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,subset_accuracy,0.4622222222222222,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8939828080229226,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.490566037735849,0.0599969999998393,
+tv3,task2,LinearSVC,multioutput/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.793939393939394,0.0599969999998393,
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,hamming_loss,0.1755555555555555,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,micro_f1,0.8463035019455253,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,macro_f1,0.7601118636218923,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,subset_accuracy,0.5511111111111111,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8939828080229226,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.4545454545454545,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.8555555555555555,0.0682447999997748,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,hamming_loss,0.1966666666666666,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,micro_f1,0.8231768231768232,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,macro_f1,0.758715235900314,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,subset_accuracy,0.4844444444444444,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8869565217391304,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Tu_lam_goc,0.52,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=0.1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.7915407854984894,0.0638511000001926,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,hamming_loss,0.1833333333333333,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,micro_f1,0.8438978240302744,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,macro_f1,0.7185772254842859,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,subset_accuracy,0.5066666666666667,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.9005524861878453,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Co_anh_AI,0.8469750889679716,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Tu_lam_goc,0.2727272727272727,0.0682573999997657,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8540540540540541,0.0682573999997657,
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,hamming_loss,0.1733333333333333,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,micro_f1,0.8531073446327684,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,macro_f1,0.7215463659448187,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,subset_accuracy,0.5733333333333334,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.9005524861878453,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Co_anh_AI,0.8439716312056738,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Tu_lam_goc,0.2702702702702703,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8713910761154856,0.1223362000000634,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,hamming_loss,0.1911111111111111,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,micro_f1,0.8361904761904762,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,macro_f1,0.7271924364779389,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,subset_accuracy,0.5066666666666667,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Co_van_ban_AI,0.8802228412256268,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Co_anh_AI,0.8469750889679716,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Tu_lam_goc,0.3414634146341463,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=None,val,f1_Tron_lan_nguoi_AI,0.8401084010840109,0.1004449000001841,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,hamming_loss,0.2011111111111111,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,micro_f1,0.8199004975124378,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,macro_f1,0.7164781745488152,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,subset_accuracy,0.4577777777777778,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8951841359773371,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.3404255319148936,0.1124608999998599,
+tv3,task2,LinearSVC,multioutput/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.793939393939394,0.1124608999998599,
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,hamming_loss,0.1655555555555555,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,micro_f1,0.8560386473429952,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,macro_f1,0.7605777454335799,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,subset_accuracy,0.6,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8951841359773371,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.4285714285714285,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_fixed/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.8821917808219178,0.2645605000002433,"order=[0, 1, 2, 3]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,hamming_loss,0.1933333333333333,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,micro_f1,0.826,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,macro_f1,0.7652757006072318,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,subset_accuracy,0.4977777777777777,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Co_van_ban_AI,0.8947368421052632,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Co_anh_AI,0.8363636363636363,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Tu_lam_goc,0.5384615384615384,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task2,LinearSVC,chain_random/C=1/class_weight=balanced,val,f1_Tron_lan_nguoi_AI,0.7915407854984894,0.2576802999997198,"order=[np.int32(1), np.int32(3), np.int32(0), np.int32(2)]"
+tv3,task3,LinearSVC,linear/C=0.1,val,accuracy,0.64,0.0347443999999086,
+tv3,task3,LinearSVC,linear/C=0.1,val,macro_f1,0.6056539631418859,0.0347443999999086,
+tv3,task3,SVC,rbf/C=0.1,val,accuracy,0.3377777777777778,0.1079568000000108,
+tv3,task3,SVC,rbf/C=0.1,val,macro_f1,0.1845795945496842,0.1079568000000108,
+tv3,task3,LinearSVC,linear/C=1,val,accuracy,0.6266666666666667,0.0405882999998539,
+tv3,task3,LinearSVC,linear/C=1,val,macro_f1,0.5903441578321295,0.0405882999998539,
+tv3,task3,SVC,rbf/C=1,val,accuracy,0.5822222222222222,0.1055484000003161,
+tv3,task3,SVC,rbf/C=1,val,macro_f1,0.5438800732862701,0.1055484000003161,
+tv3,task3,LinearSVC,linear/C=10,val,accuracy,0.6222222222222222,0.0377395000000433,
+tv3,task3,LinearSVC,linear/C=10,val,macro_f1,0.5830708816796906,0.0377395000000433,
+tv3,task3,SVC,rbf/C=10,val,accuracy,0.5955555555555555,0.092824500000006,
+tv3,task3,SVC,rbf/C=10,val,macro_f1,0.5664012324602051,0.092824500000006,
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,hamming_loss,0.24,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,micro_f1,0.7782340862422998,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,macro_f1,0.6952733911795027,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,subset_accuracy,0.4,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Co_van_ban_AI,0.8359133126934984,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Co_anh_AI,0.8591549295774648,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Tu_lam_goc,0.37037037037037035,0.0494220000000495,winner
+tv3,task2,LinearSVC,multioutput/C=0.01/class_weight=balanced,test,f1_Tron_lan_nguoi_AI,0.7156549520766773,0.0494220000000495,winner
+tv3,task3,LinearSVC,linear/C=0.1,test,accuracy,0.6844444444444444,0.0347443999999086,winner
+tv3,task3,LinearSVC,linear/C=0.1,test,macro_f1,0.6628783947413942,0.0347443999999086,winner
