@@ -20,6 +20,9 @@ from torchvision import models
 from src import config
 from src.text_utils import (
     TEXT_STAT_NAMES,
+    VI_AI_CONNECTORS,
+    _PUNCT_PATTERN,
+    _WORD_PATTERN,
     extract_text_stats,
     normalize_text,
     score_sentence_suspicion,
@@ -1713,29 +1716,109 @@ def extract_dbscan_detail(dbscan_detector, X_scaled, ref_data):
     }
 
 
-def analyze_sentences_structured(raw_text, mean_sent_len):
+def _build_sentence_scaled_matrix(texts, preprocessors):
+    # Bien doi lo cau qua nhanh Van ban (TF-IDF -> SVD + dac trung hop le o cap cau)
+    # Giu cac dac trung phan bo da cau (burstiness, cv, ttr, hapax) va nhanh anh o trung tinh 0
+    n = len(texts)
+    clean_sents = [normalize_text(s) for s in texts]
+    X_tfidf = preprocessors["text_vectorizer"].transform(clean_sents)
+    X_svd = preprocessors["text_svd"].transform(X_tfidf).astype(np.float32)
+
+    stat_means = preprocessors["text_stat_scaler"].mean_.astype(np.float32)
+    raw_stats = np.tile(stat_means, (n, 1))
+    idx_wl = TEXT_STAT_NAMES.index("avg_word_len")
+    idx_sl = TEXT_STAT_NAMES.index("avg_sent_len")
+    idx_cd = TEXT_STAT_NAMES.index("ai_connector_density")
+    idx_pr = TEXT_STAT_NAMES.index("punct_ratio")
+
+    word_counts = np.zeros(n, dtype=np.int32)
+    for i, s in enumerate(clean_sents):
+        words = _WORD_PATTERN.findall(s.lower())
+        nw = len(words)
+        word_counts[i] = nw
+        if nw > 0:
+            raw_stats[i, idx_wl] = float(np.mean([len(w) for w in words]))
+            raw_stats[i, idx_sl] = float(nw)
+            low = s.lower()
+            raw_stats[i, idx_cd] = sum(low.count(p) for p in VI_AI_CONNECTORS) / (nw + 1e-6)
+            raw_stats[i, idx_pr] = len(_PUNCT_PATTERN.findall(s)) / max(len(s), 1)
+
+    X_stat = preprocessors["text_stat_scaler"].transform(raw_stats).astype(np.float32)
+    X_full = np.hstack([X_svd, X_stat, np.zeros((n, config.PCA_COMPONENTS + 1), dtype=np.float32)])
+    X_sc = preprocessors["final_scaler"].transform(X_full).astype(np.float32)
+    X_sc[:, 72:] = 0.0
+    return X_sc, word_counts
+
+
+def score_sentences_ml(sentences, preprocessors, best_models):
+    # Uoc luong xac suat AI lien tuc [1%, 99%] bang Ridge + LinearSVC da huan luyen
+    # Ket hop 65% cau hien tai va 35% ngu canh 3 cau lan can de giam nhieu cau ngan
+    n = len(sentences)
+    if n == 0:
+        return np.array([], dtype=np.float32)
+
+    ridge = best_models["task1"]
+    svm3 = best_models["task3"]
+
+    def _predict_pct(X):
+        ridge_p = np.clip(ridge.predict(X)[:, 0], 0.0, 100.0)
+        dec = svm3.decision_function(X)
+        exp_d = np.exp(dec - dec.max(axis=1, keepdims=True))
+        probs = exp_d / exp_d.sum(axis=1, keepdims=True)
+        svm_p = 50.0 * probs[:, 1] + 100.0 * probs[:, 2]
+        return 0.55 * ridge_p + 0.45 * svm_p
+
+    X_sent, word_counts = _build_sentence_scaled_matrix(sentences, preprocessors)
+    p_sent = _predict_pct(X_sent)
+
+    if n > 1:
+        windows = [" ".join(sentences[max(0, i - 1):min(n, i + 2)]) for i in range(n)]
+        X_win, _ = _build_sentence_scaled_matrix(windows, preprocessors)
+        p_win = _predict_pct(X_win)
+        pct = 0.65 * p_sent + 0.35 * p_win
+    else:
+        pct = p_sent
+
+    short_damp = np.clip(word_counts / 5.0, 0.25, 1.0)
+    return np.clip(pct * short_damp, 1.0, 99.0)
+
+
+def analyze_sentences_structured(raw_text, mean_sent_len, preprocessors=None, best_models=None):
     paragraphs = [p.strip() for p in raw_text.splitlines() if p.strip()]
+    para_raw = [split_sentences_vi(para) for para in paragraphs]
+    flat_texts = [s for sents in para_raw for s in sents]
+
+    use_ml = preprocessors is not None and best_models is not None and len(flat_texts) > 0
+    ml_pcts = score_sentences_ml(flat_texts, preprocessors, best_models) if use_ml else None
+
     para_items, flat_rows = [], []
     n_low, n_mix, n_ai = 0, 0, 0
-    stt = 0
-    for para in paragraphs:
+    idx = 0
+    for sents in para_raw:
         sent_list = []
-        for s in split_sentences_vi(para):
-            stt += 1
-            score, reasons = score_sentence_suspicion(s, mean_sent_len)
-            pct_exact = round(min(99.0, max(1.0, score * 100.0)), 1)
+        for s in sents:
+            h_score, reasons = score_sentence_suspicion(s, mean_sent_len)
+            if use_ml:
+                pct_exact = round(float(ml_pcts[idx]), 1)
+                score = pct_exact / 100.0
+                if not reasons and pct_exact >= 35.0:
+                    reasons = ["tín hiệu văn phong từ mô hình Ridge + SVM"]
+            else:
+                score = h_score
+                pct_exact = round(min(99.0, max(1.0, score * 100.0)), 1)
+            idx += 1
             pct_tag = int(round(pct_exact))
-            if score >= 0.60:
+            if pct_exact >= 60.0:
                 cat = "ai"
                 n_ai += 1
-            elif score >= 0.35:
+            elif pct_exact >= 35.0:
                 cat = "mix"
                 n_mix += 1
             else:
                 cat = "human"
                 n_low += 1
             item = {
-                "stt": stt,
+                "stt": idx,
                 "text": s,
                 "n_words": len(s.split()),
                 "score": score,
@@ -1768,7 +1851,9 @@ def run_full_analysis(
         image_only = False
         X_img_batch = None
         mean_sl = float(raw_stats[TEXT_STAT_NAMES.index("avg_sent_len")])
-        sentences_info, flat_sentences, n_low, n_mix, n_ai = analyze_sentences_structured(raw_text, mean_sl)
+        sentences_info, flat_sentences, n_low, n_mix, n_ai = analyze_sentences_structured(
+            raw_text, mean_sl, preprocessors=preprocessors, best_models=best_models
+        )
     else:
         X_img_batch = build_image_only_scaled_matrix(embs, preprocessors)
         X_scaled = X_img_batch.mean(axis=0, keepdims=True).astype(np.float32)
