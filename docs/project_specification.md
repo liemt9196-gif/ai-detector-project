@@ -141,7 +141,7 @@ ai-detector-project/
 │   ├── config.py                     # Hằng số & đường dẫn dùng chung
 │   └── text_utils.py                 # TV1: Hàm tách câu & thống kê tiếng Việt (dùng chung cho app.py)
 ├── results/                          # CSV metric chuẩn 9 cột
-├── figures/                          # 19 biểu đồ/ảnh .png và 2 sơ đồ .drawio cho Chương 3–4
+├── figures/                          # 20 biểu đồ/ảnh .png và 3 sơ đồ .drawio cho Chương 3–4
 ├── docs/                             # SETUP.md, DATA_CONTRACT.md, RUN_DEMO.md, project_specification.md, sequence_diagram.jpg, báo cáo cuối kỳ (.docx, .pdf)
 ├── app.py                            # TV1: Ứng dụng Demo Streamlit 2 tab (text, .docx/.pdf/.txt, ảnh)
 └── requirements.txt                  # Danh sách thư viện (Python >= 3.12)

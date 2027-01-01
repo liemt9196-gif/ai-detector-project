@@ -41,7 +41,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `notebooks/` | 11 notebook tách riêng (`01`, `02a/b/c`, **`03_1..03_6` mỗi file đúng 1 thuật toán**, và `04_evaluation_summary.ipynb`) để dễ tìm khi bảo vệ & tránh merge conflict. | GitHub |
 | `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
 | `results/` | File CSV kết quả metric chuẩn 9 cột (`decision_tree_metrics.csv`, `random_forest_metrics.csv`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
-| `figures/` | 19 biểu đồ/ảnh minh họa `.png` và 2 tệp nguồn sơ đồ `.drawio` dùng trong báo cáo Chương 3–4. | GitHub |
+| `figures/` | 20 biểu đồ/ảnh minh họa `.png` và 3 tệp nguồn sơ đồ `.drawio` dùng trong báo cáo Chương 3–4. | GitHub |
 | `.github/` & `.streamlit/` | Mẫu Pull Request template (`.github/`) và cấu hình giao diện sáng (`.streamlit/config.toml`). | GitHub |
 | `app.py` | Ứng dụng web **Streamlit** 2 tab: Tab 1 kiểm tra văn bản, `.docx`/`.pdf`/`.txt` và hình ảnh kèm highlight từng câu; Tab 2 phân tích quy trình tổng hợp 5 bước và đường đi suy luận của cả 6 thuật toán. | GitHub |
 | `requirements.txt` | Danh sách thư viện Python cần cài (PyTorch CPU cài riêng theo lệnh bên dưới). | GitHub |
