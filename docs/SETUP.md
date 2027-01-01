@@ -93,18 +93,18 @@ Do GitHub chặn file lớn (`data/`, `*.npy`, `*.npz`, `models/*.joblib` đã �
 ai_detector_drive/
 ├── data/
 │   ├── raw/
-│   │   ├── text/        # TV1 up dataset ViDetect
-│   │   └── images/      # TV2 up 1.500–2.000 ảnh AI vs. Human (+ ảnh sơ đồ/biểu đồ thật)
+│   │   ├── text/        # TV1 up vi_human_ai_clean.csv (trieunh/vietnamese.human.ai.news.sets)
+│   │   └── images/      # TV2 up 2.000 ảnh AI vs. Human (+ 80 ảnh sơ đồ/biểu đồ học thuật thật)
 │   ├── cache/           # TV2 up img_emb_train/val/test.npy
 │   └── processed/       # TV3 up reports_*.csv & features_*.npz (+ nhánh Text/Image trung gian)
-└── models/              # Preprocessors + 4 file best_task*.joblib
+└── models/              # 14 tệp .joblib (5 preprocessors + 4 best_task + 5 mô hình bổ sung cho Tab 2)
 ```
 
 **Các đợt bàn giao file nặng (không cần sync liên tục):**
-1. **Tối 29/12 (M1):** TV1 up **ViDetect** + TV2 up **ảnh & `images_manifest.csv`** (`data/raw/`); sau đó TV3 up **`reports_train/val/test.csv`** (`data/processed/`).
+1. **Tối 29/12 (M1):** TV1 up **`vi_human_ai_clean.csv`** + TV2 up **ảnh & `images_manifest.csv`** (`data/raw/`); sau đó TV3 up **`reports_train/val/test.csv`** (`data/processed/`).
 2. **Tối 30/12 (M2):** TV1 up nhánh **Text** & `text_*.joblib`, TV2 up **`img_emb_*.npy`**, nhánh **Image** & `image_pca.joblib`; sau đó TV3 up **`features_train/val/test.npz`** & `final_scaler.joblib`.
-3. **Tối 31/12 (M3):** TV1 up `cand_tv1_*.joblib`, TV2 up **`best_task4.joblib`**; sau đó TV3 verify `best_task4.joblib` và up **`best_task1..3.joblib`** (`models/`).
-4. **01/01 (M4):** TV1 tải toàn bộ 9 file `.joblib` về máy để hoàn thiện & test `app.py` *(chạy có mạng 1 lần để cache weights `MobileNetV2` ~14 MB trước khi test offline)*.
+3. **Tối 31/12 (M3):** TV1 up `cand_tv1_*.joblib`, TV2 up **`best_task4.joblib`** & **`dbscan_detector.joblib`**; sau đó TV3 verify `best_task4.joblib` và up **`best_task1..3.joblib`** (`models/`).
+4. **01/01 (M4):** TV1 tải toàn bộ **14 tệp `.joblib`** về máy để hoàn thiện & test `app.py` *(chạy có mạng 1 lần để cache weights `MobileNetV2` ~14 MB trước khi test offline)*.
 
 ---
 
@@ -144,7 +144,7 @@ Sau khi `git clone` xong, mở AI coding assistant ngay trong thư mục `ai-det
 
 ```text
 Tôi là thành viên [ĐIỀN: TV1 / TV2 / TV3] trong nhóm 3 người làm đồ án cuối kỳ môn Học máy:
-"Hệ thống Học máy đa phương thức (Text tiếng Việt + Image) và đa nhiệm (Multi-task + Multi-label) hỗ trợ giảng viên sàng lọc tỷ lệ nội dung do AI tạo ra trong báo cáo học thuật (tham khảo định vị human-in-the-loop của GPTZero)."
+"Hệ thống Học máy đa nhiệm (Multi-task) và đa phương thức (Multimodalities: Text tiếng Việt + Image) hỗ trợ giảng viên sàng lọc tỷ lệ nội dung do AI tạo ra trong báo cáo học thuật (tham khảo định vị human-in-the-loop của GPTZero)."
 
 Deadline báo cáo: 04/01/2027 (làm code & Demo trước từ 29/12–01/01, viết báo cáo sau từ 02/01–03/01).
 Repo GitHub: https://github.com/liemt9196-gif/ai-detector-project
@@ -165,7 +165,7 @@ BƯỚC 2 — Xác định giai đoạn hiện tại của project:
 - Xác định rõ: project đang ở Milestone nào (`M1` / `M2` / `M3` / `M4`), các file bàn giao nào ĐÃ có trên máy/Drive và file nào CHƯA có (đang phải đợi ai).
 
 BƯỚC 3 — Tóm tắt ngắn gọn để tôi bắt tay vào làm ngay:
-1. Tóm tắt kiến trúc project (Text tiếng Việt `trieunh/vietnamese.human.ai.news.sets` + Image 2.000 ảnh gồm 80 ảnh học thuật & 6 bộ sinh AI qua MobileNetV2, Early Fusion ~137 chiều, 4 Task, 6 thuật toán chính chia 3 thành viên × 2 thuật toán, luồng 2 giai đoạn: Train/Compare vs. Inference 4 model tốt nhất trên `app.py`).
+1. Tóm tắt kiến trúc project (Text tiếng Việt `trieunh/vietnamese.human.ai.news.sets` + Image 2.000 ảnh gồm 80 ảnh học thuật & 6 bộ sinh AI qua MobileNetV2, Early Fusion ~137 chiều, 4 Task, 6 thuật toán chính chia 3 thành viên × 2 thuật toán, luồng 2 giai đoạn: Train/Compare vs. Inference 14 tệp `.joblib` cho đủ 6 thuật toán trên `app.py`).
 2. Vai trò, **2 thuật toán chính**, các file được phép sửa và các Issue thuộc về tôi (`[ĐIỀN: TV1 / TV2 / TV3]`).
 3. Issue kế tiếp tôi cần làm NGAY lúc này, đầu vào cần có từ bạn khác, đầu ra phải nộp (GitHub vs. Google Drive), và lưu ý kỹ thuật quan trọng nhất.
 4. Nếu có Issue nào tôi có thể chuẩn bị trước trong lúc chờ file của thành viên khác, hãy đề xuất cụ thể.
