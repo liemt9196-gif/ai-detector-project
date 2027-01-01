@@ -108,16 +108,26 @@ tv2,task4,KMeans++,n_init=1_k=3,train,silhouette,0.2940,0.45,n_iter=9
 
 ---
 
-## 6. File mô hình & preprocessor bàn giao cho `app.py` (Google Drive `models/`)
+## 6. Danh sách 14 tệp mô hình & preprocessor bàn giao cho `app.py` (Google Drive `models/`)
 
-Khớp với `PREPROCESSOR_PATHS` và `BEST_MODEL_PATHS` trong [src/config.py](../src/config.py):
+Khớp với `PREPROCESSOR_PATHS`, `BEST_MODEL_PATHS` trong [src/config.py](../src/config.py) và luồng nạp Tab 2 của [app.py](../app.py):
 
+**5 bộ tiền xử lý (fit chỉ trên tập Train):**
 * `models/text_vectorizer.joblib` — `TfidfVectorizer` (TV1)
 * `models/text_svd.joblib` — `TruncatedSVD(64)` (TV1)
 * `models/text_stat_scaler.joblib` — scaler cho 8 đặc trưng thống kê tiếng Việt (TV1)
 * `models/image_pca.joblib` — `PCA(64)` (TV2)
-* `models/final_scaler.joblib` — `StandardScaler` sau khi ghép (TV3)
-* `models/best_task1.joblib` — mô hình hồi quy tốt nhất cho Task 1 (TV3 chốt)
-* `models/best_task2.joblib` — mô hình multi-label tốt nhất cho Task 2 (TV3 chốt)
-* `models/best_task3.joblib` — mô hình phân mức cảnh báo tốt nhất cho Task 3 (TV3 chốt)
-* `models/best_task4.joblib` — mô hình phân cụm tốt nhất cho Task 4 (**TV2 sở hữu & xuất ở `#8`**; TV3 chỉ verify load được ở `#9`)
+* `models/final_scaler.joblib` — `StandardScaler` sau khi ghép 137D (TV3)
+
+**4 mô hình chính (vô địch trên Validation, dùng cho Tab 1):**
+* `models/best_task1.joblib` — `Ridge(alpha=0.1)` cho Task 1 (TV3 chốt)
+* `models/best_task2.joblib` — `MultiOutput LinearSVC(C=0.01, balanced)` cho Task 2 mở rộng (TV3 chốt)
+* `models/best_task3.joblib` — `LinearSVC(C=0.1)` cho Task 3 (TV3 chốt)
+* `models/best_task4.joblib` — `Pipeline(PCA(3) + KMeans++ k=3)` cho Task 4 (**TV2 sở hữu & xuất ở `#8`**)
+
+**5 mô hình bổ sung (hiển thị suy luận đầy đủ cả 6 thuật toán trên Tab 2):**
+* `models/cand_tv1_task1_rf.joblib` — `RandomForestRegressor` đối chứng Task 1 (TV1)
+* `models/cand_tv1_task2_rf.joblib` — `RandomForest` `ClassifierChain` đối chứng Task 2 (TV1)
+* `models/cand_tv1_task3_dt.joblib` — `DecisionTreeClassifier(gini, max_depth=6)` (TV1)
+* `models/cand_tv1_task3_rf.joblib` — `RandomForestClassifier` đối chứng Task 3 (TV1)
+* `models/dbscan_detector.joblib` — `PCA(3) + DBSCAN(eps=1.0, min_samples=8)` phát hiện ngoại lai (TV2)

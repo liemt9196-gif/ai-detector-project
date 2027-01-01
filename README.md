@@ -1,6 +1,6 @@
-# AI Content Detection (Text + Image) — Multimodal & Multi-task ML Project
+# AI Content Detection (Text + Image) — Multi-task & Multimodalities ML Project
 
-Hệ thống Học máy đa phương thức (**Text tiếng Việt + Image**) hỗ trợ giảng viên sàng lọc ưu tiên các bài nộp cuối kỳ (`.docx`, `.pdf`), ước lượng `% AI`, gắn thẻ nghi vấn đa nhãn, phân mức cảnh báo và gợi ý câu hỏi vấn đáp (*human-in-the-loop*).
+Hệ thống Học máy **Đa nhiệm (Multi-task)** và **Đa phương thức (Multimodalities: Text tiếng Việt + Image)** hỗ trợ giảng viên sàng lọc ưu tiên các bài nộp cuối kỳ (`.docx`, `.pdf`), ước lượng `% AI`, gắn thẻ nghi vấn mở rộng (4 nhãn), phân mức cảnh báo và trực quan hóa 6 thuật toán (*human-in-the-loop*).
 
 * **Google Drive chung:** `https://drive.google.com/drive/folders/1qNA33U7AuMYII9PQAquMQahJz6Tn57xZ` *(chứa `data/` và `models/` — TV1 share quyền Editor cho TV2, TV3)*
 * **BẮT ĐẦU TỪ ĐÂY (Bước 0 — bắt buộc cho cả 3 thành viên):**
@@ -24,7 +24,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `AGENTS.md` | **Luật trung tâm (Single Source of Truth):** toàn bộ ràng buộc kỹ thuật, chống Data Leakage, Single Owner & quy tắc Git cho cả người và AI coding assistant. | AI tự đọc; thành viên đọc khi cần tra luật nhanh. |
 | `docs/SETUP.md` | Hướng dẫn cài môi trường theo từng thành viên (`TV1`/`TV2`/`TV3`), lập Drive chung, quy trình Git/PR và **prompt copy-paste cho AI** (Mục 8). | Đọc trước khi bắt đầu Issue đầu tiên. |
 | `docs/RUN_DEMO.md` | Hướng dẫn chi tiết 5 bước tải 14 tệp mô hình, kiểm tra môi trường và chạy ứng dụng web `app.py` (Tab 1 và Tab 2). | Đọc khi cần chạy web demo trên máy bất kỳ. |
-| `docs/DATA_CONTRACT.md` | Hợp đồng cứng: tên cột `reports_*.csv`, key/shape/dtype file `.npz`, schema 9 cột `results/*.csv` và tên 9 file `.joblib`. | Tra cứu mỗi khi xuất hoặc đọc file bàn giao. |
+| `docs/DATA_CONTRACT.md` | Hợp đồng cứng: tên cột `reports_*.csv`, key/shape/dtype file `.npz`, schema 9 cột `results/*.csv` và danh sách 14 tệp `.joblib`. | Tra cứu mỗi khi xuất hoặc đọc file bàn giao. |
 | `docs/project_specification.md` | Bản đặc tả đầy đủ đề tài: 4 Task, 6 thuật toán chính, ràng buộc kỹ thuật, phân công 3 người & cấu trúc báo cáo cuối kỳ. | Đọc để hiểu sâu yêu cầu & khi viết báo cáo. |
 | `.github/pull_request_template.md` | Mẫu checklist tự động hiện ra khi thành viên mở Pull Request để TV1 duyệt nhanh. | Tự hiện khi tạo PR trên GitHub. |
 
@@ -37,11 +37,11 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | `data/cache/` | Cache embedding **MobileNetV2** từng ảnh gốc (`img_emb_*.npy`, `img_index_*.csv`) do TV2 tạo (`#5`) để không phải chạy lại. | Google Drive |
 | `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
 | `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`), `best_task4.joblib` (TV2) và `best_task1..3.joblib` (TV3) để `app.py` nạp chạy tức thì. | Google Drive |
-| `docs/` | Tập trung toàn bộ tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu). | GitHub |
+| `docs/` | Tập trung tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu, hướng dẫn demo) và báo cáo cuối kỳ (`BAO_CAO_CUOI_KY_AI_SCREEN.docx`, `.pdf`). | GitHub |
 | `notebooks/` | 11 notebook tách riêng (`01`, `02a/b/c`, **`03_1..03_6` mỗi file đúng 1 thuật toán**, và `04_evaluation_summary.ipynb`) để dễ tìm khi bảo vệ & tránh merge conflict. | GitHub |
 | `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
 | `results/` | File CSV kết quả metric chuẩn 9 cột (`decision_tree_metrics.csv`, `random_forest_metrics.csv`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
-| `figures/` | Biểu đồ `.png` xuất từ notebook (phân bố nhãn, cây quyết định, Confusion Matrix, Elbow/Silhouette, `k-distance`, Ablation) để dán vào Chương 4 báo cáo. | GitHub |
+| `figures/` | 19 biểu đồ/ảnh minh họa `.png` và 2 tệp nguồn sơ đồ `.drawio` dùng trong báo cáo Chương 3–4. | GitHub |
 | `.github/` | Cấu hình tự động trên GitHub (chứa mẫu Pull Request template). | GitHub |
 | `app.py` | Ứng dụng web **Streamlit** 2 tab: Tab 1 kiểm tra văn bản, `.docx`/`.pdf`/`.txt` và hình ảnh kèm highlight từng câu; Tab 2 phân tích quy trình tổng hợp 5 bước và đường đi suy luận của cả 6 thuật toán. | GitHub |
 | `requirements.txt` | Danh sách thư viện Python cần cài (PyTorch CPU cài riêng theo lệnh bên dưới). | GitHub |
@@ -109,7 +109,7 @@ sequenceDiagram
 
     Note over TV1,GD: M1 — CHỐT DỮ LIỆU (29/12)
     par Issue 1 và Issue 2 chạy song song
-        TV1->>GD: Issue 1 - Tạo Drive chung, up videtect_clean.csv
+        TV1->>GD: Issue 1 - Tạo Drive chung, up vi_human_ai_clean.csv
         TV1->>GH: Issue 1 - Dán link Drive vào README và SETUP
     and
         TV2->>GD: Issue 2 - Up 1.500–2.000 ảnh và images_manifest.csv
