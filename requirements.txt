@@ -1,15 +1,13 @@
+# Yêu cầu Python >= 3.12 (khuyến nghị 3.12.10, bắt buộc cho numpy==2.5.4)
 numpy==2.5.4
 pandas==2.2.3
 scikit-learn==1.8.0
 matplotlib
-seaborn
-scipy
 pillow
-opencv-python
 joblib==1.5.3
-streamlit
+streamlit==1.69.0
 python-docx
-pymupdf
+pymupdf>=2.3
 # Cài PyTorch bản CPU riêng để nhẹ máy:
 # pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-# Phiên bản đồng bộ cả nhóm: Python 3.12.10 | numpy 2.5.4 | pandas 2.2.3 | scikit-learn 1.8.0 | joblib 1.5.3
+# Phiên bản đồng bộ cả nhóm: Python 3.12.10 | numpy 2.5.4 | pandas 2.2.3 | scikit-learn 1.8.0 | joblib 1.5.3 | streamlit 1.69.0

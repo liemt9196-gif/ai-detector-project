@@ -46,7 +46,7 @@ _ABBR_PATTERN = re.compile(
     r"\b(TP|ThS|TS|PGS|GS|Mr|Mrs|Ms|Dr|St|No|v\.v|etc)\.",
     re.IGNORECASE,
 )
-_WORD_PATTERN = re.compile(r"[0-9A-Za-zÀ-ỹ]+")
+_WORD_PATTERN = re.compile(r"[0-9A-Za-zÀ-ÖØ-öø-ÿĀ-ỹ]+")
 _PUNCT_PATTERN = re.compile(r"[.,;:!?–\-]")
 
 

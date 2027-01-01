@@ -15,9 +15,9 @@ File này là **nguồn quy tắc duy nhất (Single Source of Truth)** cho cả
 
 | Thành viên | File & tài sản sở hữu DUY NHẤT | 2 thuật toán chính |
 | :--- | :--- | :--- |
-| **TV1** *(Lead)* | `#1` (`data/raw/text/`, Drive chung), `#4` (`src/text_utils.py`, `02a_text_features.ipynb`, `text_features_*.npz`, `text_*.joblib`), `#7` (`03_1_decision_tree.ipynb`, `03_2_random_forest.ipynb`, `decision_tree_metrics.csv`, `random_forest_metrics.csv`, `cand_tv1_*.joblib`), `#10` (`app.py`) | **Decision Tree** (`entropy`/`gini`) & **Random Forest** (Cls & Reg) |
-| **TV2** | `#2` (`data/raw/images/`, `images_manifest.csv`), `#5` (`02b_image_features.ipynb`, `img_emb_*.npy`, `img_index_*.csv`, `image_features_*.npz`, `image_pca.joblib`), `#8` (`03_3_kmeans_plus_plus.ipynb`, `03_4_dbscan.ipynb`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, **`best_task4.joblib`**), `#11` (Mục 3.2, 3.3, 4.3b, 4.4b) | **K-Means++** *(vs. `random`)* & **DBSCAN** |
-| **TV3** | `#3` (`01_prepare_data.ipynb`, `reports_*.csv`, `label_distribution.png`), `#6` (`02c_fuse_features.ipynb`, `features_*.npz`, `final_scaler.joblib`), `#9` (`03_5_ridge_regression.ipynb`, `03_6_svm.ipynb`, `04_evaluation_summary.ipynb`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`, **`best_task1..3.joblib`**, *chỉ verify* `best_task4.joblib`), `#12` (Mục 3.4, 4.2, 4.3a, 4.4a, 4.5, 4.6) | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* |
+| **TV1** *(Lead)* | `#1` (`data/raw/text/`, Drive chung), `#4` (`src/text_utils.py`, `02a_text_features.ipynb`, `text_features_*.npz`, `text_*.joblib`), `#7` (`03_1_decision_tree.ipynb`, `03_2_random_forest.ipynb`, `decision_tree_metrics.csv`, `random_forest_metrics.csv`, `cand_tv1_*.joblib`), `#10` (`app.py`), `#13` (Ch.1, 2.2–2.3 DT/RF, 3.1, 4.1, 4.6 Demo, Ch.5, ghép báo cáo) | **Decision Tree** (`entropy`/`gini`) & **Random Forest** (Cls & Reg) |
+| **TV2** | `#2` (`data/raw/images/`, `images_manifest.csv`), `#5` (`02b_image_features.ipynb`, `img_emb_*.npy`, `img_index_*.csv`, `image_features_*.npz`, `image_pca.joblib`), `#8` (`03_3_kmeans_plus_plus.ipynb`, `03_4_dbscan.ipynb`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, **`best_task4.joblib`**, **`dbscan_detector.joblib`**), `#11` (Mục 2.1–2.2 ảnh/Cluster, 3.2, 3.3, 4.3, 4.4.2) | **K-Means++** *(vs. `random`)* & **DBSCAN** |
+| **TV3** | `#3` (`01_prepare_data.ipynb`, `reports_*.csv`, `label_distribution.png`), `#6` (`02c_fuse_features.ipynb`, `features_*.npz`, `final_scaler.joblib`), `#9` (`03_5_ridge_regression.ipynb`, `03_6_svm.ipynb`, `04_evaluation_summary.ipynb`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`, `cand_tv3_*.joblib`, **`best_task1..3.joblib`**, *chỉ verify* `best_task4.joblib`), `#12` (Mục 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3, 4.4.1, 4.5, 4.7) | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* |
 
 * **KHÔNG** sửa file notebook/code/CSV thuộc sở hữu của thành viên khác.
 * **KHÔNG** sửa `RANDOM_STATE = 42`, `TASK2_LABELS` trong `src/config.py`, hoặc khóa chính `report_id` trong `reports_*.csv` khi chưa có sự đồng thuận của cả nhóm.
@@ -40,14 +40,14 @@ File này là **nguồn quy tắc duy nhất (Single Source of Truth)** cho cả
    * **Task 3 (Multi-class):** Decision Tree so sánh `criterion="entropy"` vs. `"gini"`; có đối chứng phân loại trực tiếp vs. cắt ngưỡng `<20 / 20–60 / >60` từ Task 1.
    * **Task 4 (Clustering):** cố định `random_state = 42`; so sánh `init="random"` vs. `init="k-means++"` cả ở **`n_init=1`** (`SSE`, `n_iter_`); DBSCAN chọn `eps` bằng biểu đồ `k-distance`.
 6. **Chống rò rỉ khi chọn mô hình:** siêu tham số và mô hình vô địch **CHỈ chọn dựa trên tập `val`**; tập `test` chỉ dùng đúng 1 lần cuối cùng để báo cáo kết quả.
-7. **Phép gộp ảnh cố định & xử lý bài không có ảnh (`has_image = 0`):** MobileNetV2 gộp cố định **`[mean, std]` (`2.560` chiều)**; khi `has_image = 0`, 64 chiều PCA = `0.0`, cột cuối = `0.0`, `pct_ai_image = 0.0`, `Co_anh_AI = 0`, `pct_ai_overall = pct_ai_text`. Luôn đọc cờ **`has_image` gốc** (KHÔNG đọc `X_scaled[:, 136]`). Trên `app.py` hiển thị **`Không có ảnh (N/A)`**.
+7. **Phép gộp ảnh cố định & xử lý bài không có ảnh (`has_image = 0`):** MobileNetV2 gộp cố định **`[mean, std]` (`2.560` chiều)**; khi `has_image = 0`, 64 chiều PCA = `0.0`, cột cuối = `0.0`, `pct_ai_image = 0.0`, `Co_anh_AI = 0`, `pct_ai_overall = pct_ai_text`. Luôn đọc cờ **`has_image` gốc** (KHÔNG đọc `X_scaled[:, 136]`). Trên `app.py` hiển thị **`Hình ảnh: N/A`**.
 8. **Lọc ảnh rác & Demo offline:** trong `app.py`, bỏ qua ảnh có rộng hoặc cao `< 64 px` (`config.MIN_IMG_SIZE`), chạy có mạng ít nhất 1 lần trước ngày 04/01 để cache weights `MobileNetV2` (~14 MB), nạp đủ **14 tệp `.joblib`** (5 bộ tiền xử lý, 4 mô hình chính `best_task1..4.joblib` cho Tab 1 và 5 mô hình bổ sung giải thích đủ 6 thuật toán ở Tab 2), thêm highlight câu nghi vấn bằng mô hình ML và định vị *human-in-the-loop* (không tự động kết tội).
 
 ---
 
 ## 4. Quy tắc GitHub & Google Drive
 
-* **GitHub chỉ chứa code, tài liệu `.md`, `results/*.csv`, `figures/*.png`.**
+* **GitHub chứa code, tài liệu `.md`, báo cáo cuối kỳ (`docs/BAO_CAO_CUOI_KY_AI_SCREEN.{docx,pdf}`), `docs/sequence_diagram.jpg`, `results/*.csv`, `figures/*.{png,drawio}` và `.streamlit/config.toml`.**
 * **TUYỆT ĐỐI KHÔNG commit** file trong `data/`, `*.npy`, `*.npz`, `models/*.joblib`, `.env`, hoặc secrets (đã chặn trong `.gitignore`). Chia sẻ các file nặng qua **Google Drive chung** theo đúng 4 đợt bàn giao.
 * **Không bịa số liệu báo cáo:** mọi con số ở Chương 4 phải lấy nguyên gốc từ `results/summary_all_metrics.csv`.
 

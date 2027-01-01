@@ -660,7 +660,7 @@ button[kind="primary"]:hover {{
     color: #64748B;
     line-height: 1.4;
 }}
-/* Cho nut Browse mac dinh phu kin vung dropzone (an opactity=0) de bam vao bat ky dau cung mo hop chon tep */
+/* Cho nut Browse mac dinh phu kin vung dropzone (an opacity=0) de bam vao bat ky dau cung mo hop chon tep */
 .st-key-input_dropzone [data-testid="stFileUploaderDropzone"] button {{
     position: absolute !important;
     inset: 0 !important;
@@ -1254,9 +1254,9 @@ STAT_READABLE = {
 }
 
 CLUSTER_NAMES = {
-    0: "Cụm C1 (Thiên về AI)",
-    1: "Cụm C2 (Tự nhiên)",
-    2: "Cụm C3 (Trung tính)",
+    0: "Cụm 0 (Thiên về AI)",
+    1: "Cụm 1 (Tự nhiên)",
+    2: "Cụm 2 (Trung tính)",
 }
 
 FEATURE_NAMES_137 = (
@@ -1360,6 +1360,9 @@ def parse_docx_bytes(file_bytes):
 
 def parse_pdf_bytes(file_bytes):
     doc = pymupdf.open(stream=file_bytes, filetype="pdf")
+    if doc.needs_pass:
+        doc.close()
+        raise ValueError("Tệp PDF được bảo vệ bằng mật khẩu.")
     page_texts, valid_images, skipped_small = [], [], 0
     seen_xrefs, seen_hashes = set(), set()
     try:
@@ -1439,7 +1442,12 @@ def extract_multimodal_features(
         if embs is None:
             embs = extract_image_embeddings(valid_images, backbone, img_preprocess)
         mean_vec = embs.mean(axis=0)
-        std_vec = embs.std(axis=0)
+        # Voi 1 anh duy nhat, dien std trung binh tap train (giong score_individual_images)
+        # de tranh lech phan phoi voi mo hinh PCA huan luyen tren 5-8 anh/bai
+        if len(embs) == 1:
+            std_vec = preprocessors["image_pca"].mean_[1280:].astype(np.float32)
+        else:
+            std_vec = embs.std(axis=0)
         pooled = np.concatenate([mean_vec, std_vec]).reshape(1, -1).astype(np.float32)
         X_img_pca = preprocessors["image_pca"].transform(pooled).astype(np.float32)
         X_image = np.hstack([X_img_pca, np.array([[1.0]], dtype=np.float32)]).astype(np.float32)
@@ -1592,6 +1600,11 @@ def extract_rf_detail(extra_models, X_scaled, has_image, image_only=False, X_img
     win_ratio = vote_counts[pred_cls] / max(n_trees, 1)
     stability = "Ổn định" if win_ratio >= 0.55 else ("Khá ổn định" if win_ratio >= 0.42 else "Phân tán")
 
+    rf2_pred = extra_models["rf_task2"].predict(X_scaled)[0].astype(int)
+    if has_image == 0:
+        rf2_pred[config.TASK2_LABELS.index("Co_anh_AI")] = 0
+    rf2_flags = dict(zip(config.TASK2_LABELS, rf2_pred.tolist()))
+
     return {
         "n_trees": n_trees,
         "vote_counts": vote_counts,
@@ -1602,6 +1615,7 @@ def extract_rf_detail(extra_models, X_scaled, has_image, image_only=False, X_img
         "pct_ai_text": pct_txt,
         "pct_ai_image": pct_img,
         "pct_ai_overall": pct_all,
+        "task2_flags": rf2_flags,
         "stability": stability,
     }
 
@@ -1856,13 +1870,24 @@ def run_full_analysis(
         )
     else:
         X_img_batch = build_image_only_scaled_matrix(embs, preprocessors)
-        X_scaled = X_img_batch.mean(axis=0, keepdims=True).astype(np.float32)
+        if len(embs) >= 2:
+            # Giu nguyen phuong sai [mean, std] thuc giua cac anh khi tai len nhieu anh
+            pca = preprocessors["image_pca"]
+            scaler = preprocessors["final_scaler"]
+            pooled = np.concatenate([embs.mean(axis=0), embs.std(axis=0)]).reshape(1, -1).astype(np.float32)
+            X_img_pca = pca.transform(pooled).astype(np.float32)
+            X_img = np.hstack([X_img_pca, np.ones((1, 1), dtype=np.float32)])
+            X_raw = np.hstack([np.zeros((1, 72), dtype=np.float32), X_img])
+            X_scaled = scaler.transform(X_raw).astype(np.float32)
+            X_scaled[:, :72] = 0.0
+        else:
+            X_scaled = X_img_batch[:1].astype(np.float32)
         raw_stats = np.zeros(len(TEXT_STAT_NAMES), dtype=np.float32)
         has_image = 1
         clean_text = ""
         image_only = True
         img_pct = float(np.mean([s["pct_ai"] for s in per_img_scores]))
-        img_lvl = 0 if img_pct < 35.0 else (1 if img_pct <= 60.0 else 2)
+        img_lvl = 0 if img_pct < 20.0 else (1 if img_pct <= 60.0 else 2)
         co_anh_ai = int(any(s["pct_ai"] >= 50.0 for s in per_img_scores) or img_pct >= 50.0)
         primary = {
             "pct_ai_text": None,
@@ -1939,28 +1964,6 @@ def render_document_html(para_items, show_highlight=True):
                 )
         p_html.append("<p>" + " ".join(parts) + "</p>")
     return "<div class='doc-scroll'>" + "".join(p_html) + "</div>"
-
-
-# Giu cac ham tuong thich bo kiem thu tu dong
-def build_highlighted_html(raw_text, mean_sent_len):
-    para_items, _, n_low, n_mix, n_ai = analyze_sentences_structured(raw_text, mean_sent_len)
-    return render_document_html(para_items, True), n_low + n_mix + n_ai, n_mix, n_ai
-
-
-def build_suspicion_reasons(clean_text, raw_stats, result, has_image, n_images, skipped_small, n_mid, n_high):
-    stat_map = dict(zip(TEXT_STAT_NAMES, raw_stats.tolist()))
-    return [
-        f"Mật độ cụm từ nối: {stat_map['ai_connector_density']:.3f}.",
-        f"Độ biến thiên độ dài câu (Burstiness): {stat_map['burstiness']:.1f}, CV: {stat_map['cv_sentence_len']:.2f}.",
-        f"Câu đánh dấu nghi vấn: {n_high} cao, {n_mid} trộn lẫn.",
-    ]
-
-
-def generate_oral_questions(result, has_image):
-    return [
-        "Giải thích luận điểm chính bằng lời của bạn ở các đoạn được đánh dấu.",
-        "Trình bày nguồn gốc các hình minh họa sử dụng trong tài liệu.",
-    ]
 
 
 # ==============================================================================
@@ -2058,16 +2061,17 @@ def plot_random_forest_bars(rf_detail, show_importance=False):
         return fig
 
     n_t = max(rf_detail["n_trees"], 1)
+    probas = rf_detail["proba"]
+    win_cls = rf_detail["pred_cls"]
     rows = [
-        (f"Thấp: {rf_detail['vote_counts'][0]} cây ({rf_detail['vote_counts'][0]/n_t*100:.1f}%)", rf_detail["vote_counts"][0], 0),
-        (f"Trung bình: {rf_detail['vote_counts'][1]} cây ({rf_detail['vote_counts'][1]/n_t*100:.1f}%)", rf_detail["vote_counts"][1], 1),
-        (f"Cao: {rf_detail['vote_counts'][2]} cây ({rf_detail['vote_counts'][2]/n_t*100:.1f}%)", rf_detail["vote_counts"][2], 2),
+        (f"Thấp: {rf_detail['vote_counts'][0]} cây (TB {probas[0]*100:.1f}%)", rf_detail["vote_counts"][0], 0),
+        (f"Trung bình: {rf_detail['vote_counts'][1]} cây (TB {probas[1]*100:.1f}%)", rf_detail["vote_counts"][1], 1),
+        (f"Cao: {rf_detail['vote_counts'][2]} cây (TB {probas[2]*100:.1f}%)", rf_detail["vote_counts"][2], 2),
     ]
     labels = [r[0] for r in rows]
     counts = [r[1] for r in rows]
-    order = np.argsort(counts)
-    palette_by_rank = {int(order[0]): "#CBD5E1", int(order[1]): "#60A5FA", int(order[2]): "#2563EB"}
-    colors = [palette_by_rank[i] for i in range(3)]
+    # To xanh dam dung lop thang theo Soft Voting (trung binh xac suat 200 cay)
+    colors = ["#2563EB" if i == win_cls else ("#60A5FA" if counts[i] == max(counts) else "#CBD5E1") for i in range(3)]
 
     fig, ax = plt.subplots(figsize=(11.2, 4.1), dpi=150)
     fig.patch.set_facecolor("#FFFFFF")
@@ -2075,10 +2079,11 @@ def plot_random_forest_bars(rf_detail, show_importance=False):
     style_ax(ax)
     ax.grid(axis="y", visible=False)
     ax.set_xlim(0, n_t)
-    ax.set_xticks([0, 50, 100, 150, n_t])
-    ax.set_xticklabels(["0", "50", "100", "150", f"{n_t} cây"])
+    ticks = sorted(set(np.linspace(0, n_t, 5, dtype=int).tolist()))
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{t} cây" if t == n_t else str(t) for t in ticks])
     ax.tick_params(axis="y", colors="#1F2328", labelsize=10.8)
-    ax.set_title(f"Phân bổ phiếu bầu từ {n_t} cây quyết định", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.set_title(f"Phân bổ phiếu bầu & xác suất trung bình (Soft Voting) từ {n_t} cây quyết định", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
     fig.tight_layout()
     return fig
 
@@ -2208,7 +2213,7 @@ def plot_kmeans_scatter(kmeans_pipe, km_detail, ref_data):
             facecolor="#EFF6FF", edgecolor=c_colors[cid], linewidths=2.0, zorder=5,
         )
         ax.scatter([centers[cid, 0]], [centers[cid, 1]], s=52, marker="+", color="#1F2328", linewidths=1.5, zorder=6)
-        ax.text(centers[cid, 0] + 0.16, centers[cid, 1] + 0.16, f"C{cid + 1}", fontsize=10.5, fontweight="bold", color="#1F2328", zorder=6)
+        ax.text(centers[cid, 0] + 0.16, centers[cid, 1] + 0.16, f"Cụm {cid}", fontsize=10.2, fontweight="bold", color="#1F2328", zorder=6)
 
     ax.plot(
         [z_new[0], centers[c_win, 0]], [z_new[1], centers[c_win, 1]],
@@ -2217,7 +2222,7 @@ def plot_kmeans_scatter(kmeans_pipe, km_detail, ref_data):
     mid_x = (z_new[0] + centers[c_win, 0]) / 2.0
     mid_y = (z_new[1] + centers[c_win, 1]) / 2.0
     ax.text(
-        mid_x, mid_y, f"d = {km_detail['dists'][c_win]:.2f}",
+        mid_x, mid_y, f"d_3D = {km_detail['dists'][c_win]:.2f}",
         fontsize=9.6, fontweight="bold", color="#0969DA",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#BFDBFE", lw=0.9),
         zorder=7,
@@ -2225,11 +2230,12 @@ def plot_kmeans_scatter(kmeans_pipe, km_detail, ref_data):
 
     ax.scatter(
         [z_new[0]], [z_new[1]], s=340, marker="*", color="#1E3A8A",
-        edgecolors="#FFFFFF", linewidths=1.3, zorder=7, label=f"Mẫu mới (Gán vào C{c_win + 1})",
+        edgecolors="#FFFFFF", linewidths=1.3, zorder=7, label=f"Mẫu mới (Gán vào Cụm {c_win})",
     )
+    ax.set_aspect("equal", adjustable="datalim")
     ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=10.2, color="#656D76")
     ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=10.2, color="#656D76")
-    ax.set_title("Vị trí mẫu mới so với 3 tâm cụm K-Means++", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.set_title("Vị trí mẫu mới so với 3 tâm cụm K-Means++ (chiếu 2D từ PCA(3))", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
     ax.legend(loc="upper right", fontsize=9.3, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
     fig.tight_layout()
     return fig
@@ -2248,11 +2254,11 @@ def plot_dbscan_scatter(db_detail):
     fig.patch.set_facecolor("#FFFFFF")
     style_ax(ax)
 
-    ax.scatter(z_tr[out_eps, 0], z_tr[out_eps, 1], s=24, alpha=0.38, color="#94A3B8", label="Điểm mật độ ngoài ε", edgecolors="none")
+    ax.scatter(z_tr[out_eps, 0], z_tr[out_eps, 1], s=24, alpha=0.38, color="#94A3B8", label="Ngoài ε trong PCA(3) (điểm trong vòng lệch PC3)", edgecolors="none")
     if in_eps.any():
         ax.scatter(
             z_tr[in_eps, 0], z_tr[in_eps, 1], s=44, alpha=0.88, color="#2563EB",
-            label=f"Lân cận trong bán kính ε (n = {db_detail['n_neighbors_eps']})",
+            label=f"Lân cận trong ε (3D, n = {db_detail['n_neighbors_eps']})",
             edgecolors="#FFFFFF", linewidths=0.4, zorder=4,
         )
 
@@ -2261,7 +2267,7 @@ def plot_dbscan_scatter(db_detail):
         (z_new[0], z_new[1]), radius=eps,
         facecolor=ring_c, alpha=0.09, edgecolor=ring_c,
         linestyle="--", linewidth=2.0, zorder=3,
-        label=f"Vòng tròn bán kính ε = {eps:.1f}",
+        label=f"Hình chiếu vòng tròn ε = {eps:.1f}",
     )
     ax.add_patch(circ)
     ax.scatter(
@@ -2273,7 +2279,7 @@ def plot_dbscan_scatter(db_detail):
     ax.set_aspect("equal", adjustable="datalim")
     ax.set_xlabel("Thành phần chính 1 (PC1)", fontsize=10.2, color="#656D76")
     ax.set_ylabel("Thành phần chính 2 (PC2)", fontsize=10.2, color="#656D76")
-    ax.set_title("Biểu đồ mật độ DBSCAN và vòng tròn bán kính ε quanh mẫu mới", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
+    ax.set_title("Biểu đồ mật độ DBSCAN (chiếu 2D PC1-PC2 từ không gian PCA(3))", fontsize=12, fontweight="bold", color="#1F2328", loc="left", pad=12)
     ax.legend(loc="upper right", fontsize=9.3, frameon=True, facecolor="#FFFFFF", edgecolor="#D0D7DE")
     fig.tight_layout()
     return fig
@@ -2282,12 +2288,34 @@ def plot_dbscan_scatter(db_detail):
 # ==============================================================================
 # 5. Cac ham tro giup giao dien & render Header dung chung, Tab 1, Tab 2
 # ==============================================================================
-def derive_submission_style(prim, six):
+def derive_submission_style(prim, six, image_only=False):
     if six["dbscan"]["is_outlier"]:
-        return ("Bất thường", "pill-red", "Cách diễn đạt và cấu trúc khác biệt rõ rệt so với nhóm bài chuẩn.")
+        note = (
+            "Đặc trưng hình ảnh khác biệt rõ rệt so với nhóm bài chuẩn."
+            if image_only
+            else "Cách diễn đạt và cấu trúc khác biệt rõ rệt so với nhóm bài chuẩn."
+        )
+        return ("Bất thường", "pill-red", note)
     if prim["cluster_id"] == 1:
-        return ("Tự làm", "pill-green", "Nhịp điệu câu linh hoạt, tự nhiên.")
-    return ("Hỗn hợp", "pill-amber", "Có đan xen cấu trúc câu đều và cụm từ nối khuôn mẫu.")
+        note = (
+            "Đặc trưng hình ảnh gần nhóm bài tự nhiên."
+            if image_only
+            else "Nhịp điệu câu linh hoạt, tự nhiên."
+        )
+        return ("Tự làm", "pill-green", note)
+    if prim["cluster_id"] == 0:
+        note = (
+            "Đặc trưng hình ảnh gần cụm bài có tỷ lệ nội dung AI cao."
+            if image_only
+            else "Cấu trúc câu đều và mật độ cụm từ nối gần cụm thiên về AI."
+        )
+        return ("Thiên về AI", "pill-red", note)
+    note = (
+        "Đặc trưng hình ảnh nằm trong vùng trung tính pha trộn."
+        if image_only
+        else "Có đan xen cấu trúc câu đều và cụm từ nối khuôn mẫu."
+    )
+    return ("Hỗn hợp", "pill-amber", note)
 
 
 def stat_card_assessments(stats):
@@ -2348,7 +2376,7 @@ def render_sidebar():
             ("dt", "Decision Tree", "Cây quyết định"),
             ("rf", "Random Forest", "Rừng ngẫu nhiên"),
             ("ridge", "Ridge Regression", "Hồi quy tuyến tính"),
-            ("svm", "SVM", "Mạng vector hỗ trợ"),
+            ("svm", "SVM", "Máy vector hỗ trợ"),
             ("kmeans", "K-Means++", "Phân cụm tâm"),
             ("dbscan", "DBSCAN", "Phân cụm mật độ"),
         ]
@@ -2485,7 +2513,11 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                         if (!ta) return;
                         const txt = ta.value.trim();
                         const words = txt ? txt.split(/\\s+/).length : 0;
-                        const sents = txt ? txt.split(/[.!?…\\n]+/).filter(s => s.trim().length > 0).length : 0;
+                        const cleaned = txt
+                            .replace(/\\.\\.\\./g, '<ELL>')
+                            .replace(/(\\d)\\.(\\d)/g, '$1<DOT>$2')
+                            .replace(/\\b(TP|ThS|TS|PGS|GS|Mr|Mrs|Ms|Dr|St|No|v\\.v|etc)\\./gi, '$1<DOT>');
+                        const sents = cleaned ? cleaned.split(/(?<=[.!?…])\\s+|\\n+/).filter(s => s.trim().length > 0).length : 0;
                         if (boxCnt) boxCnt.textContent = words + ' từ • ' + sents + ' câu';
                         if (footCnt) footCnt.textContent = words + ' từ';
                     }}
@@ -2506,22 +2538,31 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                 img_files = [f for f in (uploaded_files or []) if f.name.lower().endswith(IMAGE_EXTS)]
 
                 raw_text, valid_images, image_names, skipped_small, source_name = "", [], [], 0, ""
+                parse_err = None
                 if doc_files:
+                    if len(doc_files) > 1:
+                        st.info(f"Đang phân tích tệp tài liệu đầu tiên ({doc_files[0].name}); các tệp tài liệu còn lại không gộp chung.")
                     df = doc_files[0]
                     source_name = df.name
                     fb = df.getvalue()
                     lname = df.name.lower()
-                    if lname.endswith(".docx"):
-                        raw_text, doc_imgs, doc_sk = parse_docx_bytes(fb)
-                    elif lname.endswith(".pdf"):
-                        raw_text, doc_imgs, doc_sk = parse_pdf_bytes(fb)
-                    else:
-                        raw_text, doc_imgs, doc_sk = parse_txt_bytes(fb), [], 0
+                    try:
+                        if lname.endswith(".docx"):
+                            raw_text, doc_imgs, doc_sk = parse_docx_bytes(fb)
+                        elif lname.endswith(".pdf"):
+                            raw_text, doc_imgs, doc_sk = parse_pdf_bytes(fb)
+                        else:
+                            raw_text, doc_imgs, doc_sk = parse_txt_bytes(fb), [], 0
+                    except Exception as exc:
+                        parse_err = f"Không đọc được tệp {df.name}: {exc}"
+                        raw_text, doc_imgs, doc_sk = "", [], 0
                     valid_images = list(doc_imgs)
                     image_names = [f"Ảnh {i + 1}" for i in range(len(doc_imgs))]
                     skipped_small = doc_sk
-                    if img_files:
-                        ex_im, ex_nm, sm_nm, _ = parse_uploaded_images(img_files)
+                    if img_files and not parse_err:
+                        ex_im, ex_nm, sm_nm, bad_nm = parse_uploaded_images(img_files)
+                        if bad_nm:
+                            st.warning("Không đọc được tệp ảnh: " + ", ".join(bad_nm[:3]))
                         valid_images.extend(ex_im)
                         image_names.extend(ex_nm)
                         skipped_small += len(sm_nm)
@@ -2539,7 +2580,9 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                     raw_text = pasted.strip()
                     source_name = "Văn bản nhập trực tiếp"
 
-                if not raw_text.strip() and not valid_images:
+                if parse_err:
+                    st.error(parse_err)
+                elif not raw_text.strip() and not valid_images:
                     st.warning("Vui lòng dán văn bản hoặc tải tệp hợp lệ trước khi bấm Phân tích.")
                 else:
                     with st.spinner("Đang phân tích nội dung..."):
@@ -2581,7 +2624,7 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                     unsafe_allow_html=True,
                 )
 
-                # 2. Cong tac Highlight + 3. Khung van ban cuon doc noi bo (380px)
+                # 2. Cong tac Highlight + 3. Khung van ban cuon doc noi bo (460px)
                 show_hl = st.toggle("Highlight câu nghi vấn", value=True, key="toggle_highlight")
                 st.markdown(
                     render_document_html(analysis["sentences_info"], show_highlight=show_hl),
@@ -2605,7 +2648,7 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                     unsafe_allow_html=True,
                 )
 
-                # 5. Chi tiet phan tich tung cau + bo loc nhanh + bang cuon 280px
+                # 5. Chi tiet phan tich tung cau + bo loc nhanh + bang cuon 340px
                 st.markdown("<div class='gh-kicker'>CHI TIẾT PHÂN TÍCH TỪNG CÂU</div>", unsafe_allow_html=True)
                 sent_filter = st.segmented_control(
                     "Lọc câu",
@@ -2716,6 +2759,8 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                                     "</div>",
                                     unsafe_allow_html=True,
                                 )
+                if len(analysis["valid_images"]) > len(shown):
+                    st.caption(f"Đang hiển thị {len(shown)} / {len(analysis['valid_images'])} ảnh hợp lệ đầu tiên.")
 
     # ---------------- COT PHAI (~30% CHO PHAN TICH / ~34% KET QUA) ----------------
     with col_r:
@@ -2764,7 +2809,7 @@ def render_tab1(preprocessors, best_models, extra_models, backbone, img_preproce
                 if not trait_chips:
                     trait_chips.append("<span class='pill pill-green'>Tự viết gốc</span>")
 
-                style_lbl, style_cls, style_note = derive_submission_style(prim, six)
+                style_lbl, style_cls, style_note = derive_submission_style(prim, six, image_only=analysis["image_only"])
 
                 st.markdown(
                     "<div class='result-panel-top'>"
@@ -2849,7 +2894,7 @@ def render_tab2_overview(analysis):
 
     overall = prim["pct_ai_overall"]
     lvl_txt, _, lvl_cls = ALERT_META[prim["alert_level"]]
-    style_lbl, style_cls, _ = derive_submission_style(prim, six)
+    style_lbl, style_cls, _ = derive_submission_style(prim, six, image_only=analysis["image_only"])
     sv_sc = sv_d["scores"][sv_d["pred_cls"]]
     km_cid = km_d["cluster_id"]
     db_txt = "Ngoại lai (-1)" if db_d["is_outlier"] else f"Bình thường (Cụm {db_d['label']})"
@@ -2894,7 +2939,7 @@ def render_tab2_overview(analysis):
         "<div class='pipe-hdr'><span class='step-badge'>BƯỚC 4</span><span class='pipe-title'>Nhánh Không giám sát</span></div>"
         "<div class='pipe-grid2'>"
         f"<div>· K-Means++ &rarr; <strong>{CLUSTER_NAMES[km_cid]}</strong> (d = {km_d['dists'][km_cid]:.2f})</div>"
-        f"<div>· DBSCAN &rarr; <strong>{db_txt}</strong> ({db_d['n_neighbors_eps']} lân cận / MinPts = {db_d['min_pts']})</div>"
+        f"<div>· DBSCAN &rarr; <strong>{db_txt}</strong> (d_lõi = {db_d['nearest_core_dist']:.2f} vs ε = {db_d['eps']:.1f}, {db_d['n_neighbors_eps']} lân cận)</div>"
         "</div></div>"
         "<div class='pipe-arrow-v'>&darr;</div>"
         # BUOC 5
@@ -2966,15 +3011,29 @@ def render_tab2_algorithm(mode, analysis, best_models, ref_data):
         st.markdown("<div class='t2-heading'>RANDOM FOREST</div><div class='t2-sub'>Chi tiết quá trình suy luận trên dữ liệu mới</div>", unsafe_allow_html=True)
 
         st.markdown("<div class='t2-sec-title'>1. Quy trình xử lý</div>", unsafe_allow_html=True)
-        render_hflow(["Nhận vector đặc trưng", f"Chạy qua {rf_d['n_trees']} cây", "Bỏ phiếu đa số", "Xuất kết quả"])
+        render_hflow(["Nhận vector đặc trưng", f"Chạy qua {rf_d['n_trees']} cây", "Soft Voting (TB xác suất)", "Xuất kết quả"])
 
         st.markdown("<div class='t2-sec-title'>2. Số liệu trên mẫu mới</div>", unsafe_allow_html=True)
         render_kpi4([
-            ("Nhãn dự đoán", cls_names[rf_d["pred_cls"]], "Theo số phiếu cao nhất"),
-            ("Tỷ lệ AI", f"{rf_d['pct_ai_overall']:.1f}%", "Rừng cây hồi quy"),
-            (f"Số phiếu {cls_names[rf_d['pred_cls']].lower()}", f"{win_v} / {rf_d['n_trees']} cây", f"Chiếm {win_v/rf_d['n_trees']*100:.1f}% tổng số cây"),
+            ("Nhãn dự đoán", cls_names[rf_d["pred_cls"]], f"Soft Voting ({rf_d['proba'][rf_d['pred_cls']]*100:.1f}%)"),
+            ("Tỷ lệ AI", f"{rf_d['pct_ai_overall']:.1f}%", "Rừng cây hồi quy (Task 1)"),
+            (f"Phiếu cứng {cls_names[rf_d['pred_cls']].lower()}", f"{win_v} / {rf_d['n_trees']} cây", f"Chiếm {win_v/rf_d['n_trees']*100:.1f}% số cây"),
             ("Độ tin cậy", rf_d["stability"], "Theo mức đồng thuận cây"),
         ])
+        rf2_chips = [
+            f"<span class='pill {USER_TRAIT_MAP[k][1]}'>{USER_TRAIT_MAP[k][0]}</span>"
+            for k in config.TASK2_LABELS
+            if rf_d.get("task2_flags", {}).get(k) == 1
+        ]
+        if not rf2_chips:
+            rf2_chips = ["<span class='pill pill-green'>Tự viết gốc</span>"]
+        st.markdown(
+            "<div class='gh-card' style='margin-top:0.65rem;padding:0.75rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.6rem;'>"
+            "<span style='font-size:0.88rem;color:#656D76;font-weight:600;'>Đối chứng RF Task 2 (ClassifierChain 200 cây):</span>"
+            + "".join(rf2_chips)
+            + "</div>",
+            unsafe_allow_html=True,
+        )
 
         st.markdown(f"<div class='t2-sec-title'>3. Đường đi suy luận thực tế (trích 3 / {rf_d['n_trees']} cây đại diện)</div>", unsafe_allow_html=True)
         tree_cards = []
@@ -3099,11 +3158,11 @@ def render_tab2_algorithm(mode, analysis, best_models, ref_data):
         st.markdown("<div class='t2-heading'>K-MEANS++</div><div class='t2-sub'>Chi tiết quá trình suy luận trên dữ liệu mới</div>", unsafe_allow_html=True)
 
         st.markdown("<div class='t2-sec-title'>1. Quy trình xử lý</div>", unsafe_allow_html=True)
-        render_hflow(["Nhận vector x (PCA 3D)", "Dùng 3 tâm cụm K++ đã lưu", "Tính khoảng cách Euclid", f"Gán vào cụm C{c_win + 1}"])
+        render_hflow(["Nhận vector x (PCA 3D)", "Dùng 3 tâm cụm K++ đã lưu", "Tính khoảng cách Euclid", f"Gán vào Cụm {c_win}"])
 
         st.markdown("<div class='t2-sec-title'>2. Số liệu trên mẫu mới</div>", unsafe_allow_html=True)
         render_kpi4([
-            ("Nhãn cụm", CLUSTER_NAMES[c_win], f"Tâm gần nhất C{c_win + 1}"),
+            ("Nhãn cụm", CLUSTER_NAMES[c_win], f"Tâm gần nhất: Cụm {c_win}"),
             ("Khoảng cách min", f"{km_d['dists'][c_win]:.2f}", "Trong không gian PCA(3)"),
             ("Tổng số cụm", "K = 3", "Khởi tạo K-Means++"),
             ("Khoảng cách kế tiếp", f"{sorted(km_d['dists'])[1]:.2f}", "Tâm gần thứ hai"),
@@ -3117,7 +3176,7 @@ def render_tab2_algorithm(mode, analysis, best_models, ref_data):
             k_rows.append(
                 "<tr>"
                 f"<td><strong>Tâm {CLUSTER_NAMES[cid]}</strong></td>"
-                f"<td style='font-variant-numeric:tabular-nums;'>d(x, C{cid + 1}) = <strong>{km_d['dists'][cid]:.2f}</strong></td>"
+                f"<td style='font-variant-numeric:tabular-nums;'>d(x, Cụm {cid}) = <strong>{km_d['dists'][cid]:.2f}</strong></td>"
                 f"<td>{st_cell}</td>"
                 "</tr>"
             )
@@ -3140,13 +3199,13 @@ def render_tab2_algorithm(mode, analysis, best_models, ref_data):
         st.markdown("<div class='t2-heading'>DBSCAN</div><div class='t2-sub'>Chi tiết quá trình suy luận trên dữ liệu mới</div>", unsafe_allow_html=True)
 
         st.markdown("<div class='t2-sec-title'>1. Quy trình xử lý</div>", unsafe_allow_html=True)
-        render_hflow(["Chiếu PCA 3 chiều", f"Quét bán kính ε = {db_d['eps']:.1f}", f"So lân cận với MinPts = {db_d['min_pts']}", f"Kết luận: {st_lbl}"])
+        render_hflow(["Chiếu PCA 3 chiều", f"Tìm điểm lõi gần nhất (861 lõi)", f"So khoảng cách lõi d ≤ ε ({db_d['eps']:.1f})", f"Kết luận: {st_lbl}"])
 
         st.markdown("<div class='t2-sec-title'>2. Số liệu trên mẫu mới</div>", unsafe_allow_html=True)
         render_kpi4([
             ("Trạng thái mật độ", st_lbl, f"Nhãn DBSCAN: {db_d['label']}"),
-            ("Lân cận trong ε", f"{db_d['n_neighbors_eps']} điểm", f"Ngưỡng MinPts = {db_d['min_pts']}"),
-            ("Khoảng cách lõi min", f"{db_d['nearest_core_dist']:.2f}", f"Bán kính ε = {db_d['eps']:.2f}"),
+            ("Khoảng cách lõi min", f"{db_d['nearest_core_dist']:.2f}", f"Ngưỡng bán kính ε = {db_d['eps']:.2f}"),
+            ("Lân cận trong ε (3D)", f"{db_d['n_neighbors_eps']} điểm", f"Ngưỡng train MinPts = {db_d['min_pts']}"),
             ("Điểm nền lớp học", f"{len(db_d['z3_train'])} mẫu", "Tập huấn luyện chuẩn"),
         ])
 

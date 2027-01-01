@@ -12,7 +12,7 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 
 | Thành viên | 2 thuật toán chính | File code phụ trách |
 | :--- | :--- | :--- |
-| **TV1** *(Nhóm trưởng)* | **Decision Tree** (`entropy` vs. `gini`) & **Random Forest** (Cls & Reg) | `02a_text_features.ipynb`, `03_1_decision_tree.ipynb`, `03_2_random_forest.ipynb`, `app.py` |
+| **TV1** *(Nhóm trưởng)* | **Decision Tree** (`entropy` vs. `gini`) & **Random Forest** (Cls & Reg) | `src/text_utils.py`, `02a_text_features.ipynb`, `03_1_decision_tree.ipynb`, `03_2_random_forest.ipynb`, `app.py` |
 | **TV2** | **K-Means++** *(vs. `init='random'`)* & **DBSCAN** | `02b_image_features.ipynb`, `03_3_kmeans_plus_plus.ipynb`, `03_4_dbscan.ipynb` |
 | **TV3** | **Ridge Regression** & **SVM** (`LinearSVC` / `SVC`) *(+ Baseline `Dummy*`)* | `01_prepare_data.ipynb`, `02c_fuse_features.ipynb`, `03_5_ridge_regression.ipynb`, `03_6_svm.ipynb`, `04_evaluation_summary.ipynb` |
 
@@ -33,16 +33,16 @@ Chi tiết thiết kế đầy đủ xem tại [docs/project_specification.md](d
 | Thư mục / File | Nhiệm vụ | Lưu ở đâu |
 | :--- | :--- | :--- |
 | `data/raw/text/` | Chứa dataset văn bản tiếng Việt Người vs. AI (`vi_human_ai_clean.csv` — `trieunh/vietnamese.human.ai.news.sets`, Apache 2.0) do TV1 chuẩn bị (`#1`). | Google Drive |
-| `data/raw/images/` | Chứa **1.500–2.000 ảnh** AI vs. Human (`human/`, `ai/`, `images_manifest.csv`) do TV2 chuẩn bị (`#2`). | Google Drive |
+| `data/raw/images/` | Chứa **2.000 ảnh** cân bằng (`920` ảnh tự nhiên + `80` ảnh sơ đồ/biểu đồ học thuật + `1.000` ảnh AI từ 6 bộ sinh; `human/`, `ai/`, `images_manifest.csv`) do TV2 chuẩn bị (`#2`). | Google Drive |
 | `data/cache/` | Cache embedding **MobileNetV2** từng ảnh gốc (`img_emb_*.npy`, `img_index_*.csv`) do TV2 tạo (`#5`) để không phải chạy lại. | Google Drive |
 | `data/processed/` | Dữ liệu sau chia & trộn (`reports_*.csv`), đặc trưng từng nhánh (`text_features_*.npz`, `image_features_*.npz`) và vector hợp nhất (`features_*.npz`). | Google Drive |
-| `models/` | Lưu 5 file preprocessor, model ứng viên (`cand_tv1_*.joblib`), `best_task4.joblib` (TV2) và `best_task1..3.joblib` (TV3) để `app.py` nạp chạy tức thì. | Google Drive |
-| `docs/` | Tập trung tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu, hướng dẫn demo) và báo cáo cuối kỳ (`BAO_CAO_CUOI_KY_AI_SCREEN.docx`, `.pdf`). | GitHub |
+| `models/` | Lưu **14 tệp `.joblib`**: 5 file preprocessor, 4 mô hình ứng viên RF/DT (`cand_tv1_*.joblib`), `best_task4.joblib` và `dbscan_detector.joblib` (TV2), `best_task1..3.joblib` (TV3) để `app.py` nạp chạy đủ 6 thuật toán. | Google Drive |
+| `docs/` | Tập trung tài liệu `.md` (đặc tả, cài đặt, hợp đồng dữ liệu, hướng dẫn demo), sơ đồ `sequence_diagram.jpg` và báo cáo cuối kỳ (`BAO_CAO_CUOI_KY_AI_SCREEN.docx`, `.pdf`). | GitHub |
 | `notebooks/` | 11 notebook tách riêng (`01`, `02a/b/c`, **`03_1..03_6` mỗi file đúng 1 thuật toán**, và `04_evaluation_summary.ipynb`) để dễ tìm khi bảo vệ & tránh merge conflict. | GitHub |
 | `src/` | Mã Python dùng chung: `config.py` (hằng số `RANDOM_STATE`, `TASK2_LABELS`, đường dẫn) và `text_utils.py` (TV1 thêm ở `#4` để `app.py` dùng chung logic tiếng Việt). | GitHub |
 | `results/` | File CSV kết quả metric chuẩn 9 cột (`decision_tree_metrics.csv`, `random_forest_metrics.csv`, `kmeans_metrics.csv`, `dbscan_metrics.csv`, `ridge_metrics.csv`, `svm_metrics.csv`, `summary_all_metrics.csv`). | GitHub |
 | `figures/` | 19 biểu đồ/ảnh minh họa `.png` và 2 tệp nguồn sơ đồ `.drawio` dùng trong báo cáo Chương 3–4. | GitHub |
-| `.github/` | Cấu hình tự động trên GitHub (chứa mẫu Pull Request template). | GitHub |
+| `.github/` & `.streamlit/` | Mẫu Pull Request template (`.github/`) và cấu hình giao diện sáng (`.streamlit/config.toml`). | GitHub |
 | `app.py` | Ứng dụng web **Streamlit** 2 tab: Tab 1 kiểm tra văn bản, `.docx`/`.pdf`/`.txt` và hình ảnh kèm highlight từng câu; Tab 2 phân tích quy trình tổng hợp 5 bước và đường đi suy luận của cả 6 thuật toán. | GitHub |
 | `requirements.txt` | Danh sách thư viện Python cần cài (PyTorch CPU cài riêng theo lệnh bên dưới). | GitHub |
 | `.gitignore` | Chặn file nặng (`data/`, `*.npy`, `*.npz`, `models/*.joblib`) không bị đẩy nhầm lên GitHub. | GitHub |
@@ -112,7 +112,7 @@ sequenceDiagram
         TV1->>GD: Issue 1 - Tạo Drive chung, up vi_human_ai_clean.csv
         TV1->>GH: Issue 1 - Dán link Drive vào README và SETUP
     and
-        TV2->>GD: Issue 2 - Up 1.500–2.000 ảnh và images_manifest.csv
+        TV2->>GD: Issue 2 - Up 2.000 ảnh và images_manifest.csv
     end
     TV3->>GD: Issue 3 - Tải data thô từ TV1 và TV2
     TV3->>TV3: Issue 3 - Chạy 01_prepare_data.ipynb (chia trước khi trộn)
@@ -143,7 +143,7 @@ sequenceDiagram
         TV1->>GD: Issue 7 - Tải features → chạy 03_1 (DT), 03_2 (RF) → up cand_tv1 joblib
         TV1->>GH: Issue 7 - PR decision_tree_metrics, random_forest_metrics và biểu đồ
     and
-        TV2->>GD: Issue 8 - Tải features → chạy 03_3 (K-Means++), 03_4 (DBSCAN) → up best_task4.joblib
+        TV2->>GD: Issue 8 - Tải features → chạy 03_3 (K-Means++), 03_4 (DBSCAN) → up best_task4.joblib và dbscan_detector.joblib
         TV2->>GH: Issue 8 - PR kmeans_metrics, dbscan_metrics và biểu đồ
     and
         TV3->>GD: Issue 9 - Tải features → chạy 03_5 (Ridge), 03_6 (SVM) và 04 (Baseline, Ablation)
@@ -156,20 +156,20 @@ sequenceDiagram
 
     Note over TV1,GD: M4 — DEMO STREAMLIT (01/01)
     TV1->>GH: git pull lấy code mới nhất
-    TV1->>GD: Issue 10 - Tải 5 preprocessors và 4 best_task1..4.joblib
-    TV1->>TV1: Issue 10 - Code app.py (highlight GPTZero, N/A 0 ảnh) và test file thật
+    TV1->>GD: Issue 10 - Tải đủ 14 tệp .joblib (5 preprocessors, 4 best_task1..4, 5 mô hình bổ sung)
+    TV1->>TV1: Issue 10 - Code app.py (Tab 1 highlight ML, N/A 0 ảnh; Tab 2 phân tích 6 thuật toán) và test file thật
     TV1->>GH: Issue 10 - PR app.py
 
     Note over TV1,GD: BÁO CÁO VÀ ĐÓNG BĂNG (02/01–03/01)
-    par Viết báo cáo song song trên Google Docs
-        TV1->>TV1: Ch.1, 2.2–2.3 DT/RF, 3.1, 4.1, Ch.5
+    par Viết báo cáo song song
+        TV1->>TV1: Ch.1, 2.2–2.3 DT/RF, 3.1, 4.1, 4.6 Demo, Ch.5
     and
-        TV2->>TV2: Issue 11 - 2.1–2.2 ảnh/Cluster, 3.2, 3.3 Chạy tay, 4.3b, 4.4b
+        TV2->>TV2: Issue 11 - 2.1–2.2 ảnh/Cluster, 3.2, 3.3 Chạy tay, 4.3, 4.4.2
     and
-        TV3->>TV3: Issue 12 - 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3a, 4.4a, 4.5, 4.6
+        TV3->>TV3: Issue 12 - 2.2–2.3 Ridge/SVM, 3.4, 4.2, 4.3, 4.4.1, 4.5, 4.7
     end
-    TV1->>GH: Issue 13 - Đóng băng code, test offline, ghép PDF, chuyển Public nếu cần
-    Note over TV1,TV3: Issue 13 - Thẩm định chéo cả nhóm → BÁO CÁO 04/01/2027
+    TV1->>GH: Issue 13 - Đóng băng code, test offline, ghép PDF, chuyển Public
+    Note over TV1,TV3: Issue 13 - Thẩm định chéo (Multi-task & Multimodalities, 6 thuật toán) → BÁO CÁO 04/01/2027
 ```
 
 </details>
@@ -178,6 +178,6 @@ sequenceDiagram
 
 * **Tối 29/12 (M1):** TV1 & TV2 up data thô lên Drive → TV3 chốt `reports_train/val/test.csv`.
 * **Tối 30/12 (M2):** TV1 & TV2 up đặc trưng Text & Image → TV3 chốt `features_train/val/test.npz`.
-* **Tối 31/12 (M3):** TV1 & TV2 xuất `results/*.csv` + TV2 chốt `best_task4.joblib` → TV3 chốt `summary_all_metrics.csv` & `best_task1..3.joblib`.
+* **Tối 31/12 (M3):** TV1 & TV2 xuất `results/*.csv`, TV1 up `cand_tv1_*.joblib`, TV2 chốt `best_task4.joblib` & `dbscan_detector.joblib` → TV3 chốt `summary_all_metrics.csv` & `best_task1..3.joblib`.
 * **Tối 01/01 (M4):** TV1 hoàn thiện & test thật Demo `app.py`.
 * **02/01 – 03/01:** Viết báo cáo, đóng băng code, thẩm định chéo & tập bảo vệ (`#13`).

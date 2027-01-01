@@ -6,7 +6,7 @@
 
 ## 1. Yêu cầu chung trên cả 3 máy
 
-* **Python:** `3.10`, `3.11`, hoặc `3.12` (kiểm tra bằng `python --version`).
+* **Python:** `>= 3.12` (khuyến nghị đúng **`3.12.10`** — bắt buộc vì `numpy==2.5.4` yêu cầu `Python >= 3.12`; kiểm tra bằng `python --version`).
 * **Git** đã cài sẵn trên máy (kiểm tra bằng `git --version`).
 * **Editor khuyên dùng:** VS Code (cài extension **Python** và **Jupyter**) hoặc JupyterLab / Google Colab (tùy chọn cho TV2 chạy MobileNetV2 nhanh hơn).
 * **Tài khoản GitHub** đã accept lời mời **Collaborator** vào repo:
@@ -49,14 +49,14 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 * **Nếu chạy trên laptop:**
 
 ```powershell
-pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow opencv-python jupyter
+pip install numpy==2.5.4 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 matplotlib pillow jupyter
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ```
 
 * **Nếu chạy `02b_image_features.ipynb` trên Google Colab (khuyên dùng — GPU miễn phí, chạy MobileNetV2 nhanh hơn nhiều):** trên máy laptop TV2 chỉ cần cài bộ nhẹ (không cần `torch` / `torchvision`). **Lưu ý bắt buộc trên Colab:** trước khi fit & lưu `models/image_pca.joblib`, chạy `!pip install -q scikit-learn==1.8.0 joblib==1.5.3` để khớp phiên bản với TV1/TV3 (tránh Colab mặc định `1.6.x` gây lỗi khi load ở `app.py`), hoặc chỉ dùng Colab xuất `img_emb_*.npy` rồi fit `PCA(64)` trên laptop `sklearn 1.8.0`.
 
 ```powershell
-pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow jupyter
+pip install numpy==2.5.4 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 matplotlib pillow jupyter
 ```
 
 ### C. TV3 (Chuẩn bị dữ liệu, Fusion, Ridge, SVM & tổng hợp)
@@ -64,7 +64,7 @@ pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow jup
 Không cần cài `torch`, `streamlit`, `python-docx`, `pymupdf`:
 
 ```powershell
-pip install numpy pandas scikit-learn matplotlib seaborn scipy joblib pillow jupyter
+pip install numpy==2.5.4 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 matplotlib pillow jupyter
 ```
 
 ---
@@ -94,8 +94,8 @@ ai_detector_drive/
 ├── data/
 │   ├── raw/
 │   │   ├── text/        # TV1 up vi_human_ai_clean.csv (trieunh/vietnamese.human.ai.news.sets)
-│   │   └── images/      # TV2 up 2.000 ảnh AI vs. Human (+ 80 ảnh sơ đồ/biểu đồ học thuật thật)
-│   ├── cache/           # TV2 up img_emb_train/val/test.npy
+│   │   └── images/      # TV2 up 2.000 ảnh (920 ảnh tự nhiên + 80 ảnh sơ đồ/biểu đồ học thuật + 1.000 ảnh AI)
+│   ├── cache/           # TV2 up img_emb_train/val/test.npy và img_index_train/val/test.csv
 │   └── processed/       # TV3 up reports_*.csv & features_*.npz (+ nhánh Text/Image trung gian)
 └── models/              # 14 tệp .joblib (5 preprocessors + 4 best_task + 5 mô hình bổ sung cho Tab 2)
 ```
@@ -157,6 +157,7 @@ BƯỚC 1 — Đọc toàn bộ bối cảnh & quy tắc trong repo:
 - `docs/project_specification.md`
 - `docs/DATA_CONTRACT.md`
 - `docs/SETUP.md`
+- `docs/RUN_DEMO.md`
 - `src/config.py`
 - Liệt kê các file hiện có trong `notebooks/`, `src/`, `results/`, `figures/`, `models/`, `data/`.
 

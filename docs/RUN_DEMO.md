@@ -4,8 +4,8 @@ Tài liệu này hướng dẫn thành viên trong nhóm (và người đánh gi
 
 ## Yêu cầu phiên bản
 
-- Python `3.12.10` (hoặc `3.11+`, khuyến nghị dùng đúng `3.12.10` để tránh cảnh báo lệch phiên bản `scikit-learn` khi nạp `.joblib`).
-- Thư viện đồng bộ cả nhóm: `numpy==2.5.4`, `pandas==2.2.3`, `scikit-learn==1.8.0`, `joblib==1.5.3`, `streamlit`, `torch` + `torchvision` (bản CPU).
+- Python `>= 3.12` (khuyến nghị đúng **`3.12.10`** — bắt buộc vì `numpy==2.5.4` yêu cầu `Python >= 3.12` và để tránh cảnh báo lệch phiên bản `scikit-learn` khi nạp `.joblib`).
+- Thư viện đồng bộ cả nhóm: `numpy==2.5.4`, `pandas==2.2.3`, `scikit-learn==1.8.0`, `joblib==1.5.3`, `streamlit==1.69.0`, `pymupdf>=2.3`, `torch` + `torchvision` (bản CPU).
 - Không cần GPU. Ứng dụng chạy hoàn toàn trên CPU.
 
 ## Bước 1: Lấy mã nguồn mới nhất từ GitHub
@@ -78,7 +78,11 @@ Tải thêm tệp `features_train.npz` từ thư mục `data/processed/` trên D
 Chạy lệnh sau để xác nhận đủ 14 tệp mô hình và tải sẵn trọng số `MobileNetV2` (~14 MB, chỉ cần có mạng ở lần chạy đầu tiên; những lần sau chạy offline hoàn toàn):
 
 ```powershell
+# Windows (PowerShell)
 .\.venv\Scripts\python.exe -c "from src import config; from torchvision import models; missing=[p.name for p in list(config.PREPROCESSOR_PATHS.values())+list(config.BEST_MODEL_PATHS.values())+list(config.EXTRA_MODEL_PATHS.values()) if not p.is_file()]; print('Thieu file:', missing if missing else 'Khong (du 14/14)'); models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT); print('MobileNetV2 san sang!')"
+
+# macOS / Linux
+./.venv/bin/python -c "from src import config; from torchvision import models; missing=[p.name for p in list(config.PREPROCESSOR_PATHS.values())+list(config.BEST_MODEL_PATHS.values())+list(config.EXTRA_MODEL_PATHS.values()) if not p.is_file()]; print('Thieu file:', missing if missing else 'Khong (du 14/14)'); models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT); print('MobileNetV2 san sang!')"
 ```
 
 Kết quả mong đợi:
@@ -105,21 +109,25 @@ MobileNetV2 san sang!
 Trình duyệt sẽ tự mở tại `http://localhost:8501`. Nếu cổng `8501` đang bận, đổi sang cổng khác:
 
 ```powershell
+# Windows (PowerShell)
 .\.venv\Scripts\streamlit.exe run app.py --server.port 8502
+
+# macOS / Linux
+./.venv/bin/streamlit run app.py --server.port 8502
 ```
 
 ## Cách sử dụng nhanh khi chạy demo
 
 1. **Tab `Kiểm tra nội dung`:**
    - Dán trực tiếp văn bản tiếng Việt, hoặc tải tệp `.docx`, `.pdf`, `.txt`, hoặc tải một hay nhiều ảnh `.png`, `.jpg`, `.jpeg`, `.webp` rồi bấm `Phân tích`.
-   - Có thể bật/tắt công tắc `Highlight câu nghi vấn`, lọc bảng chi tiết từng câu (`Tất cả`, `Nghi vấn AI`, `Trộn lẫn`, `Người viết`), hoặc bấm `Kiểm tra mẫu mới` ở góc trên phải để kiểm tra bài khác.
+   - Có thể bật/tắt công tắc `Highlight câu nghi vấn`, lọc bảng chi tiết từng câu (`Tất cả`, `Nghi vấn AI`, `Trộn lẫn`, `Người viết`), hoặc bấm `Văn bản nhập trực tiếp` / `Tải file mới` ở góc trên phải để xóa kết quả cũ và kiểm tra bài khác.
 2. **Tab `Phân tích 6 thuật toán`:**
-   - Bấm nút `Xem chi tiết 6 thuật toán` ở cuối cột phải Tab 1 (hoặc bấm tab ở giữa thanh trên cùng). Mẫu vừa kiểm tra tự đồng bộ sang Tab 2 không cần nhập lại.
-   - Cột trái có 7 thẻ: `Quy trình tổng hợp` (sơ đồ 5 bước trên dữ liệu mới) và 6 thuật toán riêng lẻ (`Decision Tree`, `Random Forest`, `Ridge Regression`, `SVM`, `K-Means++`, `DBSCAN`), mỗi thuật toán gồm 4 phần và biểu đồ vẽ trực tiếp trên RAM.
+   - Bấm nút `Xem chi tiết 6 thuật toán →` ở cuối cột phải Tab 1 (hoặc bấm tab `Phân tích 6 thuật toán` ở góc trên trái thanh điều hướng). Mẫu vừa kiểm tra tự đồng bộ sang Tab 2 không cần nhập lại.
+   - Thanh Sidebar bật/tắt ở bên trái (chỉ xuất hiện ở Tab 2) gồm 2 nhóm với 7 mục: `CHẾ ĐỘ PHÂN TÍCH` (`Quy trình tổng hợp` 5 bước trên dữ liệu mới) và `CHI TIẾT THUẬT TOÁN` (`Decision Tree`, `Random Forest`, `Ridge Regression`, `SVM`, `K-Means++`, `DBSCAN`), mỗi thuật toán gồm 4 phần và biểu đồ vẽ trực tiếp trên RAM.
 
 ## Xử lý lỗi thường gặp
 
-- **Lỗi `Thiếu tệp mô hình trong models/...`:** Kiểm tra lại Bước 3.1 xem đã tải đủ 14 tệp `.joblib` vào đúng thư mục `models/` chưa (không để lồng trong thư mục con `models/models/`).
+- **Lỗi `Thiếu tệp mô hình trong models/...` hoặc `Thiếu tệp mô hình bổ sung trong models/...`:** Kiểm tra lại Bước 3.1 xem đã tải đủ 14 tệp `.joblib` vào đúng thư mục `models/` chưa (không để lồng trong thư mục con `models/models/`).
 - **Cảnh báo `InconsistentVersionWarning` của `scikit-learn`:** Máy đang dùng phiên bản `scikit-learn` khác `1.8.0`. Cài lại đúng phiên bản bằng `pip install scikit-learn==1.8.0 joblib==1.5.3`.
 - **Lỗi `ModuleNotFoundError: No module named 'torch'`:** Chạy lại lệnh cài PyTorch CPU ở Bước 2 (`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`).
-- **Tải file PDF bị báo không có văn bản:** File PDF đang ở dạng ảnh scan không có lớp chữ. Dùng file `.docx` hoặc `.pdf` xuất trực tiếp từ Word/Google Docs.
+- **Tải file PDF dạng ảnh scan (không có lớp chữ):** Nếu file PDF scan có nhúng ảnh trang kích thước từ `64×64 px` trở lên, ứng dụng sẽ tự động tách ảnh và chạy ở chế độ kiểm tra hình ảnh (`image_only`). Nếu file không có cả văn bản lẫn ảnh hợp lệ, ứng dụng sẽ cảnh báo yêu cầu dán văn bản hoặc tải tệp hợp lệ; nếu file hỏng hoặc đặt mật khẩu bảo vệ, ứng dụng sẽ báo lỗi đọc tệp rõ ràng.

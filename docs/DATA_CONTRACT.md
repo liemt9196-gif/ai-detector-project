@@ -13,11 +13,10 @@ Mọi hằng số (`RANDOM_STATE = 42`, `TASK2_LABELS`, đường dẫn) lấy t
 * **Kiểu dữ liệu mảng đặc trưng:** `float32`; mảng nhãn phân loại: `int64` (hoặc `int32`).
 * **Tránh Data Leakage:** `TfidfVectorizer`, `TruncatedSVD`, `PCA`, `text_stat_scaler`, và `final_scaler` **CHỈ `.fit()` trên tập `train`**, sau đó `.transform()` lên `val` và `test`.
 
----
+### 1.1. Nguồn dữ liệu thô đầu vào (M1)
 
-* **Nguồn dữ liệu đầu vào nhánh Text (M1 — `#1`):** `data/raw/text/vi_human_ai_clean.csv` (trích sạch `3.994` đoạn = `1.997` cặp cân bằng Người vs. AI từ bộ công khai `trieunh/vietnamese.human.ai.news.sets`, Apache 2.0, gồm `sail/Sailor2-8B-Chat` và `google/gemma-3-12b-it`; 4 cột: `text`, `label`, `source_model`, `pair_id`). **Lưu ý chống rò rỉ ở `#3`:** chia `Train/Val/Test` theo **`pair_id`** (`GroupShuffleSplit`) để 2 bản Người & AI của cùng 1 bài báo luôn nằm cùng 1 split!
-
-* **Nguồn dữ liệu đầu vào nhánh Image (M1 — `#2`):** `data/raw/images/images_manifest.csv` (`2.000` ảnh cân bằng: `920` `human_*.jpg` + `80` `academic_*.png` + `1.000` ảnh AI từ 6 bộ sinh `Midjourney/SD1.5/GLIDE/ADM/Wukong/VQDM`).
+* **Nhánh Text (`#1`):** `data/raw/text/vi_human_ai_clean.csv` (trích sạch `3.994` đoạn = `1.997` cặp cân bằng Người vs. AI từ bộ công khai `trieunh/vietnamese.human.ai.news.sets`, Apache 2.0; 4 cột: `text`, `label`, `source_model` với các giá trị `'human'`, `'sailor2_8b'`, `'gemma3_12b'`, và `pair_id`). **Lưu ý chống rò rỉ ở `#3`:** chia `Train/Val/Test` theo **`pair_id`** (`GroupShuffleSplit`) để 2 bản Người & AI của cùng 1 bài báo luôn nằm cùng 1 split.
+* **Nhánh Image (`#2`):** `data/raw/images/images_manifest.csv` (`2.000` ảnh cân bằng với đường dẫn tương đối theo tiền tố `human/` và `ai/`: `920` `human/human_*.jpg` + `80` `human/academic_*.png` + `1.000` `ai/ai_*.jpg` từ 6 bộ sinh `Midjourney/SD1.5/GLIDE/ADM/Wukong/VQDM`).
 
 ## 2. `reports_{train,val,test}.csv` (TV3 xuất ở M1 — `#3`)
 
@@ -65,7 +64,9 @@ Lưu tại `data/processed/` (Google Drive).
 | Key | Shape | Dtype | Mô tả |
 | :--- | :--- | :--- | :--- |
 | `report_id` | `(n,)` | `str` | Khớp đúng thứ tự dòng của `reports_*.csv` |
-| `X_image` | `(n, 65)` | `float32` | `PCA(64)` của embedding gộp cố định **`[mean, std]` (`2.560` chiều; `std = 0` nếu chỉ có 1 ảnh; toàn `0` nếu `has_image == 0`)** + **cột cuối cùng là `has_image`** (`0.0` hoặc `1.0`) |
+| `X_image` | `(n, 65)` | `float32` | `PCA(64)` của embedding gộp cố định **`[mean, std]` (`2.560` chiều; toàn `0` nếu `has_image == 0`; khi suy luận 1 ảnh đơn lẻ trên `app.py` dùng `image_pca.mean_[1280:]` cho phần `std` để đồng nhất phân phối)** + **cột cuối cùng là `has_image`** (`0.0` hoặc `1.0`) |
+
+*(Kèm khóa tùy chọn `image_feature_names` shape `(65,)` lưu tên 64 thành phần PCA và cờ `has_image`.)*
 
 ---
 
@@ -110,7 +111,7 @@ tv2,task4,KMeans++,n_init=1_k=3,train,silhouette,0.2940,0.45,n_iter=9
 
 ## 6. Danh sách 14 tệp mô hình & preprocessor bàn giao cho `app.py` (Google Drive `models/`)
 
-Khớp với `PREPROCESSOR_PATHS`, `BEST_MODEL_PATHS` trong [src/config.py](../src/config.py) và luồng nạp Tab 2 của [app.py](../app.py):
+Khớp với `PREPROCESSOR_PATHS`, `BEST_MODEL_PATHS` và `EXTRA_MODEL_PATHS` trong [src/config.py](../src/config.py) và luồng nạp đầy đủ 14 tệp của [app.py](../app.py):
 
 **5 bộ tiền xử lý (fit chỉ trên tập Train):**
 * `models/text_vectorizer.joblib` — `TfidfVectorizer` (TV1)
@@ -130,4 +131,4 @@ Khớp với `PREPROCESSOR_PATHS`, `BEST_MODEL_PATHS` trong [src/config.py](../s
 * `models/cand_tv1_task2_rf.joblib` — `RandomForest` `ClassifierChain` đối chứng Task 2 (TV1)
 * `models/cand_tv1_task3_dt.joblib` — `DecisionTreeClassifier(gini, max_depth=6)` (TV1)
 * `models/cand_tv1_task3_rf.joblib` — `RandomForestClassifier` đối chứng Task 3 (TV1)
-* `models/dbscan_detector.joblib` — `PCA(3) + DBSCAN(eps=1.0, min_samples=8)` phát hiện ngoại lai (TV2)
+* `models/dbscan_detector.joblib` — `dict` đóng gói bộ phát hiện ngoại lai DBSCAN trên `PCA(3)` (`pca`, `nn` `NearestNeighbors(n_neighbors=1)` trên `861` điểm lõi, `core_labels`, `eps=1.0`, `min_samples=8`, `n_core_points=861`), xuất từ `03_4_dbscan.ipynb` (TV2)
