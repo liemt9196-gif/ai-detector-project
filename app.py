@@ -1,6 +1,7 @@
 import hashlib
 import html
 import io
+import re
 import time
 from urllib.parse import quote
 
@@ -1367,9 +1368,28 @@ def parse_pdf_bytes(file_bytes):
     seen_xrefs, seen_hashes = set(), set()
     try:
         for page in doc:
-            txt = page.get_text("text").strip()
-            if txt:
-                page_texts.append(txt)
+            page_h = page.rect.height
+            blocks = sorted(
+                page.get_text("blocks"),
+                key=lambda b: (round(b[1], 1), round(b[0], 1)),
+            )
+            for b in blocks:
+                if b[6] != 0:
+                    continue
+                y0, txt = b[1], b[4].strip()
+                if not txt:
+                    continue
+                # Bo qua so trang dung rieng o chan trang PDF (khong co trong .docx paragraphs)
+                if y0 > page_h * 0.88 and re.fullmatch(r"\d{1,4}", txt):
+                    continue
+                # Loai bo day dau cham dan muc luc (.......) de khong lam no punct_ratio
+                txt = re.sub(r"(?:\.\s*){4,}", " ", txt)
+                # Noi lai cac dong bi ngat mem theo le trang trong cung mot doan
+                txt = re.sub(r"-\s*\n\s*", "-", txt)
+                txt = re.sub(r"\s*\n\s*", " ", txt)
+                txt = re.sub(r"\s+", " ", txt).strip()
+                if txt:
+                    page_texts.append(txt)
             for img_info in page.get_images(full=True):
                 xref = img_info[0]
                 if xref in seen_xrefs:
