@@ -13,7 +13,7 @@
 
 ### Tên đề tài chính thức
 
-* *Xây dựng hệ thống Học máy đa nhiệm (Multi-task) và đa phương thức (Multimodalities: Text và Image) hỗ trợ giảng viên sàng lọc nội dung do AI tạo ra trong báo cáo học thuật tiếng Việt.*
+* *Xây dựng hệ thống Học máy đa nhiệm kết hợp văn bản và hình ảnh hỗ trợ sàng lọc nội dung AI trong báo cáo học thuật tiếng Việt.*
 
 ## 2. Yêu cầu cốt lõi & Ràng buộc kỹ thuật
 
